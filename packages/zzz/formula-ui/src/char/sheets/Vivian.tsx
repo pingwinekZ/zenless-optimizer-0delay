@@ -96,6 +96,67 @@ const sheet = createBaseSheet(key, {
       ],
     },
   ],
+  potential: [
+    {
+      type: 'fields',
+      header: { icon: null, text: ch('potentialAb_header') },
+      description: (
+        <GameDescSlice
+          ns="char_Vivian_gen"
+          key18="potential.desc.6.0"
+          from="<ct color=#FFFFFF>Basic Attack: Featherbloom</ct>'s Anomaly Buildup Rate"
+          to="35%"
+        />
+      ),
+      fields: [
+        {
+          title: (
+            <ColorText
+              color={getVariant(buff.potential_featherbloom_anomBuildup_.tag)}
+            >
+              {ch('potential_featherbloom_anomBuildup_')}
+            </ColorText>
+          ),
+          fieldRef: buff.potential_featherbloom_anomBuildup_.tag,
+        },
+      ],
+    },
+    {
+      type: 'conditional',
+      conditional: {
+        label: ch('potentialStacksCond'),
+        description: (
+          <GameDescSlice
+            ns="char_Vivian_gen"
+            key18="potential.desc.6.0"
+            from="Each time"
+            to="Repeated triggers reset the duration"
+          />
+        ),
+        metadata: cond.potential_featherbloom_stacks,
+        fields: [
+          fieldForBuff(buff.potential_team_dmg_),
+          fieldForBuff(buff.potential_anomMas),
+        ],
+      },
+    },
+    {
+      type: 'fields',
+      header: { icon: null, text: ch('potentialDmg_header') },
+      description: (
+        <GameDescSlice
+          ns="char_Vivian_gen"
+          key18="potential.desc.6.1"
+          from="Vivian's <ct color=#FFFFFF>Abloom</ct>"
+          to="25%"
+        />
+      ),
+      fields: [
+        fieldForBuff(buff.potential_abloom_dmg_),
+        fieldForBuff(buff.potential_disorder_dmg_),
+      ],
+    },
+  ],
   m1: [
     {
       type: 'conditional',

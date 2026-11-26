@@ -33,7 +33,12 @@ export function characterAsset(
   ck: CharacterKey,
   asset: keyof AssetDataType['chars'][CharacterKey]
 ) {
-  return (chars[ck]?.[asset] ?? '') as string
+  // Agents can be missing art (e.g. beta agents without an InterKnot avatar),
+  // in which case the generated index has no entry for it.
+  const data = chars[ck] as
+    | Partial<Record<keyof AssetDataType['chars'][CharacterKey], string>>
+    | undefined
+  return (data?.[asset] ?? '') as string
 }
 
 /** Always returns the big w-engine image. */
@@ -51,7 +56,7 @@ export function wenginePhaseIcon(pk: WenginePhaseKey) {
 }
 
 export function discDefIcon(setKey: DiscSetKey) {
-  return setKey ? discs[setKey].circle : ''
+  return setKey ? (discs[setKey]?.circle ?? '') : ''
 }
 
 export function specialityDefIcon(profKey: SpecialityKey) {

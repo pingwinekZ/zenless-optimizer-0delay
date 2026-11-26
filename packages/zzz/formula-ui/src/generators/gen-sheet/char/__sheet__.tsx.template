@@ -1,19 +1,27 @@
 import type { CharacterKey } from '@zenless-optimizer/zzz/consts'
-import { <%= sheet %> } from '@zenless-optimizer/zzz/formula'
-import { GameDesc } from '@zenless-optimizer/zzz/i18n'
-import { trans } from '../../util'
-import { CoreGameDesc, createBaseSheet, fieldForBuff } from '../sheetUtil'
+import { createBaseSheet } from '../sheetUtil'
 
 const key: CharacterKey = '<%= sheet %>'
-const ns = 'char_<%= sheet %>_gen'
-const [, ch] = trans('char', key)
-// Run `gen-file` (gen-desc) first so `conditionals`/`buffs` metadata exists
-// for this sheet, then uncomment the sections below and fill in names from
+// Run `gen-file` (gen-desc) first so `conditionals`/`buffs` metadata exists for
+// this sheet, then add the sections below and fill in the names from
 // `packages/zzz/formula/src/meta/char/<%= sheet %>/`.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const cond = <%= sheet %>.conditionals
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const buff = <%= sheet %>.buffs
+//
+// The commented code is a typical sheet. Uncomment the imports/declarations it
+// needs, then move the examples into the `createBaseSheet` object below.
+//
+// import { <%= sheet %> } from '@zenless-optimizer/zzz/formula'
+// import { GameDesc } from '@zenless-optimizer/zzz/i18n'
+// import { trans } from '../../util'
+// import { CoreGameDesc, fieldForBuff } from '../sheetUtil'
+//
+// const [, ch] = trans('char', key)
+// const ns = 'char_<%= sheet %>_gen'
+// const cond = <%= sheet %>.conditionals
+// const buff = <%= sheet %>.buffs
+//
+// Locale strings live in
+// `packages/zzz/localization/src/assets/locales/en/char_<%= sheet %>.json`
+// (coreCond, m1Cond, m2_header, ...).
 
 const sheet = createBaseSheet(key, {
   // core: [
@@ -46,9 +54,6 @@ const sheet = createBaseSheet(key, {
   //     fields: [fieldForBuff(buff.m2_buffName_)],
   //   },
   // ],
-  // Locale strings live in
-  // `packages/zzz/localization/src/assets/locales/en/char_<%= sheet %>.json`
-  // (coreCond, m1Cond, m2_header, ...).
 })
 
 export default sheet

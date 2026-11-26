@@ -1,8 +1,7 @@
-import { cmpGE } from '@zenless-optimizer/pando/engine'
+import { cmpGE, prod } from '@zenless-optimizer/pando/engine'
 import type { DiscSetKey } from '@zenless-optimizer/zzz/consts'
 import {
   allBoolConditionals,
-  allListConditionals,
   allNumConditionals,
   enemyDebuff,
   own,
@@ -19,8 +18,9 @@ const discCount = own.common.count.sheet(key)
 const showCond4Set = cmpGE(discCount, 4, 'infer', '')
 
 // TODO: Add conditionals
+// Disc set effects are always on for an equipped set, so prefer bool/num
+// conditionals: `zzz-db` backfills every disc conditional to a value above 0.
 const { boolConditional } = allBoolConditionals(key)
-const { listConditional } = allListConditionals(key, ['val1', 'val2'])
 const { numConditional } = allNumConditionals(key, true, 0, 2)
 
 const sheet = registerDisc(
@@ -37,14 +37,20 @@ const sheet = registerDisc(
     ),
     showCond4Set
   ),
+  // Placeholder effects: keep the disc-count gate, otherwise the buff would
+  // apply to every team (conditionals are backfilled to their max).
   registerBuff(
     'team_dmg_',
-    teamBuff.combat.common_dmg_.add(listConditional.map({ val1: 1, val2: 2 })),
+    teamBuff.combat.common_dmg_.add(
+      cmpGE(discCount, 4, prod(numConditional, percent(0.08)))
+    ),
     showCond4Set
   ),
   registerBuff(
     'enemy_defIgn_',
-    enemyDebuff.common.dmgRed_.add(numConditional),
+    enemyDebuff.common.dmgRed_.add(
+      cmpGE(discCount, 4, prod(numConditional, percent(0.1)))
+    ),
     showCond4Set
   )
 )

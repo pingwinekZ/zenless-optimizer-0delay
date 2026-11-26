@@ -24,6 +24,7 @@ import {
   dmgDazeAndAnomOverride,
   entriesForChar,
   getBaseTag,
+  hitBuff,
   registerAllDmgDazeAndAnom,
 } from '../util'
 
@@ -54,6 +55,15 @@ const { m6_guard_feathers } = allNumConditionals(
   { m6_guard_feathers: 6 }
 )
 
+// Potential awakening (always at P6): each Basic Attack: Featherbloom use
+// grants 1 stack (up to 3) of squad DMG and Vivian's Anomaly Mastery.
+const { potential_featherbloom_stacks } = allNumConditionals(
+  key,
+  true,
+  0,
+  dm.potential.max_stacks
+)
+
 const abilityCheck = (node: NumNode | number) =>
   cmpGE(
     sum(team.common.count.withSpecialty('anomaly'), team.common.count.ether),
@@ -74,6 +84,28 @@ const m2_ether_anomBuildup_ = ownBuff.combat.anomBuildup_.ether.add(
 const m6_abloom_dmg_ = ownBuff.combat.common_dmg_.addWithDmgType(
   'abloom',
   cmpGE(char.mindscape, 6, m6_guard_feathers)
+)
+
+// Potential awakening (always at P6)
+// Featherbloom's Anomaly Buildup Rate — applied to the Featherbloom hit only.
+const potential_featherbloom_anomBuildup_ =
+  ownBuff.combat.anomBuildup_.ether.add(
+    percent(dm.potential.featherbloom_anomBuildup_[6])
+  )
+// Per Featherbloom stack: whole-squad DMG and Vivian's Anomaly Mastery.
+const potential_team_dmg_ = teamBuff.combat.common_dmg_.add(
+  prod(potential_featherbloom_stacks, percent(dm.potential.common_dmg_[6]))
+)
+const potential_anomMas = ownBuff.combat.anomMas.add(
+  prod(potential_featherbloom_stacks, dm.potential.anomMas[6])
+)
+const potential_abloom_dmg_ = ownBuff.combat.dmg_.addWithDmgType(
+  'abloom',
+  percent(dm.potential.abloom_dmg_[6])
+)
+const potential_disorder_dmg_ = teamBuff.combat.buff_.addWithDmgType(
+  'disorder',
+  percent(dm.potential.disorder_dmg_[6])
 )
 
 // Abloom deals an additional instance of DMG equal to the core's Abloom ratio
@@ -159,7 +191,8 @@ const sheet = register(
       { ...baseTag, damageType1: 'basic' },
       'atk',
       undefined,
-      m4_featherbloom_crit_
+      m4_featherbloom_crit_,
+      potential_featherbloom_anomBuildup_
     )
   ),
 
@@ -326,6 +359,19 @@ const sheet = register(
     'm6_ether_dmg_',
     ownBuff.combat.dmg_.ether.add(cmpGE(char.mindscape, 6, dm.m6.ether_dmg_))
   ),
-  registerBuff('m6_abloom_dmg_', m6_abloom_dmg_)
+  registerBuff('m6_abloom_dmg_', m6_abloom_dmg_),
+  hitBuff(
+    'potential_featherbloom_anomBuildup_',
+    potential_featherbloom_anomBuildup_
+  ),
+  registerBuff('potential_team_dmg_', potential_team_dmg_, undefined, true),
+  registerBuff('potential_anomMas', potential_anomMas),
+  registerBuff('potential_abloom_dmg_', potential_abloom_dmg_),
+  registerBuff(
+    'potential_disorder_dmg_',
+    potential_disorder_dmg_,
+    undefined,
+    true
+  )
 )
 export default sheet

@@ -1,10 +1,20 @@
 // WARNING: Generated file, do not modify
 export const conditionals = {
+  aura_of_authority: {
+    sheet: 'JuFufu',
+    name: 'aura_of_authority',
+    type: 'bool',
+  },
   m1_chain_stun: {
     sheet: 'JuFufu',
     name: 'm1_chain_stun',
     type: 'bool',
     mindscapeRequirement: 1,
+  },
+  potential_tigers_roar: {
+    sheet: 'JuFufu',
+    name: 'potential_tigers_roar',
+    type: 'bool',
   },
   tigers_roar_atkToCd: {
     sheet: 'JuFufu',

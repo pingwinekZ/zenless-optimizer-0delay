@@ -272,6 +272,37 @@ describe('Disc sheets test', () => {
     expect(calc.compute(char.final.dmg_.electric).val).toBeCloseTo(0.24)
   })
 
+  it('DragonfireMirage', () => {
+    const { data, characterKey } = testCharacterData('DragonfireMirage')
+    const char = convert(ownTag, { et: 'own', src: characterKey })
+    const calcWith = (triggered: boolean) =>
+      new Calculator(
+        keys,
+        values,
+        compileTagMapValues(keys, [
+          ...data,
+          cond(
+            characterKey,
+            'DragonfireMirage',
+            conditionals.DragonfireMirage.ex_special_or_enter.name,
+            triggered ? 1 : 0
+          ),
+        ])
+      ).withTag({ src: characterKey, dst: characterKey })
+
+    // P5 passive: CRIT Rate 28%
+    const on = calcWith(true)
+    expect(on.compute(char.combat.crit_).val).toBeCloseTo(0.28)
+    expect(on.compute(char.final.dmg_.fire).val).toBeCloseTo(0.32)
+    expect(on.compute(char.final.sharp_dmg_.fire).val).toBeCloseTo(0.16)
+
+    // Fire DMG / Fire Sharp DMG only apply while the conditional holds
+    const off = calcWith(false)
+    expect(off.compute(char.combat.crit_).val).toBeCloseTo(0.28)
+    expect(off.compute(char.final.dmg_.fire).val).toBeCloseTo(0)
+    expect(off.compute(char.final.sharp_dmg_.fire).val).toBeCloseTo(0)
+  })
+
   it('DrillRigRedAxis', () => {
     const { data, characterKey } = testCharacterData('DrillRigRedAxis')
     data.push(
@@ -499,6 +530,52 @@ describe('Disc sheets test', () => {
     expect(calc.compute(char.final.common_dmg_).val).toBeCloseTo(0.32)
   })
 
+  it('IridescentStarsong', () => {
+    const { data, characterKey } = testCharacterData('IridescentStarsong')
+    const char = convert(ownTag, { et: 'own', src: characterKey })
+    const calcAt = (shield: number, stacks: number) => {
+      const at = [...data]
+      if (shield)
+        at.push(
+          cond(
+            characterKey,
+            'IridescentStarsong',
+            conditionals.IridescentStarsong.granted_shield.name,
+            shield
+          )
+        )
+      if (stacks)
+        at.push(
+          cond(
+            characterKey,
+            'IridescentStarsong',
+            conditionals.IridescentStarsong.aftershock_stacks.name,
+            stacks
+          )
+        )
+      return new Calculator(
+        keys,
+        values,
+        compileTagMapValues(keys, at)
+      ).withTag({ src: characterKey, dst: characterKey })
+    }
+    const base = calcAt(0, 0)
+    const shield = calcAt(1, 0)
+
+    // Phase 5: 24% Shield, unconditional
+    expect(base.compute(char.combat.shield_).val).toBeCloseTo(0.24)
+    expect(shield.compute(char.combat.shield_).val).toBeCloseTo(0.24)
+    // Phase 5: 24% squad Laceration DMG only while granting Shield
+    expect(base.compute(char.combat.laceration_dmg_).val).toBeCloseTo(0)
+    expect(shield.compute(char.combat.laceration_dmg_).val).toBeCloseTo(0.24)
+    // Phase 5: 13.6% squad DMG per Aftershock stack, max 2
+    expect(base.compute(char.combat.common_dmg_).val).toBeCloseTo(0)
+    expect(calcAt(1, 1).compute(char.combat.common_dmg_).val).toBeCloseTo(0.136)
+    expect(calcAt(1, 2).compute(char.combat.common_dmg_).val).toBeCloseTo(
+      2 * 0.136
+    )
+  })
+
   it('IdentityBase', () => {
     const { data, characterKey } = testCharacterData('IdentityBase')
     data.push(
@@ -692,6 +769,51 @@ describe('Disc sheets test', () => {
     const char = convert(ownTag, { et: 'own', src: characterKey })
 
     expect(calc.compute(char.combat.atk_).val).toBeCloseTo(10 * 0.04)
+  })
+
+  it('RequiemAraneae', () => {
+    const { data, characterKey } = testCharacterData('RequiemAraneae')
+    const char = convert(ownTag, { et: 'own', src: characterKey })
+    const calcAt = (stacks: number) => {
+      const at = [...data]
+      if (stacks)
+        at.push(
+          cond(
+            characterKey,
+            'RequiemAraneae',
+            conditionals.RequiemAraneae.ex_stacks.name,
+            stacks
+          )
+        )
+      return new Calculator(
+        keys,
+        values,
+        compileTagMapValues(keys, at)
+      ).withTag({ src: characterKey, dst: characterKey })
+    }
+    const base = calcAt(0)
+    const baseProf = base.compute(char.final.anomProf).val
+
+    // Phase 5: 48 Anomaly Proficiency per stack, max 3
+    expect(calcAt(1).compute(char.final.anomProf).val).toBeCloseTo(
+      baseProf + 48
+    )
+    expect(calcAt(3).compute(char.final.anomProf).val).toBeCloseTo(
+      baseProf + 3 * 48
+    )
+    // Phase 5: 48% DMG and 24% Disorder DMG only at 3 stacks
+    expect(
+      calcAt(2).compute(char.final.common_dmg_).val -
+        base.compute(char.final.common_dmg_).val
+    ).toBeCloseTo(0)
+    expect(
+      calcAt(3).compute(char.final.common_dmg_).val -
+        base.compute(char.final.common_dmg_).val
+    ).toBeCloseTo(0.48)
+    expect(calcAt(2).compute(char.combat.buff_.disorder[0]).val).toBeCloseTo(0)
+    expect(calcAt(3).compute(char.combat.buff_.disorder[0]).val).toBeCloseTo(
+      0.24
+    )
   })
 
   it('ReverbMarkI', () => {

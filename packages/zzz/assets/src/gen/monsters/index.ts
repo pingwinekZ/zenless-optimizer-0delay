@@ -9,6 +9,7 @@ import ClonedBlackWolf from './ClonedBlackWolf.webp'
 import ComplexCorrupted from './ComplexCorrupted.webp'
 import CottusGrey from './CottusGrey.webp'
 import CovenantGuardian from './CovenantGuardian.webp'
+import EvolvedTepes from './EvolvedTepes.webp'
 import GirReborn from './GirReborn.webp'
 import Girtablu from './Girtablu.webp'
 import Girtablu_HC from './Girtablu_HC.webp'
@@ -20,7 +21,6 @@ import HollowVenger from './HollowVenger.webp'
 import HoloGirReborn from './HoloGirReborn.webp'
 import HoloMutant from './HoloMutant.webp'
 import HugoVlad_Boss from './HugoVlad_Boss.webp'
-import InnerKnight from './InnerKnight.webp'
 import InnerKnightSlime from './InnerKnightSlime.webp'
 import IsoldetheDefiler from './IsoldetheDefiler.webp'
 import Larval from './Larval.webp'
@@ -62,6 +62,7 @@ const data = {
   ComplexCorrupted,
   CottusGrey,
   CovenantGuardian,
+  EvolvedTepes,
   GirReborn,
   Girtablu,
   Girtablu_HC,
@@ -73,7 +74,6 @@ const data = {
   HoloGirReborn,
   HoloMutant,
   HugoVlad_Boss,
-  InnerKnight,
   InnerKnightSlime,
   IsoldetheDefiler,
   Larval,

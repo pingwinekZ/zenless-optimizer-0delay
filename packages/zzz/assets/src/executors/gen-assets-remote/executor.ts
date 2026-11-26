@@ -39,10 +39,11 @@ async function downloadFile(url: string, dest: string) {
   const res = await fetch(url)
   if (!res.ok) {
     console.warn('Failed to download', url, 'with status', res.status)
-    return
+    return false
   }
   fs.mkdirSync(path.dirname(dest), { recursive: true })
   fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()))
+  return true
 }
 
 async function downloadWithConcurrency(tasks: Array<() => Promise<void>>) {
@@ -54,6 +55,17 @@ async function downloadWithConcurrency(tasks: Array<() => Promise<void>>) {
     }
   }
   await Promise.all(Array.from({ length: CONCURRENCY }, worker))
+}
+
+/** Removes keys whose nested object ended up empty (all downloads failed). */
+function pruneEmpty(obj: Record<string, unknown>) {
+  for (const [key, value] of Object.entries(obj)) {
+    if (value && typeof value === 'object') {
+      pruneEmpty(value as Record<string, unknown>)
+      if (!Object.keys(value as Record<string, unknown>).length) delete obj[key]
+    }
+  }
+  return obj
 }
 
 export default async function runExecutor(
@@ -68,18 +80,18 @@ export default async function runExecutor(
 
   // Download all assets and collect the index structure.
   // AssetData entries are .png names, but the remote server serves .webp files.
-  const indexData = {}
+  const assets: Array<{ keys: string[]; dest: string }> = []
   const downloadTasks: Array<() => Promise<void>> = []
   crawlObject(
     AssetData,
     [],
     (s) => typeof s === 'string',
     (filename: string, keys) => {
-      const [category, key, assetName] = keys
+      const [category, key, assetName] = keys as [string, string, string]
       const url = `${URL_BASE}${filename.replace(/\.png$/, '.webp')}`
       const dest = `${DEST_PROJ_PATH}/gen/${category}/${key}/${assetName}.webp`
+      assets.push({ keys: [category, key, assetName], dest })
       downloadTasks.push(() => downloadFile(url, dest))
-      layeredAssignment(indexData, keys, assetName)
     }
   )
 
@@ -93,13 +105,25 @@ export default async function runExecutor(
 
   await downloadWithConcurrency(downloadTasks)
 
-  // Only register monsters whose images actually downloaded, so the generated
-  // index never imports a file that is missing on the CDN.
+  // Only register assets that actually downloaded, so the generated index never
+  // imports a file that is missing on the CDN (e.g. beta agents without an
+  // InterKnot avatar yet).
+  const indexData: Record<string, unknown> = {}
+  for (const { keys, dest } of assets) {
+    if (fs.existsSync(dest)) layeredAssignment(indexData, keys, keys[2])
+  }
+  const monsters: Record<string, string> = {}
   for (const name of monsterNames) {
     if (fs.existsSync(`${DEST_PROJ_PATH}/gen/monsters/${name}.webp`))
-      layeredAssignment(indexData, ['monsters', name], name)
+      monsters[name] = name
   }
-  await generateIndexFromObj(indexData, `${DEST_PROJ_PATH}/gen`, 'webp')
+  if (Object.keys(monsters).length) indexData.monsters = monsters
+
+  await generateIndexFromObj(
+    pruneEmpty(indexData),
+    `${DEST_PROJ_PATH}/gen`,
+    'webp'
+  )
 
   return { success: true }
 }

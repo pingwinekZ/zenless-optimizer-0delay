@@ -1,0 +1,527 @@
+{
+  "name": "Sunbringer",
+  "fullName": "Sunbringer",
+  "basic": {
+    "BasicAttackThornbreak": {
+      "name": "Basic Attack: Thornbreak",
+      "desc": {
+        "0": "Press <IconNormal /> to activate:",
+        "1": "Lindverne launches up to 4 attacks forward, dealing <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "During the 4th attack, repeatedly press to continue slashing the enemy.",
+        "3": "When the finishing heavy attack of the 4th attack hits an enemy with Gash, if [Wishfire] has not reached its maximum and Sunbringer remains the active Agent, consume all <ct color=#FFFFFF>Gash</ct> stacks on the target, up to a maximum of 3 stacks. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "4": "Character is invulnerable during the 4th attack.",
+        "5": "During the 3rd and 4th attacks, Anti-Interrupt Level is increased, and DMG taken is reduced by 40%."
+      },
+      "params": [
+        "1st-Hit ",
+        "2nd-Hit ",
+        "3rd-Hit ",
+        "4th-Hit ",
+        "Maim "
+      ]
+    },
+    "BasicAttackFlagbearer": {
+      "name": "Basic Attack: Flagbearer",
+      "desc": {
+        "0": "Press <IconNormal /> to activate:",
+        "1": "Eldreda launches up to 4 attacks forward, dealing <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "When the finishing heavy attack of the 4th attack hits an enemy with Gash, if [Wishfire] has not reached its maximum and Sunbringer remains the active Agent, consume all <ct color=#FFFFFF>Gash</ct> stacks on the target, up to a maximum of 3 stacks. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "3": "During the 3rd and 4th attacks, Anti-Interrupt Level is increased and DMG taken is reduced by 40%."
+      },
+      "params": [
+        "1st-Hit ",
+        "2nd-Hit ",
+        "3rd-Hit ",
+        "4th-Hit ",
+        "Maim "
+      ]
+    },
+    "BasicAttackFlagbearerGatheringBlades": {
+      "name": "Basic Attack: Flagbearer - Gathering Blades",
+      "desc": {
+        "0": "With enough [Wishfire] and without [Chain Teeth], [Flag Order], or [Wishcore], hold <IconNormal /> to activate:",
+        "1": "Switch to Eldreda and launch an attack, dealing <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "Character is invulnerable while using this skill.",
+        "3": "After using this skill, gain <ct color=#FFFFFF>Chain Teeth</ct> and <ct color=#FFFFFF>Flag Order</ct>."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "BasicAttackHurledLight": {
+      "name": "Basic Attack: Hurled Light",
+      "desc": {
+        "0": "Press <IconNormal /> to activate:",
+        "1": "Dracaene hurls her shield forward to attack, dealing <ct color=#FF5521>Genesis Flare Damage</ct>.",
+        "2": "After using this skill, for a brief window, if hit by an enemy attack, she will automatically block and throw her shield."
+      },
+      "params": [
+        " "
+      ]
+    }
+  },
+  "dodge": {
+    "DodgePhaseCollapse": {
+      "name": "Dodge: Phase Collapse",
+      "desc": {
+        "0": "Press <IconEvade /> to activate:",
+        "1": "Lindverne performs a quick dash dodge.",
+        "2": "Character is invulnerable while using this skill."
+      },
+      "params": []
+    },
+    "DashAttackVoidCleave": {
+      "name": "Dash Attack: Void Cleave",
+      "desc": {
+        "0": "Press <IconNormal /> during a dodge to activate:",
+        "1": "Lindverne slashes enemies in front, dealing <ct color=#FF5521>Genesis Flare DMG</ct>."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "DodgeCounterRisingEmbers": {
+      "name": "Dodge Counter: Rising Embers",
+      "desc": {
+        "0": "When triggering a <ct color=#FFFFFF>Perfect Dodge</ct>, press <IconNormal /> to activate:",
+        "1": "Lindverne launches a series of attacks forward, dealing <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "After using this skill, press <IconNormal /> to quickly chain directly into the 3rd attack of <ct color=#FFFFFF>Basic Attack: Thornbreak</ct>.",
+        "3": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "DodgeSpatialReconstruction": {
+      "name": "Dodge: Spatial Reconstruction",
+      "desc": {
+        "0": "Press <IconEvade /> to activate:",
+        "1": "Eldreda performs a quick dash dodge.",
+        "2": "Character is invulnerable while using this skill."
+      },
+      "params": []
+    },
+    "DashAttackRealityReversal": {
+      "name": "Dash Attack: Reality Reversal",
+      "desc": {
+        "0": "Press <IconNormal /> during a dodge to activate:",
+        "1": "Eldreda performs a forward thrust, dealing <ct color=#FF5521>Genesis Flare DMG</ct>."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "DodgeExpedition": {
+      "name": "Dodge: Expedition",
+      "desc": {
+        "0": "While moving the {LAYOUT_CONSOLECONTROLLER#stick}{LAYOUT_FALLBACK#joystick}, hold <IconEvade /> to activate:",
+        "1": "Switch to Eldreda and enter the <ct color=#FFFFFF>Night Glide</ct> state, allowing her to move at high speed.",
+        "2": "While in the <ct color=#FFFFFF>Night Glide</ct> state, use the {LAYOUT_CONSOLECONTROLLER#stick}{LAYOUT_FALLBACK#joystick} to control her direction. Release the {LAYOUT_CONSOLECONTROLLER#stick}{LAYOUT_FALLBACK#joystick} to stop.",
+        "3": "Character is invulnerable at the moment this skill activates."
+      },
+      "params": []
+    },
+    "DashAttackExpeditionShadowrealmAssault": {
+      "name": "Dash Attack: Expedition - Shadowrealm Assault",
+      "desc": {
+        "0": "While in the <ct color=#FFFFFF>Night Glide</ct> state, press <IconNormal /> to activate:",
+        "1": "Eldreda performs a swift sweeping attack, dealing <ct color=#FF5521>Genesis Flare DMG</ct>."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "DodgeCounterFrostflameEdge": {
+      "name": "Dodge Counter: Frostflame Edge",
+      "desc": {
+        "0": "When triggering a <ct color=#FFFFFF>Perfect Dodge</ct>, press <IconNormal /> to activate:",
+        "1": "Eldreda launches a series of attacks forward, dealing <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "After using this skill, press <IconNormal /> to chain directly into the 4th attack of <ct color=#FFFFFF>Basic Attack: Flagbearer</ct>.",
+        "3": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "SwitchLeadOneBodyOneHeart": {
+      "name": "Switch Lead: One Body, One Heart",
+      "desc": {
+        "0": "Hold <IconEvade /> to activate:",
+        "1": "When controlling Eldreda, switch Lindverne into battle.",
+        "2": "When controlling Lindverne, switch Dracaene into battle.",
+        "3": "When controlling Dracaene, switch Eldreda into battle.",
+        "4": "While controlling Dracaene, DMG taken is reduced by 40%. If attacked or if a <ct color=#FFFFFF>Special Attack</ct> or <ct color=#FFFFFF>Ultimate</ct> is used during this time, you will switch back to Lindverne."
+      },
+      "params": []
+    }
+  },
+  "special": {
+    "SpecialAttackNightburn": {
+      "name": "Special Attack: Nightburn",
+      "desc": {
+        "0": "Press <IconSpecial /> to activate:",
+        "1": "Switch to Lindverne and launch an attack, dealing <ct color=#FF5521>Genesis Flare DMG</ct>."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "EXSpecialAttackNightburnDawnrise": {
+      "name": "EX Special Attack: Nightburn - Dawnrise",
+      "desc": {
+        "0": "With enough Sharpness, press <IconSpecialReadyEp /> to activate:",
+        "1": "Switch to Lindverne and launch a coordinated attack with Eldreda, dealing <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "When the heavy attack hits an enemy with Gash while Sunbringer is the active Agent and [Wishfire] has not reached its maximum, consume all <ct color=#FFFFFF>Gash</ct> stacks on the target, up to a maximum of 3 stacks. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "3": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " ",
+        "Sharpness Cost "
+      ]
+    },
+    "EXSpecialAttackNightburnDawnriseModified": {
+      "name": "EX Special Attack: Nightburn - Dawnrise (Modified)",
+      "desc": {
+        "0": "With enough Sharpness, after the final attack of <ct color=#FFFFFF>Basic Attack: Flagbearer</ct>, or after <ct color=#FFFFFF>Dodge Counter: Frostflame Edge</ct>, <ct color=#FFFFFF>Assist Follow-Up: Unwavering Devotion</ct>, <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct>, or <ct color=#FFFFFF>EX Special Attack: Kindled Light - Fading Darkness (Modified)</ct>, press <IconSpecialReadyEp /> to activate:",
+        "1": "Switch Lindverne onto the field and launch a coordinated attack involving all three Sunbringers, dealing <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "When the heavy attack hits an enemy with Gash, if [Wishfire] has not reached its maximum and Sunbringer remains the active Agent, consume all <ct color=#FFFFFF>Gash</ct> stacks on the target, up to a maximum of 3 stacks. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "3": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " ",
+        "Sharpness Cost "
+      ]
+    },
+    "EXSpecialAttackNightburnEternalDarknesssDemise": {
+      "name": "EX Special Attack: Nightburn - Eternal Darkness's Demise",
+      "desc": {
+        "0": "With [Chain Teeth], press <IconSpecial /> to activate:",
+        "1": "Consume <ct color=#FFFFFF>Chain Teeth</ct> to switch in Lindverne and launch a powerful coordinated attack involving all three Sunbringers, dealing massive <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "After using this skill, press <IconNormal /> to quickly chain into the 4th attack of <ct color=#FFFFFF>Basic Attack: Thornbreak</ct>.",
+        "3": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "SpecialAttackKindledLight": {
+      "name": "Special Attack: Kindled Light",
+      "desc": {
+        "0": "Press <IconSpecial /> to activate:",
+        "1": "Switch to Eldreda and launch an attack, dealing <ct color=#FF5521>Genesis Flare DMG</ct>."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "EXSpecialAttackKindledLightFadingDarkness": {
+      "name": "EX Special Attack: Kindled Light - Fading Darkness",
+      "desc": {
+        "0": "With enough Sharpness, press <IconSpecialReadyEp /> to activate:",
+        "1": "Switch to Eldreda and launch a coordinated attack with Lindverne, dealing <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "When the heavy attack hits an enemy with Gash while Sunbringer is the active Agent and [Wishfire] has not reached its maximum, consume all <ct color=#FFFFFF>Gash</ct> stacks on the target, up to a maximum of 3 stacks. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "3": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " ",
+        "Sharpness Cost "
+      ]
+    },
+    "EXSpecialAttackKindledLightFadingDarknessModified": {
+      "name": "EX Special Attack: Kindled Light - Fading Darkness (Modified)",
+      "desc": {
+        "0": "With enough Sharpness, after the final attack of <ct color=#FFFFFF>Basic Attack: Thornbreak</ct>, or after <ct color=#FFFFFF>Dodge Counter: Rising Embers</ct>, <ct color=#FFFFFF>Assist Follow-Up: Unfaltering Zeal</ct>, <ct color=#FFFFFF>Ultimate: \"Face the Road Ahead, Together\"</ct>, or <ct color=#FFFFFF>EX Special Attack: Nightburn - Dawnrise (Modified)</ct>, press <IconSpecialReadyEp /> to activate:",
+        "1": "Switch Eldreda onto the field and launch a coordinated attack involving all three Sunbringers, dealing <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "When the heavy attack hits an enemy with Gash, if [Wishfire] has not reached its maximum and Sunbringer remains the active Agent, consume all <ct color=#FFFFFF>Gash</ct> stacks on the target, up to a maximum of 3 stacks. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "3": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " ",
+        "Sharpness Cost "
+      ]
+    },
+    "EXSpecialAttackKindledLightTorchOfEternalDay": {
+      "name": "EX Special Attack: Kindled Light - Torch of Eternal Day",
+      "desc": {
+        "0": "With [Flag Order], press <IconSpecial /> to activate:",
+        "1": "Consume <ct color=#FFFFFF>Flag Order</ct> to switch in Eldreda and launch a powerful coordinated attack involving all three Sunbringers, dealing massive <ct color=#FF5521>Genesis Flare DMG</ct>. This also removes all [Embermark] from enemies to trigger 1 instance of [Emberburst].",
+        "2": "After using this skill, press <IconNormal /> to chain into the 4th attack of <ct color=#FFFFFF>Basic Attack: Flagbearer</ct>.",
+        "3": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " "
+      ]
+    }
+  },
+  "chain": {
+    "ChainAttackADreamForAll": {
+      "name": "Chain Attack: \"A Dream for All\"",
+      "desc": {
+        "0": "When a <ct color=#FFFFFF>Chain Attack</ct> is triggered, select the character to activate:",
+        "1": "Lindverne launches an attack, assisted by Eldreda, dealing <ct color=#FF5521>Genesis Flare DMG</ct>. Lindverne remains on the field afterward.",
+        "2": "When the heavy attack hits an enemy with Gash, if Sunbringer is the active Agent and [Wishfire] has not reached its maximum, consume all <ct color=#FFFFFF>Gash</ct> stacks on the target, up to a maximum of 3 stacks. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "3": "Character is invulnerable while using this skill.",
+        "4": "When Lindverne triggers a Daze Chain Attack window, Lindverne can be selected to activate this skill."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "UltimateFaceTheRoadAheadTogether": {
+      "name": "Ultimate: \"Face the Road Ahead, Together\"",
+      "desc": {
+        "0": "When Decibel Rating is at <ct color=#FFFFFF>Maximum</ct>, press <IconUltimateReady /> to activate:",
+        "1": "Lindverne launches a Coordinated Attack with Eldreda and Dracaene, with Lindverne remaining on the field, dealing massive <ct color=#FF5521>Genesis Flare Attribute Damage</ct>;",
+        "2": "After using this skill, if [Flag Order] is active, converts <ct color=#FFFFFF>[Flag Order]</ct> into [Wishcore]; if you have no <ct color=#FFFFFF>[Flag Order]</ct> and the skill hits a enemy that is Stunned, Sunbringer gains [Tune-Up]: the next time you gain <ct color=#FFFFFF>[Flag Order]</ct>, consume the <ct color=#FFFFFF>[Preparation]</ct> effect and convert <ct color=#FFFFFF>[Flag Order]</ct> into <ct color=#FFFFFF>[Wishcore]</ct>;",
+        "3": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "ChainAttackInTheNameOfSunbringer": {
+      "name": "Chain Attack: \"In the Name of Sunbringer\"",
+      "desc": {
+        "0": "When a <ct color=#FFFFFF>Chain Attack</ct> is triggered, select the character to activate:",
+        "1": "Eldreda launches an attack, assisted by Lindverne, dealing <ct color=#FF5521>Genesis Flare DMG</ct>. Eldreda remains on the field afterward.",
+        "2": "After using this skill, press <IconNormal /> to chain directly into the 4th attack of <ct color=#FFFFFF>Basic Attack: Flagbearer</ct>.",
+        "3": "When the heavy attack hits an enemy with Gash while Sunbringer is the active Agent, and [Wishfire] is not at maximum, consume all <ct color=#FFFFFF>Gash</ct> stacks on the target, up to a maximum of 3 stacks. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "4": "Character is invulnerable while using this skill.",
+        "5": "When Eldreda triggers a Daze Chain Attack window, Eldreda can be selected to activate this skill."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "UltimateThisWishShallReshapeTheWorld": {
+      "name": "Ultimate: \"This Wish, Shall Reshape the World\"",
+      "desc": {
+        "0": "With [Wishcore], press <IconUltimateReady /> to activate:",
+        "1": "Eldreda attacks using spatial distortion, then delivers a Finishing Move, dealing <ct color=#FF5521>Genesis Flare DMG</ct> and removing all [Embermark] from enemies to trigger 1 instance of [Emberburst].",
+        "2": "Upon activating this skill, increase the Stun duration of all Stunned enemies by 1s.",
+        "3": "When both <ct color=#FFFFFF>[Wishcore]</ct> and [Decibels] are sufficient, this skill takes priority.",
+        "4": "This skill is not counted as a heavy attack.",
+        "5": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " "
+      ]
+    }
+  },
+  "assist": {
+    "QuickAssistFearlessAid": {
+      "name": "Quick Assist: Fearless Aid",
+      "desc": {
+        "0": "When the active character is launched, press <IconSwitch /> to activate:",
+        "1": "Lindverne launches a series of attacks forward, dealing <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "After using this skill, press <IconNormal /> to quickly chain directly into the 3rd attack of <ct color=#FFFFFF>[Basic Attack: Thornbreak]</ct>.",
+        "3": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "AssistFollowUpUnfalteringZeal": {
+      "name": "Assist Follow-Up: Unfaltering Zeal",
+      "desc": {
+        "0": "Press <IconNormal /> after a <ct color=#FFFFFF>Defensive Assist</ct> to activate:",
+        "1": "Lindverne performs a swift slash forward, then detonates an explosion, dealing <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "After using this skill, press <IconNormal /> to quickly chain directly into the 4th attack of <ct color=#FFFFFF>Basic Attack: Thornbreak</ct>.",
+        "3": "During this skill, repeatedly press to continue slashing enemies.",
+        "4": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "QuickAssistBladesPath": {
+      "name": "Quick Assist: Blade's Path",
+      "desc": {
+        "0": "When the active character is launched, press <IconSwitch /> to activate:",
+        "1": "Eldreda launches a series of attacks forward, dealing <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "After using this skill, press <IconNormal /> to chain directly into the 4th attack of <ct color=#FFFFFF>Basic Attack: Flagbearer</ct>.",
+        "3": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "AssistFollowUpUnwaveringDevotion": {
+      "name": "Assist Follow-Up: Unwavering Devotion",
+      "desc": {
+        "0": "Press <IconNormal /> after a <ct color=#FFFFFF>Defensive Assist</ct> to activate:",
+        "1": "Eldreda performs a swift slash forward, then detonates an explosion, dealing <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "After using this skill, press <IconNormal /> to chain directly into the 4th attack of <ct color=#FFFFFF>Basic Attack: Flagbearer</ct>.",
+        "3": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "DefensiveAssistVowOfProtection": {
+      "name": "Defensive Assist: Vow of Protection",
+      "desc": {
+        "0": "When the on-field character is about to be attacked, press <IconSwitch /> to activate:",
+        "1": "Dracaene parries enemy attacks, accumulating a large amount of Daze.",
+        "2": "When Lindverne or Eldreda is on the field, this skill can also be activated by switching to the next character.",
+        "3": "When Sunbringer is in the squad, squad members are given higher priority for triggering <ct color=#FFFFFF>Defensive Assists</ct>. When <IconSwitch /> is pressed to switch to the next character just before the on-field character is attacked, Dracaene's <ct color=#FFFFFF>Defensive Assist</ct> priority is further increased.",
+        "4": "This skill has excellent parry capabilities, reducing the consumption of <ct color=#FFFFFF>Assist Points</ct> when blocking powerful attacks.",
+        "5": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        "Light Defensive ",
+        "Heavy Defensive ",
+        "Chain Defensive "
+      ]
+    },
+    "CounterAssistBastionOfHope": {
+      "name": "Counter Assist: Bastion of Hope",
+      "desc": {
+        "0": "When Dracaene or the on-field character is about to be hit by certain enemies' Control Skills, press <IconSwitch /> to activate:",
+        "1": "Engages the enemy in a power struggle. Win the struggle to neutralize the enemy's Control Skill and deal <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "2": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " "
+      ]
+    },
+    "AssistFollowUpLighthouseInTheSky": {
+      "name": "Assist Follow-Up: Lighthouse in the Sky",
+      "desc": {
+        "0": "After using a <ct color=#FFFFFF>Counter Assist</ct>, press <IconNormal /> to activate:",
+        "1": "Dracaene deals massive <ct color=#FF5521>Genesis Flare DMG</ct>. When it hits an enemy, it adds one stack of Gash to the target.",
+        "2": "Character is invulnerable while using this skill."
+      },
+      "params": [
+        " "
+      ]
+    }
+  },
+  "core": {
+    "name": "Core Passive: Dream Manifestation = Genesis Reconstruction",
+    "desc": [
+      {
+        "0": "All damage dealt by Sunbringer's skills is Sharp DMG, and skill DMG Multipliers are calculated based on DEF. Certain instances of Sharp DMG accumulate Gash Buildup. When Gash Buildup reaches its maximum, the enemy enters the Gash state. <ct color=#FFFFFF>Gash</ct> can stack up to 3 times. When the heavy attack of certain Sunbringer skills hits an enemy affected by <ct color=#FFFFFF>Gash</ct>, if Sunbringer is the active Agent and [Wishfire] has not reached its maximum, all <ct color=#FFFFFF>Gash</ct> stacks on the target are consumed. When an enemy affected by <ct color=#FFFFFF>Gash</ct> is defeated, all of its <ct color=#FFFFFF>Gash</ct> stacks are also consumed. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "1": "When a CRIT is triggered, Sharp DMG is not affected by CRIT DMG bonuses. Instead, Laceration DMG bonuses are applied. If CRIT Rate exceeds 100% and a CRIT is triggered, an additional Laceration check is performed based on the excess CRIT Rate. If Laceration is triggered, the Laceration DMG Bonus is applied an additional time. For every 1% of Sunbringer's initial CRIT DMG, initial CRIT Rate is increased by 0.35%.",
+        "2": "Upon entering the battlefield, Sunbringer immediately recovers 60 Sharpness. In Investigation Zone mode, this effect can trigger once every 180s.",
+        "3": "Upon entering combat, Sunbringer gains the [Eternal Day] effect, increasing CRIT Rate by <ct color=#2BAD00>22%</ct> and causing damage dealt to ignore <ct color=#2BAD00>11%</ct> of the target's DEF. The <ct color=#FFFFFF>Eternal Day</ct> state lasts for 20s. While another squad member or Dracaene is the active Agent, the duration stops decreasing. Sunbringer regains the <ct color=#FFFFFF>Eternal Day</ct> effect when using any <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>.",
+        "4": "Daze dealt by Dracaene's <ct color=#FFFFFF>Defensive Assist</ct> is increased by 50%. Successfully parrying an enemy attack accumulates a small amount of Gash Buildup on the enemy. Gash Buildup Rate from Eldreda's and Lindverne's <ct color=#FFFFFF>Assist Follow-Up</ct> is increased by 15%, and damage dealt is increased by 20%.",
+        "5": "When any Agent in the squad triggers <ct color=#FFFFFF>Maim</ct>, Sunbringer gains 40 <ct color=#FFFFFF>Wishfire</ct> for each stack of <ct color=#FFFFFF>Gash</ct> removed, up to a maximum of 160 <ct color=#FFFFFF>Wishfire</ct>. When Sunbringer has at least 120 <ct color=#FFFFFF>Wishfire</ct> and holds no [Chain Teeth], [Flag Order], or [Wishcore], 120 <ct color=#FFFFFF>Wishfire</ct> can be consumed to use <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>.",
+        "6": "When a squad member triggers <ct color=#FFFFFF>Maim</ct>, if Sunbringer is off-field, has enough <ct color=#FFFFFF>Wishfire</ct>, and holds no <ct color=#FFFFFF>Chain Teeth</ct>, <ct color=#FFFFFF>Flag Order</ct>, or <ct color=#FFFFFF>Wishcore</ct>, a <ct color=#FFFFFF>Quick Assist</ct> is triggered. When Sunbringer switches onto the field through this <ct color=#FFFFFF>Quick Assist</ct>, 120 <ct color=#FFFFFF>Wishfire</ct> is consumed to immediately activate <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>. This effect can trigger once every 3s.",
+        "7": "When Sunbringer hits an enemy and deals DMG with <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>, <ct color=#FFFFFF>EX Special Attack: Nightburn - Eternal Darkness's Demise</ct>, <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct>, <ct color=#FFFFFF>Ultimate: \"Face the Road Ahead, Together\"</ct>, or <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct>, the target accumulates [Embermark], with the amount of <ct color=#FFFFFF>Embermark</ct> equal to 60% of the actual DMG dealt by the skill. <ct color=#FFFFFF>Embermark</ct> can also be accumulated when any Agent in the squad deals <ct color=#FFFFFF>Maim</ct> DMG, equal to 40% of the actual DMG dealt. When the finishing blow of Eldreda's <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct> or <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct> hits an enemy, all <ct color=#FFFFFF>Embermark</ct> is removed to trigger 1 instance of [Emberburst], directly reducing the target's HP by an equivalent amount.",
+        "8": "When Sunbringer's attacks hit Normal or Elite enemies, or when the heavy attack of an <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Chain Attack</ct> hits a Boss enemy, if the target's accumulated <ct color=#FFFFFF>Embermark</ct> is equal to or greater than its remaining HP, the target is executed."
+      },
+      {
+        "0": "All damage dealt by Sunbringer's skills is Sharp DMG, and skill DMG Multipliers are calculated based on DEF. Certain instances of Sharp DMG accumulate Gash Buildup. When Gash Buildup reaches its maximum, the enemy enters the Gash state. <ct color=#FFFFFF>Gash</ct> can stack up to 3 times. When the heavy attack of certain Sunbringer skills hits an enemy affected by <ct color=#FFFFFF>Gash</ct>, if Sunbringer is the active Agent and [Wishfire] has not reached its maximum, all <ct color=#FFFFFF>Gash</ct> stacks on the target are consumed. When an enemy affected by <ct color=#FFFFFF>Gash</ct> is defeated, all of its <ct color=#FFFFFF>Gash</ct> stacks are also consumed. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "1": "When a CRIT is triggered, Sharp DMG is not affected by CRIT DMG bonuses. Instead, Laceration DMG bonuses are applied. If CRIT Rate exceeds 100% and a CRIT is triggered, an additional Laceration check is performed based on the excess CRIT Rate. If Laceration is triggered, the Laceration DMG Bonus is applied an additional time. For every 1% of Sunbringer's initial CRIT DMG, initial CRIT Rate is increased by 0.35%.",
+        "2": "Upon entering the battlefield, Sunbringer immediately recovers 60 Sharpness. In Investigation Zone mode, this effect can trigger once every 180s.",
+        "3": "Upon entering combat, Sunbringer gains the [Eternal Day] effect, increasing CRIT Rate by <ct color=#2BAD00>25%</ct> and causing damage dealt to ignore <ct color=#2BAD00>12.5%</ct> of the target's DEF. The <ct color=#FFFFFF>Eternal Day</ct> state lasts for 20s. While another squad member or Dracaene is the active Agent, the duration stops decreasing. Sunbringer regains the <ct color=#FFFFFF>Eternal Day</ct> effect when using any <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>.",
+        "4": "Daze dealt by Dracaene's <ct color=#FFFFFF>Defensive Assist</ct> is increased by 50%. Successfully parrying an enemy attack accumulates a small amount of Gash Buildup on the enemy. Gash Buildup Rate from Eldreda's and Lindverne's <ct color=#FFFFFF>Assist Follow-Up</ct> is increased by 15%, and damage dealt is increased by 20%.",
+        "5": "When any Agent in the squad triggers <ct color=#FFFFFF>Maim</ct>, Sunbringer gains 40 <ct color=#FFFFFF>Wishfire</ct> for each stack of <ct color=#FFFFFF>Gash</ct> removed, up to a maximum of 160 <ct color=#FFFFFF>Wishfire</ct>. When Sunbringer has at least 120 <ct color=#FFFFFF>Wishfire</ct> and holds no [Chain Teeth], [Flag Order], or [Wishcore], 120 <ct color=#FFFFFF>Wishfire</ct> can be consumed to use <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>.",
+        "6": "When a squad member triggers <ct color=#FFFFFF>Maim</ct>, if Sunbringer is off-field, has enough <ct color=#FFFFFF>Wishfire</ct>, and holds no <ct color=#FFFFFF>Chain Teeth</ct>, <ct color=#FFFFFF>Flag Order</ct>, or <ct color=#FFFFFF>Wishcore</ct>, a <ct color=#FFFFFF>Quick Assist</ct> is triggered. When Sunbringer switches onto the field through this <ct color=#FFFFFF>Quick Assist</ct>, 120 <ct color=#FFFFFF>Wishfire</ct> is consumed to immediately activate <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>. This effect can trigger once every 3s.",
+        "7": "When Sunbringer hits an enemy and deals DMG with <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>, <ct color=#FFFFFF>EX Special Attack: Nightburn - Eternal Darkness's Demise</ct>, <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct>, <ct color=#FFFFFF>Ultimate: \"Face the Road Ahead, Together\"</ct>, or <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct>, the target accumulates [Embermark], with the amount of <ct color=#FFFFFF>Embermark</ct> equal to 60% of the actual DMG dealt by the skill. <ct color=#FFFFFF>Embermark</ct> can also be accumulated when any Agent in the squad deals <ct color=#FFFFFF>Maim</ct> DMG, equal to 40% of the actual DMG dealt. When the finishing blow of Eldreda's <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct> or <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct> hits an enemy, all <ct color=#FFFFFF>Embermark</ct> is removed to trigger 1 instance of [Emberburst], directly reducing the target's HP by an equivalent amount.",
+        "8": "When Sunbringer's attacks hit Normal or Elite enemies, or when the heavy attack of an <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Chain Attack</ct> hits a Boss enemy, if the target's accumulated <ct color=#FFFFFF>Embermark</ct> is equal to or greater than its remaining HP, the target is executed."
+      },
+      {
+        "0": "All damage dealt by Sunbringer's skills is Sharp DMG, and skill DMG Multipliers are calculated based on DEF. Certain instances of Sharp DMG accumulate Gash Buildup. When Gash Buildup reaches its maximum, the enemy enters the Gash state. <ct color=#FFFFFF>Gash</ct> can stack up to 3 times. When the heavy attack of certain Sunbringer skills hits an enemy affected by <ct color=#FFFFFF>Gash</ct>, if Sunbringer is the active Agent and [Wishfire] has not reached its maximum, all <ct color=#FFFFFF>Gash</ct> stacks on the target are consumed. When an enemy affected by <ct color=#FFFFFF>Gash</ct> is defeated, all of its <ct color=#FFFFFF>Gash</ct> stacks are also consumed. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "1": "When a CRIT is triggered, Sharp DMG is not affected by CRIT DMG bonuses. Instead, Laceration DMG bonuses are applied. If CRIT Rate exceeds 100% and a CRIT is triggered, an additional Laceration check is performed based on the excess CRIT Rate. If Laceration is triggered, the Laceration DMG Bonus is applied an additional time. For every 1% of Sunbringer's initial CRIT DMG, initial CRIT Rate is increased by 0.35%.",
+        "2": "Upon entering the battlefield, Sunbringer immediately recovers 60 Sharpness. In Investigation Zone mode, this effect can trigger once every 180s.",
+        "3": "Upon entering combat, Sunbringer gains the [Eternal Day] effect, increasing CRIT Rate by <ct color=#2BAD00>28%</ct> and causing damage dealt to ignore <ct color=#2BAD00>14%</ct> of the target's DEF. The <ct color=#FFFFFF>Eternal Day</ct> state lasts for 20s. While another squad member or Dracaene is the active Agent, the duration stops decreasing. Sunbringer regains the <ct color=#FFFFFF>Eternal Day</ct> effect when using any <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>.",
+        "4": "Daze dealt by Dracaene's <ct color=#FFFFFF>Defensive Assist</ct> is increased by 50%. Successfully parrying an enemy attack accumulates a small amount of Gash Buildup on the enemy. Gash Buildup Rate from Eldreda's and Lindverne's <ct color=#FFFFFF>Assist Follow-Up</ct> is increased by 15%, and damage dealt is increased by 20%.",
+        "5": "When any Agent in the squad triggers <ct color=#FFFFFF>Maim</ct>, Sunbringer gains 40 <ct color=#FFFFFF>Wishfire</ct> for each stack of <ct color=#FFFFFF>Gash</ct> removed, up to a maximum of 160 <ct color=#FFFFFF>Wishfire</ct>. When Sunbringer has at least 120 <ct color=#FFFFFF>Wishfire</ct> and holds no [Chain Teeth], [Flag Order], or [Wishcore], 120 <ct color=#FFFFFF>Wishfire</ct> can be consumed to use <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>.",
+        "6": "When a squad member triggers <ct color=#FFFFFF>Maim</ct>, if Sunbringer is off-field, has enough <ct color=#FFFFFF>Wishfire</ct>, and holds no <ct color=#FFFFFF>Chain Teeth</ct>, <ct color=#FFFFFF>Flag Order</ct>, or <ct color=#FFFFFF>Wishcore</ct>, a <ct color=#FFFFFF>Quick Assist</ct> is triggered. When Sunbringer switches onto the field through this <ct color=#FFFFFF>Quick Assist</ct>, 120 <ct color=#FFFFFF>Wishfire</ct> is consumed to immediately activate <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>. This effect can trigger once every 3s.",
+        "7": "When Sunbringer hits an enemy and deals DMG with <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>, <ct color=#FFFFFF>EX Special Attack: Nightburn - Eternal Darkness's Demise</ct>, <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct>, <ct color=#FFFFFF>Ultimate: \"Face the Road Ahead, Together\"</ct>, or <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct>, the target accumulates [Embermark], with the amount of <ct color=#FFFFFF>Embermark</ct> equal to 60% of the actual DMG dealt by the skill. <ct color=#FFFFFF>Embermark</ct> can also be accumulated when any Agent in the squad deals <ct color=#FFFFFF>Maim</ct> DMG, equal to 40% of the actual DMG dealt. When the finishing blow of Eldreda's <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct> or <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct> hits an enemy, all <ct color=#FFFFFF>Embermark</ct> is removed to trigger 1 instance of [Emberburst], directly reducing the target's HP by an equivalent amount.",
+        "8": "When Sunbringer's attacks hit Normal or Elite enemies, or when the heavy attack of an <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Chain Attack</ct> hits a Boss enemy, if the target's accumulated <ct color=#FFFFFF>Embermark</ct> is equal to or greater than its remaining HP, the target is executed."
+      },
+      {
+        "0": "All damage dealt by Sunbringer's skills is Sharp DMG, and skill DMG Multipliers are calculated based on DEF. Certain instances of Sharp DMG accumulate Gash Buildup. When Gash Buildup reaches its maximum, the enemy enters the Gash state. <ct color=#FFFFFF>Gash</ct> can stack up to 3 times. When the heavy attack of certain Sunbringer skills hits an enemy affected by <ct color=#FFFFFF>Gash</ct>, if Sunbringer is the active Agent and [Wishfire] has not reached its maximum, all <ct color=#FFFFFF>Gash</ct> stacks on the target are consumed. When an enemy affected by <ct color=#FFFFFF>Gash</ct> is defeated, all of its <ct color=#FFFFFF>Gash</ct> stacks are also consumed. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "1": "When a CRIT is triggered, Sharp DMG is not affected by CRIT DMG bonuses. Instead, Laceration DMG bonuses are applied. If CRIT Rate exceeds 100% and a CRIT is triggered, an additional Laceration check is performed based on the excess CRIT Rate. If Laceration is triggered, the Laceration DMG Bonus is applied an additional time. For every 1% of Sunbringer's initial CRIT DMG, initial CRIT Rate is increased by 0.35%.",
+        "2": "Upon entering the battlefield, Sunbringer immediately recovers 60 Sharpness. In Investigation Zone mode, this effect can trigger once every 180s.",
+        "3": "Upon entering combat, Sunbringer gains the [Eternal Day] effect, increasing CRIT Rate by <ct color=#2BAD00>31%</ct> and causing damage dealt to ignore <ct color=#2BAD00>15.5%</ct> of the target's DEF. The <ct color=#FFFFFF>Eternal Day</ct> state lasts for 20s. While another squad member or Dracaene is the active Agent, the duration stops decreasing. Sunbringer regains the <ct color=#FFFFFF>Eternal Day</ct> effect when using any <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>.",
+        "4": "Daze dealt by Dracaene's <ct color=#FFFFFF>Defensive Assist</ct> is increased by 50%. Successfully parrying an enemy attack accumulates a small amount of Gash Buildup on the enemy. Gash Buildup Rate from Eldreda's and Lindverne's <ct color=#FFFFFF>Assist Follow-Up</ct> is increased by 15%, and damage dealt is increased by 20%.",
+        "5": "When any Agent in the squad triggers <ct color=#FFFFFF>Maim</ct>, Sunbringer gains 40 <ct color=#FFFFFF>Wishfire</ct> for each stack of <ct color=#FFFFFF>Gash</ct> removed, up to a maximum of 160 <ct color=#FFFFFF>Wishfire</ct>. When Sunbringer has at least 120 <ct color=#FFFFFF>Wishfire</ct> and holds no [Chain Teeth], [Flag Order], or [Wishcore], 120 <ct color=#FFFFFF>Wishfire</ct> can be consumed to use <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>.",
+        "6": "When a squad member triggers <ct color=#FFFFFF>Maim</ct>, if Sunbringer is off-field, has enough <ct color=#FFFFFF>Wishfire</ct>, and holds no <ct color=#FFFFFF>Chain Teeth</ct>, <ct color=#FFFFFF>Flag Order</ct>, or <ct color=#FFFFFF>Wishcore</ct>, a <ct color=#FFFFFF>Quick Assist</ct> is triggered. When Sunbringer switches onto the field through this <ct color=#FFFFFF>Quick Assist</ct>, 120 <ct color=#FFFFFF>Wishfire</ct> is consumed to immediately activate <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>. This effect can trigger once every 3s.",
+        "7": "When Sunbringer hits an enemy and deals DMG with <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>, <ct color=#FFFFFF>EX Special Attack: Nightburn - Eternal Darkness's Demise</ct>, <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct>, <ct color=#FFFFFF>Ultimate: \"Face the Road Ahead, Together\"</ct>, or <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct>, the target accumulates [Embermark], with the amount of <ct color=#FFFFFF>Embermark</ct> equal to 60% of the actual DMG dealt by the skill. <ct color=#FFFFFF>Embermark</ct> can also be accumulated when any Agent in the squad deals <ct color=#FFFFFF>Maim</ct> DMG, equal to 40% of the actual DMG dealt. When the finishing blow of Eldreda's <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct> or <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct> hits an enemy, all <ct color=#FFFFFF>Embermark</ct> is removed to trigger 1 instance of [Emberburst], directly reducing the target's HP by an equivalent amount.",
+        "8": "When Sunbringer's attacks hit Normal or Elite enemies, or when the heavy attack of an <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Chain Attack</ct> hits a Boss enemy, if the target's accumulated <ct color=#FFFFFF>Embermark</ct> is equal to or greater than its remaining HP, the target is executed."
+      },
+      {
+        "0": "All damage dealt by Sunbringer's skills is Sharp DMG, and skill DMG Multipliers are calculated based on DEF. Certain instances of Sharp DMG accumulate Gash Buildup. When Gash Buildup reaches its maximum, the enemy enters the Gash state. <ct color=#FFFFFF>Gash</ct> can stack up to 3 times. When the heavy attack of certain Sunbringer skills hits an enemy affected by <ct color=#FFFFFF>Gash</ct>, if Sunbringer is the active Agent and [Wishfire] has not reached its maximum, all <ct color=#FFFFFF>Gash</ct> stacks on the target are consumed. When an enemy affected by <ct color=#FFFFFF>Gash</ct> is defeated, all of its <ct color=#FFFFFF>Gash</ct> stacks are also consumed. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "1": "When a CRIT is triggered, Sharp DMG is not affected by CRIT DMG bonuses. Instead, Laceration DMG bonuses are applied. If CRIT Rate exceeds 100% and a CRIT is triggered, an additional Laceration check is performed based on the excess CRIT Rate. If Laceration is triggered, the Laceration DMG Bonus is applied an additional time. For every 1% of Sunbringer's initial CRIT DMG, initial CRIT Rate is increased by 0.35%.",
+        "2": "Upon entering the battlefield, Sunbringer immediately recovers 60 Sharpness. In Investigation Zone mode, this effect can trigger once every 180s.",
+        "3": "Upon entering combat, Sunbringer gains the [Eternal Day] effect, increasing CRIT Rate by <ct color=#2BAD00>34%</ct> and causing damage dealt to ignore <ct color=#2BAD00>17%</ct> of the target's DEF. The <ct color=#FFFFFF>Eternal Day</ct> state lasts for 20s. While another squad member or Dracaene is the active Agent, the duration stops decreasing. Sunbringer regains the <ct color=#FFFFFF>Eternal Day</ct> effect when using any <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>.",
+        "4": "Daze dealt by Dracaene's <ct color=#FFFFFF>Defensive Assist</ct> is increased by 50%. Successfully parrying an enemy attack accumulates a small amount of Gash Buildup on the enemy. Gash Buildup Rate from Eldreda's and Lindverne's <ct color=#FFFFFF>Assist Follow-Up</ct> is increased by 15%, and damage dealt is increased by 20%.",
+        "5": "When any Agent in the squad triggers <ct color=#FFFFFF>Maim</ct>, Sunbringer gains 40 <ct color=#FFFFFF>Wishfire</ct> for each stack of <ct color=#FFFFFF>Gash</ct> removed, up to a maximum of 160 <ct color=#FFFFFF>Wishfire</ct>. When Sunbringer has at least 120 <ct color=#FFFFFF>Wishfire</ct> and holds no [Chain Teeth], [Flag Order], or [Wishcore], 120 <ct color=#FFFFFF>Wishfire</ct> can be consumed to use <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>.",
+        "6": "When a squad member triggers <ct color=#FFFFFF>Maim</ct>, if Sunbringer is off-field, has enough <ct color=#FFFFFF>Wishfire</ct>, and holds no <ct color=#FFFFFF>Chain Teeth</ct>, <ct color=#FFFFFF>Flag Order</ct>, or <ct color=#FFFFFF>Wishcore</ct>, a <ct color=#FFFFFF>Quick Assist</ct> is triggered. When Sunbringer switches onto the field through this <ct color=#FFFFFF>Quick Assist</ct>, 120 <ct color=#FFFFFF>Wishfire</ct> is consumed to immediately activate <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>. This effect can trigger once every 3s.",
+        "7": "When Sunbringer hits an enemy and deals DMG with <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>, <ct color=#FFFFFF>EX Special Attack: Nightburn - Eternal Darkness's Demise</ct>, <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct>, <ct color=#FFFFFF>Ultimate: \"Face the Road Ahead, Together\"</ct>, or <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct>, the target accumulates [Embermark], with the amount of <ct color=#FFFFFF>Embermark</ct> equal to 60% of the actual DMG dealt by the skill. <ct color=#FFFFFF>Embermark</ct> can also be accumulated when any Agent in the squad deals <ct color=#FFFFFF>Maim</ct> DMG, equal to 40% of the actual DMG dealt. When the finishing blow of Eldreda's <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct> or <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct> hits an enemy, all <ct color=#FFFFFF>Embermark</ct> is removed to trigger 1 instance of [Emberburst], directly reducing the target's HP by an equivalent amount.",
+        "8": "When Sunbringer's attacks hit Normal or Elite enemies, or when the heavy attack of an <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Chain Attack</ct> hits a Boss enemy, if the target's accumulated <ct color=#FFFFFF>Embermark</ct> is equal to or greater than its remaining HP, the target is executed."
+      },
+      {
+        "0": "All damage dealt by Sunbringer's skills is Sharp DMG, and skill DMG Multipliers are calculated based on DEF. Certain instances of Sharp DMG accumulate Gash Buildup. When Gash Buildup reaches its maximum, the enemy enters the Gash state. <ct color=#FFFFFF>Gash</ct> can stack up to 3 times. When the heavy attack of certain Sunbringer skills hits an enemy affected by <ct color=#FFFFFF>Gash</ct>, if Sunbringer is the active Agent and [Wishfire] has not reached its maximum, all <ct color=#FFFFFF>Gash</ct> stacks on the target are consumed. When an enemy affected by <ct color=#FFFFFF>Gash</ct> is defeated, all of its <ct color=#FFFFFF>Gash</ct> stacks are also consumed. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "1": "When a CRIT is triggered, Sharp DMG is not affected by CRIT DMG bonuses. Instead, Laceration DMG bonuses are applied. If CRIT Rate exceeds 100% and a CRIT is triggered, an additional Laceration check is performed based on the excess CRIT Rate. If Laceration is triggered, the Laceration DMG Bonus is applied an additional time. For every 1% of Sunbringer's initial CRIT DMG, initial CRIT Rate is increased by 0.35%.",
+        "2": "Upon entering the battlefield, Sunbringer immediately recovers 60 Sharpness. In Investigation Zone mode, this effect can trigger once every 180s.",
+        "3": "Upon entering combat, Sunbringer gains the [Eternal Day] effect, increasing CRIT Rate by <ct color=#2BAD00>37%</ct> and causing damage dealt to ignore <ct color=#2BAD00>18.5%</ct> of the target's DEF. The <ct color=#FFFFFF>Eternal Day</ct> state lasts for 20s. While another squad member or Dracaene is the active Agent, the duration stops decreasing. Sunbringer regains the <ct color=#FFFFFF>Eternal Day</ct> effect when using any <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>.",
+        "4": "Daze dealt by Dracaene's <ct color=#FFFFFF>Defensive Assist</ct> is increased by 50%. Successfully parrying an enemy attack accumulates a small amount of Gash Buildup on the enemy. Gash Buildup Rate from Eldreda's and Lindverne's <ct color=#FFFFFF>Assist Follow-Up</ct> is increased by 15%, and damage dealt is increased by 20%.",
+        "5": "When any Agent in the squad triggers <ct color=#FFFFFF>Maim</ct>, Sunbringer gains 40 <ct color=#FFFFFF>Wishfire</ct> for each stack of <ct color=#FFFFFF>Gash</ct> removed, up to a maximum of 160 <ct color=#FFFFFF>Wishfire</ct>. When Sunbringer has at least 120 <ct color=#FFFFFF>Wishfire</ct> and holds no [Chain Teeth], [Flag Order], or [Wishcore], 120 <ct color=#FFFFFF>Wishfire</ct> can be consumed to use <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>.",
+        "6": "When a squad member triggers <ct color=#FFFFFF>Maim</ct>, if Sunbringer is off-field, has enough <ct color=#FFFFFF>Wishfire</ct>, and holds no <ct color=#FFFFFF>Chain Teeth</ct>, <ct color=#FFFFFF>Flag Order</ct>, or <ct color=#FFFFFF>Wishcore</ct>, a <ct color=#FFFFFF>Quick Assist</ct> is triggered. When Sunbringer switches onto the field through this <ct color=#FFFFFF>Quick Assist</ct>, 120 <ct color=#FFFFFF>Wishfire</ct> is consumed to immediately activate <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>. This effect can trigger once every 3s.",
+        "7": "When Sunbringer hits an enemy and deals DMG with <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>, <ct color=#FFFFFF>EX Special Attack: Nightburn - Eternal Darkness's Demise</ct>, <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct>, <ct color=#FFFFFF>Ultimate: \"Face the Road Ahead, Together\"</ct>, or <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct>, the target accumulates [Embermark], with the amount of <ct color=#FFFFFF>Embermark</ct> equal to 60% of the actual DMG dealt by the skill. <ct color=#FFFFFF>Embermark</ct> can also be accumulated when any Agent in the squad deals <ct color=#FFFFFF>Maim</ct> DMG, equal to 40% of the actual DMG dealt. When the finishing blow of Eldreda's <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct> or <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct> hits an enemy, all <ct color=#FFFFFF>Embermark</ct> is removed to trigger 1 instance of [Emberburst], directly reducing the target's HP by an equivalent amount.",
+        "8": "When Sunbringer's attacks hit Normal or Elite enemies, or when the heavy attack of an <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Chain Attack</ct> hits a Boss enemy, if the target's accumulated <ct color=#FFFFFF>Embermark</ct> is equal to or greater than its remaining HP, the target is executed."
+      },
+      {
+        "0": "All damage dealt by Sunbringer's skills is Sharp DMG, and skill DMG Multipliers are calculated based on DEF. Certain instances of Sharp DMG accumulate Gash Buildup. When Gash Buildup reaches its maximum, the enemy enters the Gash state. <ct color=#FFFFFF>Gash</ct> can stack up to 3 times. When the heavy attack of certain Sunbringer skills hits an enemy affected by <ct color=#FFFFFF>Gash</ct>, if Sunbringer is the active Agent and [Wishfire] has not reached its maximum, all <ct color=#FFFFFF>Gash</ct> stacks on the target are consumed. When an enemy affected by <ct color=#FFFFFF>Gash</ct> is defeated, all of its <ct color=#FFFFFF>Gash</ct> stacks are also consumed. For each stack of <ct color=#FFFFFF>Gash</ct> consumed, trigger 1 instance of Maim on the target, dealing additional area <ct color=#FF5521>Genesis Flare DMG</ct>.",
+        "1": "When a CRIT is triggered, Sharp DMG is not affected by CRIT DMG bonuses. Instead, Laceration DMG bonuses are applied. If CRIT Rate exceeds 100% and a CRIT is triggered, an additional Laceration check is performed based on the excess CRIT Rate. If Laceration is triggered, the Laceration DMG Bonus is applied an additional time. For every 1% of Sunbringer's initial CRIT DMG, initial CRIT Rate is increased by 0.35%.",
+        "2": "Upon entering the battlefield, Sunbringer immediately recovers 60 Sharpness. In Investigation Zone mode, this effect can trigger once every 180s.",
+        "3": "Upon entering combat, Sunbringer gains the [Eternal Day] effect, increasing CRIT Rate by <ct color=#2BAD00>40%</ct> and causing damage dealt to ignore <ct color=#2BAD00>20%</ct> of the target's DEF. The <ct color=#FFFFFF>Eternal Day</ct> state lasts for 20s. While another squad member or Dracaene is the active Agent, the duration stops decreasing. Sunbringer regains the <ct color=#FFFFFF>Eternal Day</ct> effect when using any <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>.",
+        "4": "Daze dealt by Dracaene's <ct color=#FFFFFF>Defensive Assist</ct> is increased by 50%. Successfully parrying an enemy attack accumulates a small amount of Gash Buildup on the enemy. Gash Buildup Rate from Eldreda's and Lindverne's <ct color=#FFFFFF>Assist Follow-Up</ct> is increased by 15%, and damage dealt is increased by 20%.",
+        "5": "When any Agent in the squad triggers <ct color=#FFFFFF>Maim</ct>, Sunbringer gains 40 <ct color=#FFFFFF>Wishfire</ct> for each stack of <ct color=#FFFFFF>Gash</ct> removed, up to a maximum of 160 <ct color=#FFFFFF>Wishfire</ct>. When Sunbringer has at least 120 <ct color=#FFFFFF>Wishfire</ct> and holds no [Chain Teeth], [Flag Order], or [Wishcore], 120 <ct color=#FFFFFF>Wishfire</ct> can be consumed to use <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>.",
+        "6": "When a squad member triggers <ct color=#FFFFFF>Maim</ct>, if Sunbringer is off-field, has enough <ct color=#FFFFFF>Wishfire</ct>, and holds no <ct color=#FFFFFF>Chain Teeth</ct>, <ct color=#FFFFFF>Flag Order</ct>, or <ct color=#FFFFFF>Wishcore</ct>, a <ct color=#FFFFFF>Quick Assist</ct> is triggered. When Sunbringer switches onto the field through this <ct color=#FFFFFF>Quick Assist</ct>, 120 <ct color=#FFFFFF>Wishfire</ct> is consumed to immediately activate <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>. This effect can trigger once every 3s.",
+        "7": "When Sunbringer hits an enemy and deals DMG with <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>, <ct color=#FFFFFF>EX Special Attack: Nightburn - Eternal Darkness's Demise</ct>, <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct>, <ct color=#FFFFFF>Ultimate: \"Face the Road Ahead, Together\"</ct>, or <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct>, the target accumulates [Embermark], with the amount of <ct color=#FFFFFF>Embermark</ct> equal to 60% of the actual DMG dealt by the skill. <ct color=#FFFFFF>Embermark</ct> can also be accumulated when any Agent in the squad deals <ct color=#FFFFFF>Maim</ct> DMG, equal to 40% of the actual DMG dealt. When the finishing blow of Eldreda's <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct> or <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct> hits an enemy, all <ct color=#FFFFFF>Embermark</ct> is removed to trigger 1 instance of [Emberburst], directly reducing the target's HP by an equivalent amount.",
+        "8": "When Sunbringer's attacks hit Normal or Elite enemies, or when the heavy attack of an <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Chain Attack</ct> hits a Boss enemy, if the target's accumulated <ct color=#FFFFFF>Embermark</ct> is equal to or greater than its remaining HP, the target is executed."
+      }
+    ]
+  },
+  "ability": {
+    "name": "Additional Ability: Mark of a Leader",
+    "desc": {
+      "0": "When another character in your squad is a <ct color=#FFFFFF>Stun</ct>, <ct color=#FFFFFF>Defense</ct>, or <ct color=#FFFFFF>Armorer</ct> character:",
+      "1": "Upon entering combat, or when Sunbringer uses any <ct color=#FFFFFF>EX Special Attack</ct>, <ct color=#FFFFFF>Basic Attack: Flagbearer - Gathering Blades</ct>, <ct color=#FFFFFF>Chain Attack</ct>, or <ct color=#FFFFFF>Dash Attack: Expedition - Shadowrealm Assault</ct>, all <ct color=#FFFFFF>Armorer</ct> Agents in the squad enter the [All Wishes United] state. While in the <ct color=#FFFFFF>All Wishes United</ct> state, Laceration DMG is increased by <ct color=#FFFFFF>25%</ct> for 45s. Entering the <ct color=#FFFFFF>All Wishes United</ct> state again refreshes its duration."
+    }
+  },
+  "mindscapes": {
+    "1": {
+      "name": "The Reclusive Void Hunter",
+      "desc": "Upon entering the battlefield, Sunbringer immediately gains 120 [Wishfire]. In Investigation Zone mode, this effect can trigger once every 180s. When an enemy is defeated, Sunbringer restores 80 <ct color=#FFFFFF>Wishfire</ct>. This restoration effect can trigger once every 60s. Sunbringer's Gash Buildup Rate increases by 10%, and DMG dealt by skills ignores 15% of the enemy's <ct color=#FF5521>Fire DMG RES</ct>.",
+      "flavor": "..."
+    },
+    "2": {
+      "name": "Heir's Rebel Flag",
+      "desc": "When Sunbringer hits an enemy with other skills and deals Sharp DMG, she also builds up [Embermark] on the target, equal to 30% of the actual DMG dealt. When the whole squad triggers Maim and when Sunbringer builds up <ct color=#FFFFFF>[Embermark]</ct> on enemies, the final <ct color=#FFFFFF>[Embermark]</ct> amount is increased by 35%. After Sunbringer uses <ct color=#FFFFFF>[Basic Attack: Flagbearer - Gathering Blades]</ct>, she additionally restores 200 Decibels. Sunbringer's Decibel cap is increased by 1000.",
+      "flavor": "..."
+    },
+    "3": {
+      "name": "Three Glimmers of Hope",
+      "desc": "<ct color=#FFFFFF>Basic Attack</ct>, <ct color=#FFFFFF>Dodge</ct>, <ct color=#FFFFFF>Assist</ct>, <ct color=#FFFFFF>Special Attack</ct>, and <ct color=#FFFFFF>Chain Attack</ct> Lv. +2",
+      "flavor": "..."
+    },
+    "4": {
+      "name": "The Devotee's Phantom",
+      "desc": "When entering the battlefield, Sunbringer immediately gains 1,000 Decibels. This effect can trigger once every 180s in Investigation Zone mode. After Sunbringer uses <ct color=#FFFFFF>[Basic Attack: Flagbearer - Gathering Blades]</ct> for the first time after entering the battlefield, the next time <ct color=#FFFFFF>[EX Special Attack: Kindled Light - Torch of Eternal Day]</ct> or <ct color=#FFFFFF>[Ultimate: \"This Wish, Shall Reshape the World\"]</ct> causes the target to accumulate [Embermark], the <ct color=#FFFFFF>[Embermark]</ct> accumulation boost from <ct color=#FFFFFF>[Cinema: Heir's Banner of Rebellion]</ct> is further increased by 65%. This effect can trigger once every 180s in Investigation Zone mode. Sunbringer's DMG dealt is increased by 10%.",
+      "flavor": "..."
+    },
+    "5": {
+      "name": "Where We Belong",
+      "desc": "<ct color=#FFFFFF>Basic Attack</ct>, <ct color=#FFFFFF>Dodge</ct>, <ct color=#FFFFFF>Assist</ct>, <ct color=#FFFFFF>Special Attack</ct>, and <ct color=#FFFFFF>Chain Attack</ct> Lv. +2",
+      "flavor": "..."
+    },
+    "6": {
+      "name": "The Hope of Day Break",
+      "desc": {
+        "0": "When Sunbringer enters the battlefield, she gains 1 additional [Tune-Up] effect. This effect can trigger once every 180s in Investigation Zone mode.",
+        "1": "After Sunbringer uses <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct> to trigger [Emberburst], a special <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct> will quickly follow, without consuming <ct color=#FFFFFF>Flag Order</ct>.",
+        "2": "This <ct color=#FFFFFF>EX Special Attack: Kindled Light - Torch of Eternal Day</ct> deals no actual DMG, but directly applies [Embermark] to the target, equal to 80% of the <ct color=#FFFFFF>Embermark</ct> accumulated on the target from the preceding <ct color=#FFFFFF>Ultimate: \"This Wish, Shall Reshape the World\"</ct>. All <ct color=#FFFFFF>Embermark</ct> on the target is then removed, triggering <ct color=#FFFFFF>Emberburst</ct> once.",
+        "3": "DMG dealt by Sunbringer's skills ignores 15% of the target's DEF."
+      },
+      "flavor": "..."
+    }
+  },
+  "potential": {}
+}

@@ -5,6 +5,7 @@ import { JuFufu } from '@zenless-optimizer/zzz/formula'
 import { GameDesc, GameDescSlice } from '@zenless-optimizer/zzz/i18n'
 import { trans } from '../../util'
 import {
+  AbilityBodyText,
   CoreGameDesc,
   createBaseSheet,
   fieldForBuff,
@@ -27,7 +28,7 @@ function ImpactDescription() {
   return (
     <GameDescSlice
       ns="char_JuFufu_gen"
-      key18={`core.desc.${coreLevel}.3`}
+      key18={`core.desc.${coreLevel}.4`}
       from="While Ju Fufu"
       to="Impact increases by"
     />
@@ -40,7 +41,7 @@ function TigersRoarAtkDescription() {
   const mindscape = useEffectiveMindscape(key)
   return (
     <>
-      <CoreGameDesc characterKey={key} paragraph={1} />
+      <CoreGameDesc characterKey={key} paragraph={2} />
       <PrefixedLine prefix="M2" dimmed={mindscape < 2}>
         <GameDescSlice
           ns="char_JuFufu_gen"
@@ -53,6 +54,17 @@ function TigersRoarAtkDescription() {
   )
 }
 
+function AbilityDescription() {
+  return (
+    <>
+      <GameDesc ns="char_JuFufu_gen" key18="ability.desc.0" />
+      <AbilityBodyText characterKey={key}>
+        <GameDesc ns="char_JuFufu_gen" key18="ability.desc.2" />
+      </AbilityBodyText>
+    </>
+  )
+}
+
 const sheet = createBaseSheet(key, {
   // Tiger's Roar state is split into 3 conditionals (ATK→CD, DMG, Impact,
   // plus M4 CD), all linked so toggling any one flips the rest — they
@@ -60,6 +72,20 @@ const sheet = createBaseSheet(key, {
   // they grant. M2 CD is folded into the ATK→CD buff since both grant team
   // CRIT DMG.
   core: [
+    {
+      // ATK above 2,800 adds Impact (core paragraph 0, added in 3.4.12).
+      type: 'fields',
+      header: { icon: null, text: ch('core_atkImpact_header') },
+      description: (
+        <GameDescSlice
+          ns="char_JuFufu_gen"
+          key18="core.desc.6.0"
+          from="When Ju Fufu"
+          to="maximum additional increase"
+        />
+      ),
+      fields: [fieldForBuff(buff.core_atk_impact)],
+    },
     {
       type: 'conditional',
       conditional: {
@@ -74,7 +100,7 @@ const sheet = createBaseSheet(key, {
       type: 'conditional',
       conditional: {
         label: ch('tigersRoarDmgCond'),
-        description: <CoreGameDesc characterKey={key} paragraph={2} />,
+        description: <CoreGameDesc characterKey={key} paragraph={3} />,
         metadata: cond.tigers_roar_dmg,
         fields: [
           fieldForBuff(buff.core_chain_dmg_),
@@ -98,8 +124,57 @@ const sheet = createBaseSheet(key, {
       },
     },
   ],
-  // Ability (Aura of Authority) is Decibel economy — unmodeled by the engine.
-  ability: [],
+  ability: [
+    {
+      type: 'conditional',
+      conditional: {
+        label: ch('abilityAuraCond'),
+        description: <AbilityDescription />,
+        metadata: cond.aura_of_authority,
+        fields: [fieldForBuff(buff.ability_stun_)],
+      },
+    },
+  ],
+  potential: [
+    {
+      // The potential awakening only works while in Tiger's Roar, so it shares
+      // that state with the core conditionals.
+      type: 'conditional',
+      conditional: {
+        label: ch('potentialTigersRoarCond'),
+        description: <GameDesc ns="char_JuFufu_gen" key18="potential.desc.6" />,
+        metadata: cond.potential_tigers_roar,
+        fields: [
+          fieldForBuff(buff.potential_chain_dmg_),
+          fieldForBuff(buff.potential_ult_dmg_),
+          {
+            title: (
+              <ColorText color={getVariant(buff.potential_huWei_daze_.tag)}>
+                {ch('potential_huWei_daze_')}
+              </ColorText>
+            ),
+            fieldRef: buff.potential_huWei_daze_.tag,
+          },
+          {
+            title: (
+              <ColorText
+                color={getVariant(buff.potential_mountainKingsGame_daze_.tag)}
+              >
+                {ch('potential_mountainKingsGame_daze_')}
+              </ColorText>
+            ),
+            fieldRef: buff.potential_mountainKingsGame_daze_.tag,
+          },
+        ],
+        linked: [
+          'tigers_roar_atkToCd',
+          'tigers_roar_dmg',
+          'tigers_roar_impact',
+          'tigers_roar_m4_cd',
+        ],
+      },
+    },
+  ],
   m1: [
     {
       type: 'fields',

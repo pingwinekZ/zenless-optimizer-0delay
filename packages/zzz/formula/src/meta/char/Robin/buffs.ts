@@ -1,0 +1,112 @@
+// WARNING: Generated file, do not modify
+export const buffs = {
+  core_rousingAria_dmg_: {
+    sheet: 'Robin',
+    name: 'core_rousingAria_dmg_',
+    tag: {
+      et: 'display',
+      qt: 'combat',
+      q: 'common_dmg_',
+      sheet: 'Robin',
+      name: 'core_rousingAria_dmg_',
+    },
+    team: true,
+  },
+  core_guardianAria_def: {
+    sheet: 'Robin',
+    name: 'core_guardianAria_def',
+    tag: {
+      et: 'display',
+      qt: 'combat',
+      q: 'def',
+      sheet: 'Robin',
+      name: 'core_guardianAria_def',
+    },
+    team: true,
+  },
+  special_exSpecialHp_flat_dmg: {
+    sheet: 'Robin',
+    name: 'special_exSpecialHp_flat_dmg',
+    tag: {
+      et: 'display',
+      qt: 'combat',
+      q: 'flat_dmg',
+      sheet: 'Robin',
+      damageType1: 'exSpecial',
+      name: 'special_exSpecialHp_flat_dmg',
+    },
+    team: false,
+  },
+  ability_stunAtk: {
+    sheet: 'Robin',
+    name: 'ability_stunAtk',
+    tag: {
+      et: 'display',
+      qt: 'combat',
+      q: 'atk',
+      sheet: 'Robin',
+      name: 'ability_stunAtk',
+    },
+    team: true,
+  },
+  m1_accentBeatDefIgn_: {
+    sheet: 'Robin',
+    name: 'm1_accentBeatDefIgn_',
+    tag: {
+      et: 'display',
+      qt: 'combat',
+      q: 'defIgn_',
+      sheet: 'Robin',
+      name: 'm1_accentBeatDefIgn_',
+    },
+    team: true,
+  },
+  m2_aftershockResIgn_: {
+    sheet: 'Robin',
+    name: 'm2_aftershockResIgn_',
+    tag: {
+      et: 'display',
+      qt: 'combat',
+      q: 'resIgn_',
+      sheet: 'Robin',
+      name: 'm2_aftershockResIgn_',
+    },
+    team: true,
+  },
+  m4_dmg_: {
+    sheet: 'Robin',
+    name: 'm4_dmg_',
+    tag: {
+      et: 'display',
+      qt: 'combat',
+      q: 'common_dmg_',
+      sheet: 'Robin',
+      name: 'm4_dmg_',
+    },
+    team: false,
+  },
+  m6_sharp_dmg_: {
+    sheet: 'Robin',
+    name: 'm6_sharp_dmg_',
+    tag: {
+      et: 'display',
+      qt: 'combat',
+      q: 'sharp_dmg_',
+      sheet: 'Robin',
+      name: 'm6_sharp_dmg_',
+    },
+    team: true,
+  },
+  m6_exSpecialCrit_: {
+    sheet: 'Robin',
+    name: 'm6_exSpecialCrit_',
+    tag: {
+      et: 'display',
+      qt: 'combat',
+      q: 'crit_',
+      sheet: 'Robin',
+      name: 'm6_exSpecialCrit_',
+    },
+    team: false,
+  },
+} as const

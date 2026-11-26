@@ -328,6 +328,8 @@ export function extractCharPassiveFields(
     let fieldsDocIndex = 0
     let abilityFieldsDocIndex = 0
     section.documents.forEach((doc) => {
+      if (doc.type === 'fields' && (doc as FieldsDocument).hideInOptimize)
+        return
       if (doc.type === 'fields' && (doc.fields?.length || doc.description)) {
         const groupedFields: Field[] = []
         for (const field of doc.fields) {

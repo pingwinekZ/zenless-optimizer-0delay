@@ -12,5 +12,9 @@
   "m4Cond": "Fluttering Frock - Suspension / Featherbloom Hit · ATK",
   "m6_header": "DMG",
   "m6_ether_dmg_": "Ether DMG",
-  "m6AbloomCond": "Guard Feathers · DMG"
+  "m6AbloomCond": "Guard Feathers · DMG",
+  "potentialAb_header": "AB",
+  "potentialDmg_header": "DMG",
+  "potentialStacksCond": "Featherbloom Used · Squad DMG & AM",
+  "potential_featherbloom_anomBuildup_": "Featherbloom Anomaly Buildup Rate"
 }

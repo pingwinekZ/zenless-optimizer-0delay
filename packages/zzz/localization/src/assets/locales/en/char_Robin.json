@@ -1,0 +1,13 @@
+{
+  "rousingAriaCond": "Rousing Aria · DMG",
+  "guardianAriaCond": "Guardian Aria · Squad DEF",
+  "accentBeatCond": "Accent Beat · Guardian Aria DEF",
+  "m1AccentBeatCond": "Accent Beat · DEF Ignore",
+  "ability_header": "Stun Squadmates · ATK",
+  "exHpScaling_header": "Max HP Scaling",
+  "aftershockCond": "Aftershock · All-Attribute RES Ignore",
+  "m4_header": "DMG",
+  "m6_header": "Guardian Aria · Squad Sharp DMG",
+  "m6_crit_header": "Seismic Chorus · Guaranteed CRIT",
+  "m6_crit_field": "Seismic Chorus CRIT Rate"
+}

@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { compileTagMapValues, read } from '@zenless-optimizer/pando/engine'
 import type { CharacterKey } from '@zenless-optimizer/zzz/consts'
+import { mappedStats } from '@zenless-optimizer/zzz/stats'
 import {
   charTagMapNodeEntries,
   formulas,
@@ -144,12 +145,14 @@ test('per-attribute abloom values scale with core (AP * core %)', () => {
 test('Abloom instance is the core ratio times the original anomaly DMG', () => {
   // The core ratio is a multiplier on the original anomaly's DMG, not a bonus
   // added to the generic anomaly MV multiplier (which would be 1 + ratio).
+  // Potential is always at P6, so its Abloom DMG bonus multiplies the ratio.
   const calc = setup()
   const ratio = coreBuffValue(calc, 'core_ether_anom_mv_mult_')
   expect(ratio).toBeGreaterThan(0)
+  const potential_abloom_dmg_ = mappedStats.char.Vivian.potential.abloom_dmg_[6]
   expect(
     computeAbloom(calc, 'ether') / computeAnomaly(calc, 'ether')
-  ).toBeCloseTo(ratio, 4)
+  ).toBeCloseTo(ratio * (1 + potential_abloom_dmg_), 4)
 })
 
 test('M2 raises the Abloom ratio by 1.3 for all attributes', () => {

@@ -2,6 +2,7 @@ import {
   cmpGE,
   max,
   min,
+  type NumNode,
   prod,
   subscript,
   sum,
@@ -17,12 +18,14 @@ import {
   percent,
   register,
   registerBuff,
+  team,
   teamBuff,
 } from '../../util'
 import {
   dmgDazeAndAnomOverride,
   entriesForChar,
   getBaseTag,
+  hitBuff,
   registerAllDmgDazeAndAnom,
 } from '../util'
 
@@ -44,10 +47,39 @@ const {
   tigers_roar_impact,
   tigers_roar_m4_cd,
   m1_chain_stun,
+  potential_tigers_roar,
+  aura_of_authority,
 } = allBoolConditionals(key, undefined, {
   tigers_roar_m4_cd: 4,
   m1_chain_stun: 1,
 })
+
+// Core: ATK above the threshold adds Impact (+3.4 per 100 ATK, max +20).
+const core_atk_impact = ownBuff.combat.impact.add(
+  min(
+    dm.core.max_atk_impact,
+    prod(
+      max(0, sum(own.final.atk, -dm.core.atk_impact_threshold)),
+      dm.core.impact_per_atk,
+      percent(1 / dm.core.atk_impact_step)
+    )
+  )
+)
+// Additional Ability: Aura of Authority (requires another Attack/Rupture
+// character). While in Tiger's Roar, hits raise the enemy's Stun DMG
+// Multiplier.
+const ability_check = (node: NumNode | number) =>
+  cmpGE(
+    sum(
+      team.common.count.withSpecialty('attack'),
+      team.common.count.withSpecialty('rupture')
+    ),
+    1,
+    node
+  )
+const ability_stun_ = enemyDebuff.common.stun_.add(
+  ability_check(aura_of_authority.ifOn(percent(dm.ability.stun_)))
+)
 
 const core_crit_dmg_ = teamBuff.combat.crit_dmg_.add(
   tigers_roar_atkToCd.ifOn(
@@ -98,6 +130,23 @@ const m6_chain_dmg_ = ownBuff.combat.dmg_.addWithDmgType(
   cmpGE(char.mindscape, 6, percent(dm.m6.chain_dmg_))
 )
 
+// Potential awakening (always at P6): while in Tiger's Roar, Ju Fufu's own
+// Chain Attack / Ultimate DMG goes up, and both Hu Wei attacks deal more Daze.
+const potential_chain_dmg_ = ownBuff.combat.dmg_.addWithDmgType(
+  'chain',
+  potential_tigers_roar.ifOn(percent(dm.potential.chain_dmg_[6]))
+)
+const potential_ult_dmg_ = ownBuff.combat.dmg_.addWithDmgType(
+  'ult',
+  potential_tigers_roar.ifOn(percent(dm.potential.ult_dmg_[6]))
+)
+const potential_huWei_daze_ = ownBuff.combat.dazeInc_.add(
+  potential_tigers_roar.ifOn(percent(dm.potential.huWei_daze_[6]))
+)
+const potential_mountainKingsGame_daze_ = ownBuff.combat.dazeInc_.add(
+  potential_tigers_roar.ifOn(percent(dm.potential.mountainKingsGame_daze_[6]))
+)
+
 const sheet = register(
   key,
   // Handles base stats, core stats and Mindscapes 3 + 5
@@ -133,6 +182,17 @@ const sheet = register(
       { damageType1: 'dash' },
       'atk'
     ),
+    // Basic Attack: Hu Wei (potential awakening adds Daze)
+    dmgDazeAndAnomOverride(
+      dm,
+      'basic',
+      'BasicAttackHuWei',
+      0,
+      { ...baseTag, damageType1: 'basic' },
+      'atk',
+      undefined,
+      potential_huWei_daze_
+    ),
     // Dash Attack Tiger Seven Forms Mountain King's Game is physical
     dmgDazeAndAnomOverride(
       dm,
@@ -140,7 +200,9 @@ const sheet = register(
       'DashAttackTigerSevenFormsMountainKingsGame',
       0,
       { damageType1: 'dash' },
-      'atk'
+      'atk',
+      undefined,
+      potential_mountainKingsGame_daze_
     ),
     // Chain Attack Suppressing Tiger Cauldron is an aftershock
     dmgDazeAndAnomOverride(
@@ -178,6 +240,8 @@ const sheet = register(
   ),
 
   // Buffs
+  registerBuff('ability_stun_', ability_stun_, undefined, true),
+  registerBuff('core_atk_impact', core_atk_impact),
   registerBuff('core_crit_dmg_', core_crit_dmg_, undefined, true),
   registerBuff('core_chain_dmg_', core_chain_dmg_, undefined, true),
   registerBuff('core_ult_dmg_', core_ult_dmg_, undefined, true),
@@ -190,6 +254,13 @@ const sheet = register(
     true
   ),
   registerBuff('m4_crit_dmg_', m4_crit_dmg_),
-  registerBuff('m6_chain_dmg_', m6_chain_dmg_)
+  registerBuff('m6_chain_dmg_', m6_chain_dmg_),
+  registerBuff('potential_chain_dmg_', potential_chain_dmg_),
+  registerBuff('potential_ult_dmg_', potential_ult_dmg_),
+  hitBuff('potential_huWei_daze_', potential_huWei_daze_),
+  hitBuff(
+    'potential_mountainKingsGame_daze_',
+    potential_mountainKingsGame_daze_
+  )
 )
 export default sheet

@@ -1,0 +1,1458 @@
+{
+  "format": "ZOOD",
+  "version": 1,
+  "dbVersion": 6,
+  "source": "Zenless Optimizer",
+  "discs": [
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_4_hp__anomProf+hp+atk+def_1224_0",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "4",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "hp_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 1
+        },
+        {
+          "key": "hp",
+          "upgrades": 2
+        },
+        {
+          "key": "atk",
+          "upgrades": 2
+        },
+        {
+          "key": "def",
+          "upgrades": 4
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_5_atk__def+hp_+def_+pen_1413_1",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "5",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "atk_",
+      "substats": [
+        {
+          "key": "def",
+          "upgrades": 1
+        },
+        {
+          "key": "hp_",
+          "upgrades": 4
+        },
+        {
+          "key": "def_",
+          "upgrades": 1
+        },
+        {
+          "key": "pen",
+          "upgrades": 3
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_6_def__pen+crit_+crit_dmg_+anomProf_2124_2",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "6",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "def_",
+      "substats": [
+        {
+          "key": "pen",
+          "upgrades": 2
+        },
+        {
+          "key": "crit_",
+          "upgrades": 1
+        },
+        {
+          "key": "crit_dmg_",
+          "upgrades": 2
+        },
+        {
+          "key": "anomProf",
+          "upgrades": 4
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_4_crit__anomProf+hp+atk+def_2313_3",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "4",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "crit_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 2
+        },
+        {
+          "key": "hp",
+          "upgrades": 3
+        },
+        {
+          "key": "atk",
+          "upgrades": 1
+        },
+        {
+          "key": "def",
+          "upgrades": 3
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_5_electric_dmg__anomProf+hp+atk+def_3141_4",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "5",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "electric_dmg_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 3
+        },
+        {
+          "key": "hp",
+          "upgrades": 1
+        },
+        {
+          "key": "atk",
+          "upgrades": 4
+        },
+        {
+          "key": "def",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_6_enerRegen__def+hp_+atk_+def__4131_5",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "6",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "enerRegen_",
+      "substats": [
+        {
+          "key": "def",
+          "upgrades": 4
+        },
+        {
+          "key": "hp_",
+          "upgrades": 1
+        },
+        {
+          "key": "atk_",
+          "upgrades": 3
+        },
+        {
+          "key": "def_",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_1_hp_anomProf+atk+def+hp__2421_6",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "1",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "hp",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 2
+        },
+        {
+          "key": "atk",
+          "upgrades": 4
+        },
+        {
+          "key": "def",
+          "upgrades": 2
+        },
+        {
+          "key": "hp_",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_2_atk_hp_+atk_+def_+pen_1116_7",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "2",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "atk",
+      "substats": [
+        {
+          "key": "hp_",
+          "upgrades": 1
+        },
+        {
+          "key": "atk_",
+          "upgrades": 1
+        },
+        {
+          "key": "def_",
+          "upgrades": 1
+        },
+        {
+          "key": "pen",
+          "upgrades": 6
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_3_def_pen+crit_+crit_dmg_+anomProf_1224_8",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "3",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "def",
+      "substats": [
+        {
+          "key": "pen",
+          "upgrades": 1
+        },
+        {
+          "key": "crit_",
+          "upgrades": 2
+        },
+        {
+          "key": "crit_dmg_",
+          "upgrades": 2
+        },
+        {
+          "key": "anomProf",
+          "upgrades": 4
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_4_crit__anomProf+hp+atk+def_1413_9",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "4",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "crit_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 1
+        },
+        {
+          "key": "hp",
+          "upgrades": 4
+        },
+        {
+          "key": "atk",
+          "upgrades": 1
+        },
+        {
+          "key": "def",
+          "upgrades": 3
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_5_hp__def+atk_+def_+pen_2124_10",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "5",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "hp_",
+      "substats": [
+        {
+          "key": "def",
+          "upgrades": 2
+        },
+        {
+          "key": "atk_",
+          "upgrades": 1
+        },
+        {
+          "key": "def_",
+          "upgrades": 2
+        },
+        {
+          "key": "pen",
+          "upgrades": 4
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_6_enerRegen__hp+atk+def+hp__2313_11",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "6",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "enerRegen_",
+      "substats": [
+        {
+          "key": "hp",
+          "upgrades": 2
+        },
+        {
+          "key": "atk",
+          "upgrades": 3
+        },
+        {
+          "key": "def",
+          "upgrades": 1
+        },
+        {
+          "key": "hp_",
+          "upgrades": 3
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_4_hp__anomProf+hp+atk+def_3141_12",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "4",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "hp_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 3
+        },
+        {
+          "key": "hp",
+          "upgrades": 1
+        },
+        {
+          "key": "atk",
+          "upgrades": 4
+        },
+        {
+          "key": "def",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_5_pen__pen+crit_+crit_dmg_+anomProf_4131_13",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "5",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "pen_",
+      "substats": [
+        {
+          "key": "pen",
+          "upgrades": 4
+        },
+        {
+          "key": "crit_",
+          "upgrades": 1
+        },
+        {
+          "key": "crit_dmg_",
+          "upgrades": 3
+        },
+        {
+          "key": "anomProf",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_6_def__pen+crit_+crit_dmg_+anomProf_2421_14",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "6",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "def_",
+      "substats": [
+        {
+          "key": "pen",
+          "upgrades": 2
+        },
+        {
+          "key": "crit_",
+          "upgrades": 4
+        },
+        {
+          "key": "crit_dmg_",
+          "upgrades": 2
+        },
+        {
+          "key": "anomProf",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_4_crit__anomProf+hp+atk+def_1116_15",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "4",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "crit_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 1
+        },
+        {
+          "key": "hp",
+          "upgrades": 1
+        },
+        {
+          "key": "atk",
+          "upgrades": 1
+        },
+        {
+          "key": "def",
+          "upgrades": 6
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_5_ice_dmg__def_+pen+crit_+crit_dmg__1224_16",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "5",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "ice_dmg_",
+      "substats": [
+        {
+          "key": "def_",
+          "upgrades": 1
+        },
+        {
+          "key": "pen",
+          "upgrades": 2
+        },
+        {
+          "key": "crit_",
+          "upgrades": 2
+        },
+        {
+          "key": "crit_dmg_",
+          "upgrades": 4
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_6_enerRegen__crit_dmg_+anomProf+hp+atk_1413_17",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "6",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "enerRegen_",
+      "substats": [
+        {
+          "key": "crit_dmg_",
+          "upgrades": 1
+        },
+        {
+          "key": "anomProf",
+          "upgrades": 4
+        },
+        {
+          "key": "hp",
+          "upgrades": 1
+        },
+        {
+          "key": "atk",
+          "upgrades": 3
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_1_hp_anomProf+atk+def+hp__2124_18",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "1",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "hp",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 2
+        },
+        {
+          "key": "atk",
+          "upgrades": 1
+        },
+        {
+          "key": "def",
+          "upgrades": 2
+        },
+        {
+          "key": "hp_",
+          "upgrades": 4
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_2_atk_hp_+atk_+def_+pen_2313_19",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "2",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "atk",
+      "substats": [
+        {
+          "key": "hp_",
+          "upgrades": 2
+        },
+        {
+          "key": "atk_",
+          "upgrades": 3
+        },
+        {
+          "key": "def_",
+          "upgrades": 1
+        },
+        {
+          "key": "pen",
+          "upgrades": 3
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_3_def_pen+crit_+crit_dmg_+anomProf_3141_20",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "3",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "def",
+      "substats": [
+        {
+          "key": "pen",
+          "upgrades": 3
+        },
+        {
+          "key": "crit_",
+          "upgrades": 1
+        },
+        {
+          "key": "crit_dmg_",
+          "upgrades": 4
+        },
+        {
+          "key": "anomProf",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_4_crit__anomProf+hp+atk+def_4131_21",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "4",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "crit_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 4
+        },
+        {
+          "key": "hp",
+          "upgrades": 1
+        },
+        {
+          "key": "atk",
+          "upgrades": 3
+        },
+        {
+          "key": "def",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_5_def__def+hp_+atk_+pen_2421_22",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "5",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "def_",
+      "substats": [
+        {
+          "key": "def",
+          "upgrades": 2
+        },
+        {
+          "key": "hp_",
+          "upgrades": 4
+        },
+        {
+          "key": "atk_",
+          "upgrades": 2
+        },
+        {
+          "key": "pen",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_6_enerRegen__pen+crit_+crit_dmg_+anomProf_1116_23",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "6",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "enerRegen_",
+      "substats": [
+        {
+          "key": "pen",
+          "upgrades": 1
+        },
+        {
+          "key": "crit_",
+          "upgrades": 1
+        },
+        {
+          "key": "crit_dmg_",
+          "upgrades": 1
+        },
+        {
+          "key": "anomProf",
+          "upgrades": 6
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_MonumentOfTheStar_4_hp__anomProf+hp+atk+def_1224_24",
+      "setKey": "MonumentOfTheStar",
+      "slotKey": "4",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "hp_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 1
+        },
+        {
+          "key": "hp",
+          "upgrades": 2
+        },
+        {
+          "key": "atk",
+          "upgrades": 2
+        },
+        {
+          "key": "def",
+          "upgrades": 4
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_4_hp__anomProf+hp+atk+def_1224_25",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "4",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "hp_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 1
+        },
+        {
+          "key": "hp",
+          "upgrades": 2
+        },
+        {
+          "key": "atk",
+          "upgrades": 2
+        },
+        {
+          "key": "def",
+          "upgrades": 4
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_5_atk__def+hp_+def_+pen_1413_26",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "5",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "atk_",
+      "substats": [
+        {
+          "key": "def",
+          "upgrades": 1
+        },
+        {
+          "key": "hp_",
+          "upgrades": 4
+        },
+        {
+          "key": "def_",
+          "upgrades": 1
+        },
+        {
+          "key": "pen",
+          "upgrades": 3
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_6_def__pen+crit_+crit_dmg_+anomProf_2124_27",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "6",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "def_",
+      "substats": [
+        {
+          "key": "pen",
+          "upgrades": 2
+        },
+        {
+          "key": "crit_",
+          "upgrades": 1
+        },
+        {
+          "key": "crit_dmg_",
+          "upgrades": 2
+        },
+        {
+          "key": "anomProf",
+          "upgrades": 4
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_4_crit__anomProf+hp+atk+def_2313_28",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "4",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "crit_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 2
+        },
+        {
+          "key": "hp",
+          "upgrades": 3
+        },
+        {
+          "key": "atk",
+          "upgrades": 1
+        },
+        {
+          "key": "def",
+          "upgrades": 3
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_5_electric_dmg__anomProf+hp+atk+def_3141_29",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "5",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "electric_dmg_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 3
+        },
+        {
+          "key": "hp",
+          "upgrades": 1
+        },
+        {
+          "key": "atk",
+          "upgrades": 4
+        },
+        {
+          "key": "def",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_6_enerRegen__def+hp_+atk_+def__4131_30",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "6",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "enerRegen_",
+      "substats": [
+        {
+          "key": "def",
+          "upgrades": 4
+        },
+        {
+          "key": "hp_",
+          "upgrades": 1
+        },
+        {
+          "key": "atk_",
+          "upgrades": 3
+        },
+        {
+          "key": "def_",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_1_hp_anomProf+atk+def+hp__2421_31",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "1",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "hp",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 2
+        },
+        {
+          "key": "atk",
+          "upgrades": 4
+        },
+        {
+          "key": "def",
+          "upgrades": 2
+        },
+        {
+          "key": "hp_",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_2_atk_hp_+atk_+def_+pen_1116_32",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "2",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "atk",
+      "substats": [
+        {
+          "key": "hp_",
+          "upgrades": 1
+        },
+        {
+          "key": "atk_",
+          "upgrades": 1
+        },
+        {
+          "key": "def_",
+          "upgrades": 1
+        },
+        {
+          "key": "pen",
+          "upgrades": 6
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_3_def_pen+crit_+crit_dmg_+anomProf_1224_33",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "3",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "def",
+      "substats": [
+        {
+          "key": "pen",
+          "upgrades": 1
+        },
+        {
+          "key": "crit_",
+          "upgrades": 2
+        },
+        {
+          "key": "crit_dmg_",
+          "upgrades": 2
+        },
+        {
+          "key": "anomProf",
+          "upgrades": 4
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_4_crit__anomProf+hp+atk+def_1413_34",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "4",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "crit_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 1
+        },
+        {
+          "key": "hp",
+          "upgrades": 4
+        },
+        {
+          "key": "atk",
+          "upgrades": 1
+        },
+        {
+          "key": "def",
+          "upgrades": 3
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_5_hp__def+atk_+def_+pen_2124_35",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "5",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "hp_",
+      "substats": [
+        {
+          "key": "def",
+          "upgrades": 2
+        },
+        {
+          "key": "atk_",
+          "upgrades": 1
+        },
+        {
+          "key": "def_",
+          "upgrades": 2
+        },
+        {
+          "key": "pen",
+          "upgrades": 4
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_6_enerRegen__hp+atk+def+hp__2313_36",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "6",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "enerRegen_",
+      "substats": [
+        {
+          "key": "hp",
+          "upgrades": 2
+        },
+        {
+          "key": "atk",
+          "upgrades": 3
+        },
+        {
+          "key": "def",
+          "upgrades": 1
+        },
+        {
+          "key": "hp_",
+          "upgrades": 3
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_4_hp__anomProf+hp+atk+def_3141_37",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "4",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "hp_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 3
+        },
+        {
+          "key": "hp",
+          "upgrades": 1
+        },
+        {
+          "key": "atk",
+          "upgrades": 4
+        },
+        {
+          "key": "def",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_5_pen__pen+crit_+crit_dmg_+anomProf_4131_38",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "5",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "pen_",
+      "substats": [
+        {
+          "key": "pen",
+          "upgrades": 4
+        },
+        {
+          "key": "crit_",
+          "upgrades": 1
+        },
+        {
+          "key": "crit_dmg_",
+          "upgrades": 3
+        },
+        {
+          "key": "anomProf",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_6_def__pen+crit_+crit_dmg_+anomProf_2421_39",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "6",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "def_",
+      "substats": [
+        {
+          "key": "pen",
+          "upgrades": 2
+        },
+        {
+          "key": "crit_",
+          "upgrades": 4
+        },
+        {
+          "key": "crit_dmg_",
+          "upgrades": 2
+        },
+        {
+          "key": "anomProf",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_4_crit__anomProf+hp+atk+def_1116_40",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "4",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "crit_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 1
+        },
+        {
+          "key": "hp",
+          "upgrades": 1
+        },
+        {
+          "key": "atk",
+          "upgrades": 1
+        },
+        {
+          "key": "def",
+          "upgrades": 6
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_5_ice_dmg__def_+pen+crit_+crit_dmg__1224_41",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "5",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "ice_dmg_",
+      "substats": [
+        {
+          "key": "def_",
+          "upgrades": 1
+        },
+        {
+          "key": "pen",
+          "upgrades": 2
+        },
+        {
+          "key": "crit_",
+          "upgrades": 2
+        },
+        {
+          "key": "crit_dmg_",
+          "upgrades": 4
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_6_enerRegen__crit_dmg_+anomProf+hp+atk_1413_42",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "6",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "enerRegen_",
+      "substats": [
+        {
+          "key": "crit_dmg_",
+          "upgrades": 1
+        },
+        {
+          "key": "anomProf",
+          "upgrades": 4
+        },
+        {
+          "key": "hp",
+          "upgrades": 1
+        },
+        {
+          "key": "atk",
+          "upgrades": 3
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_1_hp_anomProf+atk+def+hp__2124_43",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "1",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "hp",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 2
+        },
+        {
+          "key": "atk",
+          "upgrades": 1
+        },
+        {
+          "key": "def",
+          "upgrades": 2
+        },
+        {
+          "key": "hp_",
+          "upgrades": 4
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_2_atk_hp_+atk_+def_+pen_2313_44",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "2",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "atk",
+      "substats": [
+        {
+          "key": "hp_",
+          "upgrades": 2
+        },
+        {
+          "key": "atk_",
+          "upgrades": 3
+        },
+        {
+          "key": "def_",
+          "upgrades": 1
+        },
+        {
+          "key": "pen",
+          "upgrades": 3
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_3_def_pen+crit_+crit_dmg_+anomProf_3141_45",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "3",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "def",
+      "substats": [
+        {
+          "key": "pen",
+          "upgrades": 3
+        },
+        {
+          "key": "crit_",
+          "upgrades": 1
+        },
+        {
+          "key": "crit_dmg_",
+          "upgrades": 4
+        },
+        {
+          "key": "anomProf",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_4_crit__anomProf+hp+atk+def_4131_46",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "4",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "crit_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 4
+        },
+        {
+          "key": "hp",
+          "upgrades": 1
+        },
+        {
+          "key": "atk",
+          "upgrades": 3
+        },
+        {
+          "key": "def",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_5_def__def+hp_+atk_+pen_2421_47",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "5",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "def_",
+      "substats": [
+        {
+          "key": "def",
+          "upgrades": 2
+        },
+        {
+          "key": "hp_",
+          "upgrades": 4
+        },
+        {
+          "key": "atk_",
+          "upgrades": 2
+        },
+        {
+          "key": "pen",
+          "upgrades": 1
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_6_enerRegen__pen+crit_+crit_dmg_+anomProf_1116_48",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "6",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "enerRegen_",
+      "substats": [
+        {
+          "key": "pen",
+          "upgrades": 1
+        },
+        {
+          "key": "crit_",
+          "upgrades": 1
+        },
+        {
+          "key": "crit_dmg_",
+          "upgrades": 1
+        },
+        {
+          "key": "anomProf",
+          "upgrades": 6
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    },
+    {
+      "id": "zzz_disc_new_BloodwingNocturne_4_hp__anomProf+hp+atk+def_1224_49",
+      "setKey": "BloodwingNocturne",
+      "slotKey": "4",
+      "level": 15,
+      "rarity": "S",
+      "mainStatKey": "hp_",
+      "substats": [
+        {
+          "key": "anomProf",
+          "upgrades": 1
+        },
+        {
+          "key": "hp",
+          "upgrades": 2
+        },
+        {
+          "key": "atk",
+          "upgrades": 2
+        },
+        {
+          "key": "def",
+          "upgrades": 4
+        }
+      ],
+      "location": "",
+      "lock": false,
+      "trash": false
+    }
+  ]
+}

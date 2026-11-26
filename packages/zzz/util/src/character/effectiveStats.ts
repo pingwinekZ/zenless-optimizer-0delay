@@ -360,6 +360,15 @@ const characterPlans: Record<CharacterKey, CharacterPlan> = {
       6: ['anomMas_', 'atk_'],
     },
   },
+  Kafka: {
+    effectiveStats: ['anomProf', 'atk_', 'pen', 'atk'],
+    substatWeights: { anomProf: 1.5, atk_: 1.2, pen: 1.0, atk: 0.8 },
+    mainStats: {
+      4: ['anomProf'],
+      5: ['electric_dmg_', 'pen_', 'atk_'],
+      6: ['anomMas_'],
+    },
+  },
 
   Miyabi: {
     effectiveStats: ['crit_', 'crit_dmg_', 'atk_', 'anomProf', 'atk', 'pen'],
@@ -692,6 +701,11 @@ const characterPlans: Record<CharacterKey, CharacterPlan> = {
     substatWeights: { hp_: 1.5, hp: 1.2, crit_: 1.0, crit_dmg_: 1.0 },
     mainStats: { 4: ['hp_'], 5: ['hp_'], 6: ['enerRegen_'] },
   },
+  Robin: {
+    effectiveStats: ['hp_', 'hp', 'crit_', 'crit_dmg_'],
+    substatWeights: { hp_: 1.5, hp: 1.2, crit_: 1.0, crit_dmg_: 1.0 },
+    mainStats: { 4: ['hp_'], 5: ['hp_'], 6: ['enerRegen_', 'hp_'] },
+  },
 
   // ═══ Rupture characters ═══
   Banyue: {
@@ -880,6 +894,21 @@ const characterPlans: Record<CharacterKey, CharacterPlan> = {
     effectiveStats: ['anomProf', 'atk_', 'pen', 'atk'],
     substatWeights: { anomProf: 1.5, atk_: 1.2, pen: 1.0, atk: 1.0 },
     mainStats: { 4: ['anomProf'], 5: ['fire_dmg_', 'pen_'], 6: ['anomMas_'] },
+  },
+  Sunbringer: {
+    effectiveStats: ['crit_', 'crit_dmg_', 'def_', 'pen', 'def'],
+    substatWeights: {
+      crit_: 1.5,
+      crit_dmg_: 1.4,
+      def_: 1.3,
+      pen: 1.0,
+      def: 0.8,
+    },
+    mainStats: {
+      4: ['crit_', 'crit_dmg_'],
+      5: ['pen_', 'fire_dmg_'],
+      6: ['def_'],
+    },
   },
 }
 

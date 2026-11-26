@@ -17,15 +17,19 @@ function firstSentenceDesc(ns: string) {
 /**
  * Creates a description component that renders a wengine's phase description
  * starting at the given marker text (e.g. "When "), or the full description
- * if the marker isn't present.
+ * if the marker isn't present. When `toMarker` is given, the slice stops just
+ * before it.
  */
-function fromMarkerDesc(ns: string, marker: string) {
+function fromMarkerDesc(ns: string, marker: string, toMarker?: string) {
   return function Desc({ phase }: { phase: number }) {
     const { t } = useTranslation(ns)
     const fullDesc = t(`${ns}:phaseDescs.${phase - 1}`)
     const idx = fullDesc.indexOf(marker)
     if (idx === -1) return <GameText text={fullDesc} />
-    return <GameText text={fullDesc.slice(idx)} />
+    if (!toMarker) return <GameText text={fullDesc.slice(idx)} />
+    const endIdx = fullDesc.indexOf(toMarker, idx + marker.length)
+    if (endIdx === -1) return <GameText text={fullDesc.slice(idx)} />
+    return <GameText text={fullDesc.slice(idx, endIdx).trimEnd()} />
   }
 }
 
@@ -726,6 +730,35 @@ const IncarceratingGripCondDesc = fromMarkerDesc(
   'When '
 )
 
+/** CRIT Rate portion of DragonfireMirage's phase description (first sentence). */
+const DragonfireMirageCritDesc = firstSentenceDesc(
+  'wengine_DragonfireMirage_gen'
+)
+
+/** Conditional portion of DragonfireMirage's phase description (from "When the equipper activates" to end). */
+const DragonfireMirageCondDesc = fromMarkerDesc(
+  'wengine_DragonfireMirage_gen',
+  'When the equipper activates'
+)
+
+/** Shield portion of IridescentStarsong's phase description (first sentence). */
+const IridescentStarsongShieldDesc = firstSentenceDesc(
+  'wengine_IridescentStarsong_gen'
+)
+
+/** Squad Laceration DMG portion of IridescentStarsong's phase description. */
+const IridescentStarsongLacerationDesc = fromMarkerDesc(
+  'wengine_IridescentStarsong_gen',
+  'When the equipper grants Shield',
+  'When the equipper launches an Aftershock'
+)
+
+/** Squad DMG portion of IridescentStarsong's phase description. */
+const IridescentStarsongAftershockDesc = fromMarkerDesc(
+  'wengine_IridescentStarsong_gen',
+  'When the equipper launches an Aftershock'
+)
+
 export type WengineDesc = ComponentType<{ phase: number }>
 
 /** Passive-group description override, keyed by wengine + first field name. */
@@ -865,6 +898,12 @@ export const passiveDescByField: Partial<
   },
   IncarceratingGrip: {
     passive_crit_: IncarceratingGripPassiveDesc,
+  },
+  DragonfireMirage: {
+    passive_crit_: DragonfireMirageCritDesc,
+  },
+  IridescentStarsong: {
+    passive_shield_: IridescentStarsongShieldDesc,
   },
 }
 
@@ -1051,6 +1090,13 @@ export const condDescByName: Partial<
   },
   IncarceratingGrip: {
     basicHit: IncarceratingGripCondDesc,
+  },
+  DragonfireMirage: {
+    ex_special_or_enter: DragonfireMirageCondDesc,
+  },
+  IridescentStarsong: {
+    granted_shield: IridescentStarsongLacerationDesc,
+    aftershock_stacks: IridescentStarsongAftershockDesc,
   },
 }
 

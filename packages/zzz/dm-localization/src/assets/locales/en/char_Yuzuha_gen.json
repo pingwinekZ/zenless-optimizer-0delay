@@ -302,7 +302,7 @@
     "name": "Additional Ability: The More the Merrier",
     "desc": {
       "0": "When another character in your squad is an <ct color=#FFFFFF>Anomaly</ct> character or shares the same Faction:",
-      "1": "If Yuzuha's Anomaly Mastery exceeds 100, every point over increases the Anomaly Buildup Rate of characters with <ct color=#FFFFFF>Tanuki Wish</ct> by <ct color=#2BAD00>0.2%</ct>, up to a maximum of <ct color=#2BAD00>20%</ct>, and all Attribute Anomaly DMG and <ct color=#FFFFFF>Disorder</ct> DMG by <ct color=#2BAD00>0.2%</ct>, up to a maximum of <ct color=#2BAD00>20%</ct>. When Yuzuha's Anomaly Mastery is at 200, she grants the full buff effect."
+      "1": "If Yuzuha's Anomaly Mastery exceeds 100, every point over increases the Anomaly Buildup Rate of characters with <ct color=#FFFFFF>Tanuki Wish</ct> by 0.2%, up to a maximum of 20%, and all Attribute Anomaly DMG and <ct color=#FFFFFF>Disorder</ct> DMG by 0.2%, up to a maximum of 20%. When Yuzuha's Anomaly Mastery is at 200, she grants the full buff effect."
     }
   },
   "mindscapes": {

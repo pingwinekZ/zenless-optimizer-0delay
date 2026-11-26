@@ -19,6 +19,8 @@ export interface FieldsDocument extends BaseDocument {
   descKey?: string
   /** Custom description rendered instead of the auto-computed hover card description */
   description?: ReactNode
+  /** Hide this document from the Optimize conditionals panel */
+  hideInOptimize?: boolean
 }
 export interface ConditionalDocument extends BaseDocument {
   type: 'conditional'

@@ -31,6 +31,8 @@ type CharacterRawData = {
   PartnerInfo: {
     Birthday: string
     FullName: string
+    /** InterKnot avatar. Missing on unreleased agents. */
+    InterKnotIcon?: string
   }
   Stats: {
     Attack: 95
@@ -170,6 +172,8 @@ type CharacterRawData = {
 export type CharacterData = {
   id: string
   icon: string
+  /** InterKnot avatar filename, if the agent has one. */
+  interknotIcon: string | undefined
   rarity: CharacterRarityKey
   attribute: AttributeKey
   specialty: SpecialityKey
@@ -214,6 +218,8 @@ export const charactersDetailedJSONData = Object.fromEntries(
       const data: CharacterData = {
         id: id,
         icon: raw.Icon,
+        interknotIcon:
+          raw.PartnerInfo.InterKnotIcon?.match(/([^/]+)\.png$/)?.[1],
         rarity: characterRarityMap[raw.Rarity],
         attribute: attributeMap[Object.keys(raw.ElementType)[0] as any],
         specialty: specialityMap[Object.keys(raw.WeaponType)[0] as any],

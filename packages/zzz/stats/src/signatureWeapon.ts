@@ -59,8 +59,11 @@ export const characterKeyToWengineKey: Record<CharacterKey, WengineKey> = {
   Velina: 'JoyauDore',
   Remielle: 'OdeOfResurrectedWings',
   Sigrid: 'KnightsExtolment',
+  Sunbringer: 'DragonfireMirage',
   Claret: 'CrimsonThirst',
   Roxy: 'CrimsonMoonCasket',
   Severian: 'IncarceratingGrip',
   Phoenix: 'PlumeOfRebirth',
+  Kafka: 'RequiemAraneae',
+  Robin: 'IridescentStarsong',
 }

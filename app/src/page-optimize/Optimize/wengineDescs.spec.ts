@@ -21,8 +21,8 @@ describe('desc tables', () => {
       (n, byCond) => n + Object.keys(byCond ?? {}).length,
       0
     )
-    expect(passiveEntries).toBe(50)
-    expect(condEntries).toBe(68)
+    expect(passiveEntries).toBe(52)
+    expect(condEntries).toBe(71)
     expect(Object.keys(condDescFallback)).toEqual(['RoaringRide'])
   })
 })
@@ -78,6 +78,40 @@ describe('resolveCondDescOverride', () => {
   })
   it('returns undefined for unknown conditionals', () => {
     expect(resolveCondDescOverride('DreamlitHearth', 'nope', 1)).toBeUndefined()
+  })
+  it('splits DragonfireMirage into passive CR and conditional Fire DMG', () => {
+    expect(
+      typeOf(
+        resolvePassiveDescOverride('DragonfireMirage', [tf('passive_crit_')], 1)
+      )
+    ).toBe(passiveDescByField['DragonfireMirage']?.['passive_crit_'])
+    expect(
+      typeOf(
+        resolveCondDescOverride('DragonfireMirage', 'ex_special_or_enter', 1)
+      )
+    ).toBe(condDescByName['DragonfireMirage']?.['ex_special_or_enter'])
+  })
+})
+
+describe('IridescentStarsong splits', () => {
+  it('splits passive Shield, squad Laceration and Aftershock descs', () => {
+    expect(
+      typeOf(
+        resolvePassiveDescOverride(
+          'IridescentStarsong',
+          [tf('passive_shield_')],
+          1
+        )
+      )
+    ).toBe(passiveDescByField['IridescentStarsong']?.['passive_shield_'])
+    expect(
+      typeOf(resolveCondDescOverride('IridescentStarsong', 'granted_shield', 1))
+    ).toBe(condDescByName['IridescentStarsong']?.['granted_shield'])
+    expect(
+      typeOf(
+        resolveCondDescOverride('IridescentStarsong', 'aftershock_stacks', 1)
+      )
+    ).toBe(condDescByName['IridescentStarsong']?.['aftershock_stacks'])
   })
 })
 

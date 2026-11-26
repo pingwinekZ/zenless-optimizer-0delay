@@ -60,6 +60,15 @@ const dm = {
     cooldown: data_gen.abilityParams[1],
     ether_anom_dmg_: data_gen.abilityParams[2],
   },
+  potential: {
+    featherbloom_anomBuildup_: data_gen.potentialParams[0],
+    common_dmg_: data_gen.potentialParams[1],
+    anomMas: data_gen.potentialParams[2],
+    max_stacks: data_gen.potentialParams[3][2],
+    duration: data_gen.potentialParams[4][2],
+    abloom_dmg_: data_gen.potentialParams[5],
+    disorder_dmg_: data_gen.potentialParams[6],
+  },
   m1: {
     guard_feathers_consumed: data_gen.mindscapeParams[0][0],
     flight_feathers_gained: data_gen.mindscapeParams[0][1],

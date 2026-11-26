@@ -1,0 +1,4 @@
+{
+  "set4_cond": "EX Special / Chain Used · Sharp DMG",
+  "set4_cond_desc": "While the equipper is a <ct color=#FFFFFF>Stun</ct> character and their CRIT Rate is 50% or higher, using an <ct color=#FFFFFF>EX Special Attack</ct> or <ct color=#FFFFFF>Chain Attack</ct> increases all squad members' <ct color=#FFFFFF>Sharp</ct> DMG dealt by 8% for 25s. Repeated triggers reset the duration."
+}

@@ -3,9 +3,16 @@
   "tigersRoarDmgCond": "Tiger's Roar · DMG",
   "tigersRoarImpactCond": "Tiger's Roar · Impact",
   "tigersRoarM4CdCond": "Tiger's Roar · CD",
+  "ability_header": "Stun DMG",
+  "abilityAuraCond": "Tiger's Roar Hit · Stun DMG",
+  "core_atkImpact_header": "Impact",
   "m1_header": "CR",
   "m1StunCond": "Chain Hit · DMG",
   "m6_header": "DMG",
   "m6_dmg": "Additional DMG",
-  "m6AdditionalDmg": "Popcorn DMG"
+  "m6AdditionalDmg": "Popcorn DMG",
+  "potential_header": "Chain / Ult DMG · Daze",
+  "potentialTigersRoarCond": "Tiger's Roar · DMG & Daze",
+  "potential_huWei_daze_": "Basic Attack: Hu Wei Daze",
+  "potential_mountainKingsGame_daze_": "Mountain Kings Game - Hu Wei Daze"
 }

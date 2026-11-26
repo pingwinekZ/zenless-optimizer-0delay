@@ -1,0 +1,11 @@
+{
+  "core_critPerCritDmg_header": "CD to CR",
+  "eternalDayCond": "Eternal Day · CR & DEF Ignore",
+  "core_defensiveAssist_header": "Dracaene Defensive Assist · Daze",
+  "core_assistFollowUp_header": "Eldreda / Lindverne Assist Follow-Up · GB & DMG",
+  "assistFollowUp_gashBuildup_": "Assist Follow-Up Gash Buildup Rate",
+  "allWishesUnitedCond": "All Wishes United · Laceration DMG",
+  "m1_header": "GB & RES Ignore",
+  "m4_header": "DMG",
+  "m6_header": "DEF Ignore"
+}

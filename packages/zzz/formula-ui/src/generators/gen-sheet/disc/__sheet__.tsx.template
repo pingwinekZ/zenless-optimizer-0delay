@@ -7,8 +7,6 @@ import { Set2Display, Set4Display } from '../components'
 
 const key: DiscSetKey = '<%= sheet %>'
 const [chg, _ch] = trans('disc', key)
-// TODO: Cleanup
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 const icon = discDefIcon(key)
 // TODO: Cleanup
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment

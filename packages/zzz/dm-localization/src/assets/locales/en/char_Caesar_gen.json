@@ -193,6 +193,18 @@
       "params": [
         " "
       ]
+    },
+    "CounterAssistBastionSuppression": {
+      "name": "Counter Assist: Bastion Suppression",
+      "desc": {
+        "0": "When Caesar or the on-field character is about to be hit by certain enemies' Control Skills, press <IconSwitch /> to activate:",
+        "1": "Engages the enemy in a power struggle. Win the struggle to neutralize the enemy's Control Skill and deal <ct color=#F0D12B>Physical DMG</ct>.",
+        "2": "Character is invulnerable while using this skill.",
+        "3": "After using this skill, press <IconNormal /> to immediately launch <ct color=#FFFFFF>Assist Follow-Up: Aiding Blade</ct>."
+      },
+      "params": [
+        " "
+      ]
     }
   },
   "core": {

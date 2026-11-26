@@ -90,6 +90,46 @@ describe('Disc sheets test', () => {
     expect(calc.compute(anby.initial.atk_).val).toBeCloseTo(0.1) // 2p passive
     expect(calc.compute(anby.final.common_dmg_).val).toBeCloseTo(0.24)
   })
+  it('BloodwingNocturne', () => {
+    const data = testCharacterData('BloodwingNocturne', undefined, [
+      // Stun equipper needs >=50% CRIT Rate for the 4-set trigger
+      ownBuff.final.crit_.add(0.45),
+    ])
+    data.push(
+      cond(
+        'BloodwingNocturne',
+        conditionals.BloodwingNocturne.ex_chain_used.name,
+        1
+      )
+    )
+    const calc = new Calculator(
+      keys,
+      values,
+      compileTagMapValues(keys, data)
+    ).withTag({ src: 'Anby', dst: 'Anby' })
+    const anby = convert(ownTag, { et: 'own', src: 'Anby' })
+    expect(calc.compute(anby.initial.enerRegen_).val).toBeCloseTo(0.2) // 2p
+    expect(calc.compute(anby.final.crit_dmg_).val).toBeCloseTo(0.5 + 0.3) // 4p
+    expect(calc.compute(anby.final.dazeInc_.basic[0]).val).toBeCloseTo(0.05) // 4p
+    expect(calc.compute(anby.final.sharp_dmg_).val).toBeCloseTo(0.08) // 4p cond
+  })
+  it('MonumentOfTheStar', () => {
+    const data = testCharacterData('MonumentOfTheStar')
+    const calc = new Calculator(
+      keys,
+      values,
+      compileTagMapValues(keys, data)
+    ).withTag({ src: 'Anby', dst: 'Anby' })
+    const anby = convert(ownTag, { et: 'own', src: 'Anby' })
+    expect(calc.compute(anby.initial.def_).val).toBeCloseTo(0.16) // 2p
+    expect(calc.compute(anby.final.crit_).val).toBeCloseTo(0.05 + 0.12) // 4p
+    // 4p: only Fire Sharp DMG ignores 20% DEF
+    expect(calc.compute(anby.final.defIgn_.fire.sharp[0]).val).toBeCloseTo(0.2)
+    expect(calc.compute(anby.final.defIgn_.electric.sharp[0]).val).toBeCloseTo(
+      0
+    )
+    expect(calc.compute(anby.final.defIgn_.fire.basic[0]).val).toBeCloseTo(0)
+  })
   it('BranchBladeSong', () => {
     const data = testCharacterData('BranchBladeSong', undefined, [
       ownBuff.initial.anomMas.add(25),

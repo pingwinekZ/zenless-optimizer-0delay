@@ -1,6 +1,7 @@
 // This is a generated index file.
 
 import AstralVoice from './AstralVoice'
+import BloodwingNocturne from './BloodwingNocturne'
 import BranchBladeSong from './BranchBladeSong'
 import BunnyInWonderland from './BunnyInWonderland'
 import ChaosJazz from './ChaosJazz'
@@ -12,6 +13,7 @@ import FreedomBlues from './FreedomBlues'
 import HormonePunk from './HormonePunk'
 import InfernoMetal from './InfernoMetal'
 import KingOfTheSummit from './KingOfTheSummit'
+import MonumentOfTheStar from './MonumentOfTheStar'
 import MoonlightLullaby from './MoonlightLullaby'
 import NotesFromTheChained from './NotesFromTheChained'
 import PhaethonsMelody from './PhaethonsMelody'
@@ -33,6 +35,7 @@ import YunkuiTales from './YunkuiTales'
 
 const data = {
   AstralVoice,
+  BloodwingNocturne,
   BranchBladeSong,
   BunnyInWonderland,
   ChaosJazz,
@@ -44,6 +47,7 @@ const data = {
   HormonePunk,
   InfernoMetal,
   KingOfTheSummit,
+  MonumentOfTheStar,
   MoonlightLullaby,
   NotesFromTheChained,
   PhaethonsMelody,

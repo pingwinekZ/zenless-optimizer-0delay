@@ -21,6 +21,7 @@ import Harumasa from './Harumasa'
 import Hugo from './Hugo'
 import Jane from './Jane'
 import JuFufu from './JuFufu'
+import Kafka from './Kafka'
 import Koleda from './Koleda'
 import Lighter from './Lighter'
 import Lucia from './Lucia'
@@ -42,6 +43,7 @@ import Pyrois from './Pyrois'
 import Qingyi from './Qingyi'
 import Remielle from './Remielle'
 import Rina from './Rina'
+import Robin from './Robin'
 import Roxy from './Roxy'
 import Seed from './Seed'
 import Seth from './Seth'
@@ -51,6 +53,7 @@ import Soldier0Anby from './Soldier0Anby'
 import Soldier11 from './Soldier11'
 import Soukaku from './Soukaku'
 import StarlightBilly from './StarlightBilly'
+import Sunbringer from './Sunbringer'
 import Sunna from './Sunna'
 import Trigger from './Trigger'
 import Velina from './Velina'
@@ -85,6 +88,7 @@ const data = {
   Hugo,
   Jane,
   JuFufu,
+  Kafka,
   Koleda,
   Lighter,
   Lucia,
@@ -106,6 +110,7 @@ const data = {
   Qingyi,
   Remielle,
   Rina,
+  Robin,
   Roxy,
   Seed,
   Seth,
@@ -115,6 +120,7 @@ const data = {
   Soldier11,
   Soukaku,
   StarlightBilly,
+  Sunbringer,
   Sunna,
   Trigger,
   Velina,

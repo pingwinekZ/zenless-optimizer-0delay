@@ -15,6 +15,14 @@ export const conditionals = {
     max: 5,
     mindscapeRequirement: 6,
   },
+  potential_featherbloom_stacks: {
+    sheet: 'Vivian',
+    name: 'potential_featherbloom_stacks',
+    type: 'num',
+    int_only: true,
+    min: 0,
+    max: 3,
+  },
   prophecy: {
     sheet: 'Vivian',
     name: 'prophecy',

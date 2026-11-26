@@ -58,16 +58,20 @@ const runExecutor: PromiseExecutor<GenAssetsDataExecutorSchema> = async (
       }
     }),
 
-    chars: objMap(charactersDetailedJSONData, ({ icon }) => {
-      // get the last 2 digits of the icon name. this will likely break if ZZZ go over 2 digits.
-      const strKey = icon.slice(-2)
+    chars: objMap(charactersDetailedJSONData, ({ icon, interknotIcon }) => {
+      // Newer agents use the full 4-digit id in the icon name (IconRole1601),
+      // older ones use a 2-digit sprite id (IconRole01).
+      const strKey = icon.match(/IconRole(\d+)$/)?.[1]
       if (!strKey) throw Error(`Failed to parse character icon name: ${icon}`)
       return {
         full: `IconRole${strKey}.png`,
         circle: `IconRoleCircle${strKey}.png`,
         general: `IconRoleGeneral${strKey}.png`,
         select: `IconRoleSelect${strKey}.png`,
-        interknot: `IconInterKnotRole00${strKey}.png`,
+        // Unreleased agents have no InterKnot avatar yet.
+        interknot: interknotIcon
+          ? `${interknotIcon}.png`
+          : `IconInterKnotRole00${strKey.slice(-2)}.png`,
       }
     }),
     wengines: objMap(wengineDetailedJSONData, ({ icon }) => {

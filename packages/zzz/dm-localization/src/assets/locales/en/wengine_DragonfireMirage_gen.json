@@ -1,0 +1,14 @@
+{
+  "name": "Dragonfire Mirage",
+  "desc": "...",
+  "desc2": "Equip to increase Armorer Agents' combat capabilities",
+  "desc3": "...",
+  "phase": "Scorching Breath",
+  "phaseDescs": [
+    "CRIT Rate increases by <ct color=#2BAD00>20%</ct>. When the equipper activates an <ct color=#FFFFFF>EX Special Attack</ct> or enters combat, their <ct color=#FF5521>Fire DMG</ct> increases by <ct color=#2BAD00>20%</ct> and their <ct color=#FF5521>Fire Sharp DMG</ct> increases by <ct color=#2BAD00>10%</ct> for 25s. Repeated triggers reset the duration.",
+    "CRIT Rate increases by <ct color=#2BAD00>22%</ct>. When the equipper activates an <ct color=#FFFFFF>EX Special Attack</ct> or enters combat, their <ct color=#FF5521>Fire DMG</ct> increases by <ct color=#2BAD00>23%</ct> and their <ct color=#FF5521>Fire Sharp DMG</ct> increases by <ct color=#2BAD00>11.5%</ct> for 25s. Repeated triggers reset the duration.",
+    "CRIT Rate increases by <ct color=#2BAD00>24%</ct>. When the equipper activates an <ct color=#FFFFFF>EX Special Attack</ct> or enters combat, their <ct color=#FF5521>Fire DMG</ct> increases by <ct color=#2BAD00>26%</ct> and their <ct color=#FF5521>Fire Sharp DMG</ct> increases by <ct color=#2BAD00>13%</ct> for 25s. Repeated triggers reset the duration.",
+    "CRIT Rate increases by <ct color=#2BAD00>26%</ct>. When the equipper activates an <ct color=#FFFFFF>EX Special Attack</ct> or enters combat, their <ct color=#FF5521>Fire DMG</ct> increases by <ct color=#2BAD00>29%</ct> and their <ct color=#FF5521>Fire Sharp DMG</ct> increases by <ct color=#2BAD00>14.5%</ct> for 25s. Repeated triggers reset the duration.",
+    "CRIT Rate increases by <ct color=#2BAD00>28%</ct>. When the equipper activates an <ct color=#FFFFFF>EX Special Attack</ct> or enters combat, their <ct color=#FF5521>Fire DMG</ct> increases by <ct color=#2BAD00>32%</ct> and their <ct color=#FF5521>Fire Sharp DMG</ct> increases by <ct color=#2BAD00>16%</ct> for 25s. Repeated triggers reset the duration."
+  ]
+}

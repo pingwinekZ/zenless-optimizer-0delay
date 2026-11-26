@@ -525,7 +525,10 @@ function processCalcTokens(
     const val = evalCalcExpr(expr, skillLevels)
     const mult = parseInt(multStr)
     const dec = parseInt(decStr)
-    return (val * mult).toFixed(dec)
+    const fixed = (val * mult).toFixed(dec)
+    // The datamine precision is an upper bound: drop trailing zeros so whole
+    // numbers read "77"/"770" instead of "77.000"/"770.00".
+    return dec > 0 ? fixed.replace(/\.?0+$/, '') : fixed
   })
 }
 
