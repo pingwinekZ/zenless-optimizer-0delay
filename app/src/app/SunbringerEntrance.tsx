@@ -31,12 +31,12 @@ function isKnownCharacter(key: string): key is CharacterKey {
   return (allCharacterKeys as readonly string[]).includes(key)
 }
 
-const AUDIO_SRC = `${import.meta.env.BASE_URL ?? '/'}sunbringer-entrance.mp3`
+const AUDIO_SRC = `${import.meta.env.BASE_URL ?? '/'}sunbringer-triple-threat.mp3`
 const ART_URL = 'https://static.nanoka.cc/assets/zzz/IconRole1601.webp'
 
-/** Hype segment of "Know My Name ft. True Damage": 162s → 226s. */
-const CLIP_START = 162
-const CLIP_END = 226
+/** Hype segment of "Triple Threat": 2:30 → 3:10. */
+const CLIP_START = 150
+const CLIP_END = 190
 
 /**
  * `?sunbringer=preview` (query or hash) forces the entrance immediately and
@@ -238,8 +238,8 @@ const styles = `
  * One-time full-screen entrance celebrating Sunbringer's release: a
  * cinematic title card — oversized outline wordmark, hairline sun ring,
  * character art revealed bottom-up, a masked title reveal and a single
- * accent rule, over film grain and a vignette. Music is the 162s→226s clip
- * of "Know My Name" (bundled in public/).
+ * accent rule, over film grain and a vignette. Music is the 2:30→3:10 clip
+ * of "Triple Threat" (bundled in public/).
  *
  * Shows once per browser after RELEASE_TIME (localStorage), or on demand via
  * `?sunbringer=preview` for development. The clip autoplays on its own; if
