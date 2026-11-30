@@ -29,8 +29,8 @@ const dm = {
       data_gen.skillParams['dodge']['DashAttackExpeditionShadowrealmAssault'],
     DodgeCounterFrostflameEdge:
       data_gen.skillParams['dodge']['DodgeCounterFrostflameEdge'],
-    SwitchLeadOneBodyOneHeart:
-      data_gen.skillParams['dodge']['SwitchLeadOneBodyOneHeart'],
+    SwitchControlUnitedAsOne:
+      data_gen.skillParams['dodge']['SwitchControlUnitedAsOne'],
   },
   special: {
     SpecialAttackNightburn:

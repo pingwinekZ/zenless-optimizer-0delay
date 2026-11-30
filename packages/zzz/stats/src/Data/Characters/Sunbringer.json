@@ -244,7 +244,7 @@
           "AttributeInfliction": 150
         }
       ],
-      "SwitchLeadOneBodyOneHeart": []
+      "SwitchControlUnitedAsOne": []
     },
     "special": {
       "SpecialAttackNightburn": [
@@ -275,15 +275,15 @@
       ],
       "EXSpecialAttackNightburnDawnriseModified": [
         {
-          "DamagePercentage": 7.116,
-          "DamagePercentageGrowth": 0.647,
-          "StunRatio": 4.102,
-          "StunRatioGrowth": 0.187,
+          "DamagePercentage": 7.623,
+          "DamagePercentageGrowth": 0.693,
+          "StunRatio": 4.553,
+          "StunRatioGrowth": 0.207,
           "SpRecovery": 0,
           "SpRecoveryGrowth": 0,
-          "FeverRecovery": 15111.25,
+          "FeverRecovery": 16412,
           "FeverRecoveryGrowth": 0,
-          "AttributeInfliction": 450.8
+          "AttributeInfliction": 469.83
         }
       ],
       "EXSpecialAttackNightburnEternalDarknesssDemise": [
@@ -327,15 +327,15 @@
       ],
       "EXSpecialAttackKindledLightFadingDarknessModified": [
         {
-          "DamagePercentage": 7.623,
-          "DamagePercentageGrowth": 0.693,
-          "StunRatio": 4.553,
-          "StunRatioGrowth": 0.207,
+          "DamagePercentage": 7.116,
+          "DamagePercentageGrowth": 0.647,
+          "StunRatio": 4.102,
+          "StunRatioGrowth": 0.187,
           "SpRecovery": 0,
           "SpRecoveryGrowth": 0,
-          "FeverRecovery": 16412,
+          "FeverRecovery": 15111.25,
           "FeverRecoveryGrowth": 0,
-          "AttributeInfliction": 469.83
+          "AttributeInfliction": 450.8
         }
       ],
       "EXSpecialAttackKindledLightTorchOfEternalDay": [
@@ -538,7 +538,7 @@
       "DodgeExpedition": [],
       "DashAttackExpeditionShadowrealmAssault": [],
       "DodgeCounterFrostflameEdge": [],
-      "SwitchLeadOneBodyOneHeart": []
+      "SwitchControlUnitedAsOne": []
     },
     "special": {
       "SpecialAttackNightburn": [],

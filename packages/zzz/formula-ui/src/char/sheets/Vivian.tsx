@@ -213,9 +213,9 @@ const sheet = createBaseSheet(key, {
       description: (
         <GameDescSlice
           ns="char_Vivian_gen"
-          key18="mindscapes.4.desc.0"
-          from="<ct color=#FFFFFF>Basic Attack: Fluttering Frock - Suspension</ct> and"
-          to="CRIT on hit"
+          key18="mindscapes.4.desc"
+          from="<ct color=#FFFFFF>Basic Attack: Fluttering Frock - Suspension</ct>"
+          to="will always trigger a critical hit on hit"
           toExact
         />
       ),
@@ -245,7 +245,7 @@ const sheet = createBaseSheet(key, {
         description: (
           <GameDescSlice
             ns="char_Vivian_gen"
-            key18="mindscapes.4.desc.0"
+            key18="mindscapes.4.desc"
             from="<ct color=#FFFFFF>Basic Attack: Fluttering Frock - Suspension</ct>"
             to="Repeated triggers reset the duration"
           />

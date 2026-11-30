@@ -70,7 +70,7 @@
       "name": "Special Attack: Nocturne Hunt",
       "desc": {
         "0": "Press <IconSpecial /> to activate:",
-        "1": "Launches a slash forward, dealing <ct color=#2EB6FF>Electric DMG</ct>.",
+        "1": "Perform a forward slash, dealing <ct color=#2EB6FF>Electric DMG</ct>.",
         "2": "Anti-Interrupt level is increased while using this skill."
       },
       "params": [
@@ -93,7 +93,7 @@
     "EXSpecialAttackNocturneHuntRecitative": {
       "name": "EX Special Attack: Nocturne Hunt - Recitative",
       "desc": {
-        "0": "While <Term:1000045></term> is active, press <IconNormal /> to activate:",
+        "0": "While Hunter's Overture is active, press <IconNormal /> to activate:",
         "1": "Consumes Energy and launches a forward slash, dealing <ct color=#2EB6FF>Electric DMG</ct>.",
         "2": "Up to 3 consecutive rounds of EX Special Attacks can be performed during each activation of Hunter's Overture. Holding the button triggers the final round of EX Special Attack: Nocturne Hunt - Recitative early.",
         "3": "When the final hit of the attack hits an enemy affected by an Attribute Anomaly, it triggers Lightning Surge once, dealing DMG equal to 15% of the original <ct color=#FFFFFF>Disorder</ct> DMG, plus additional DMG equal to <ct color=#2BAD00>{CAL:1040+AvatarSkillLevel(1)*80,1,2}%</ct> of Kafka's Anomaly Proficiency.",
@@ -110,7 +110,7 @@
     "EXSpecialAttackNocturneHuntAria": {
       "name": "EX Special Attack: Nocturne Hunt - Aria",
       "desc": {
-        "0": "While in <Term:1000045></term>, press <IconSpecialReady /> to activate:",
+        "0": "While in Hunter's Overture, press <IconSpecialReady /> to activate:",
         "1": "Consumes Energy and fires shots forward, dealing <ct color=#2EB6FF>Electric DMG</ct>.",
         "2": "Up to 3 consecutive rounds of EX Special Attacks can be performed during each activation of Hunter's Overture. Continuing to hold the button triggers the final round of EX Special Attack: Nocturne Hunt - Aria early.",
         "3": "When the attack hits an enemy not affected by an <ct color=#2EB6FF>Electric Attribute Anomaly</ct>, Anomaly Buildup Rate is increased by 50%.",
@@ -139,8 +139,8 @@
       "name": "Ultimate: Requiem for Yesterday",
       "desc": {
         "0": "When Decibel Rating is at <ct color=#FFFFFF>Maximum</ct>, press <IconUltimateReady /> to activate:",
-        "1": "Creates a large-area explosion in front, dealing massive <ct color=#2EB6FF>Electric DMG</ct>.",
-        "2": "When the final hit of the skill hits an enemy affected by an Attribute Anomaly, it triggers a special <ct color=#FFFFFF>Disorder</ct> effect called <ct color=#FFFFFF>Polarity Disorder</ct>, dealing DMG equal to 25% of the original <ct color=#FFFFFF>Disorder</ct> DMG, plus additional DMG equal to <ct color=#2BAD00>{CAL:14.2+AvatarSkillLevel(3)*1.15,100,2}%</ct> of Kafka's Anomaly Proficiency. <ct color=#FFFFFF>Polarity Disorder</ct> does not remove the target's Attribute Anomaly.",
+        "1": "Create a large explosion in front, dealing massive <ct color=#2EB6FF>Electric DMG</ct>.",
+        "2": "When the final hit of this skill hits an enemy affected by an Attribute Anomaly, it triggers a special <ct color=#FFFFFF>Disorder</ct> effect called <ct color=#FFFFFF>Polarity Disorder</ct>. This deals DMG equal to 25% of the original <ct color=#FFFFFF>Disorder</ct> plus an additional <ct color=#2BAD00>{CAL:14.2+AvatarSkillLevel(3)*1.15,100,2}%</ct> of Kafka's Anomaly Proficiency. <ct color=#FFFFFF>Polarity Disorder</ct> will not remove the target's Attribute Anomaly.",
         "3": "Character is invulnerable while using this skill."
       },
       "params": [
@@ -251,7 +251,7 @@
   "mindscapes": {
     "1": {
       "name": "Rhapsody of Enchanting Attire",
-      "desc": "<ct color=#FFFFFF>Disorder</ct> DMG dealt by all squad members increases by 25%. DMG dealt by Kafka's <ct color=#FFFFFF>Lightning Surge</ct> ignores 10% of the target's All-Attribute DMG RES. When Kafka uses her <ct color=#FFFFFF>Ultimate</ct>, restore 10 Energy.",
+      "desc": "<ct color=#FFFFFF>Disorder</ct> DMG dealt by all squad members increases by 25%. DMG dealt by Kafka's <ct color=#FFFFFF>Lightning Surge</ct> ignores 15% of the target's All-Attribute DMG RES. When Kafka uses her <ct color=#FFFFFF>Ultimate</ct>, she gains 10 Energy.",
       "flavor": "..."
     },
     "2": {
@@ -266,7 +266,7 @@
     },
     "4": {
       "name": "Hunting by Moonlight",
-      "desc": "When the heavy attack of any <ct color=#FFFFFF>Chain Attack</ct> from all squad members strikes a Stunned enemy affected by an Attribute Anomaly, it triggers <ct color=#FFFFFF>Lightning Surge</ct>, dealing DMG equal to 60% of the original <ct color=#FFFFFF>Disorder</ct> DMG. This effect can trigger once per enemy per Stun period.",
+      "desc": "When the heavy attack of any squad member's <ct color=#FFFFFF>Chain Attack</ct> strikes a Stunned enemy affected by an Attribute Anomaly, it triggers <ct color=#FFFFFF>Lightning Surge</ct>, dealing DMG equal to 60% of the original <ct color=#FFFFFF>Disorder</ct> DMG. This effect can trigger once per enemy per Stun period.",
       "flavor": "..."
     },
     "5": {
@@ -276,7 +276,7 @@
     },
     "6": {
       "name": "Castle of Intertwined Fates",
-      "desc": "During a single <ct color=#FFFFFF>[Hunter's Overture]</ct>, <ct color=#FFFFFF>[EX Special Attack]</ct> can be used up to 6 times in a row. <ct color=#FFFFFF>[EX Special Attack: Nocturne Hunt - Recitative]</ct> and the DMG from the <ct color=#FFFFFF>[Lightning Surge]</ct> it triggers ignore 12% of the target's DEF. After Kafka uses her <ct color=#FFFFFF>[Ultimate]</ct>, the Energy Cost of the next 6 uses of <ct color=#FFFFFF>[EX Special Attack: Nocturne Hunt - Recitative]</ct> or <ct color=#FFFFFF>[EX Special Attack: Nocturne Hunt - Aria]</ct> is reduced to 50% of the original. Additionally, <ct color=#FFFFFF>[EX Special Attack: Nocturne Hunt - Recitative]</ct> gains an extra 40% Anomaly Buildup Rate. Repeated triggers refresh the number of remaining uses.",
+      "desc": "During each activation of <ct color=#FFFFFF>Hunter's Overture</ct>, up to 6 consecutive <ct color=#FFFFFF>EX Special Attacks</ct> can be used.  DMG dealt by <ct color=#FFFFFF>EX Special Attack: Nocturne Hunt - Recitative</ct> and the <ct color=#FFFFFF>Lightning Surge</ct> it triggers ignores 30% of the target's DEF. After Kafka uses her <ct color=#FFFFFF>Ultimate</ct>, the Energy cost of the next 6 uses of <ct color=#FFFFFF>EX Special Attack: Nocturne Hunt - Recitative</ct> or <ct color=#FFFFFF>EX Special Attack: Nocturne Hunt - Aria</ct> is reduced to 50% of the original cost. Additionally, the Anomaly Buildup Rate of <ct color=#FFFFFF>EX Special Attack: Nocturne Hunt - Recitative</ct> is increased by an additional 45%. Triggering this effect again resets the number of remaining uses.",
       "flavor": "..."
     }
   },

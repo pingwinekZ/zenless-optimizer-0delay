@@ -6,7 +6,7 @@ import { objKeyValMap, objMap } from '@zenless-optimizer/common/util'
 import { PROJROOT_PATH } from '../../consts'
 
 const URL_BASE = 'https://static.nanoka.cc/zzz/'
-const VERSION = '3.4.12+20749856'
+const VERSION = '3.5.0+20904810'
 
 async function dumpNanokaData(filename: string, obj: object) {
   obj = convertSnakeToPascal(obj) as object

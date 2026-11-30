@@ -246,7 +246,7 @@ const sheet = createBaseSheet(key, {
       description: (
         <GameDescSlice
           ns={ns}
-          key18="mindscapes.6.desc.0"
+          key18="mindscapes.6.desc"
           from="The DMG dealt by attacks ignores"
           to="Wind RES"
         />
@@ -259,8 +259,8 @@ const sheet = createBaseSheet(key, {
       description: (
         <GameDescSlice
           ns={ns}
-          key18="mindscapes.6.desc.1"
-          from="The DMG dealt by the"
+          key18="mindscapes.6.desc"
+          from="The DMG multiplier of the Giant Windstorm"
           to="the Daze it inflicts increases by 20%."
         />
       ),

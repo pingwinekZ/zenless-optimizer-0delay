@@ -31,12 +31,11 @@ function isKnownCharacter(key: string): key is CharacterKey {
   return (allCharacterKeys as readonly string[]).includes(key)
 }
 
-const AUDIO_SRC = `${import.meta.env.BASE_URL ?? '/'}sunbringer-triple-threat.mp3`
+const AUDIO_SRC = `${import.meta.env.BASE_URL ?? '/'}sunbringer-triple-threat-instrumental.mp3`
 const ART_URL = 'https://static.nanoka.cc/assets/zzz/IconRole1601.webp'
 
-/** Hype segment of "Triple Threat": 2:30 → 3:10. */
-const CLIP_START = 150
-const CLIP_END = 190
+/** "Triple Threat (Instrumental)" plays from 0:42 all the way to the end. */
+const CLIP_START = 42
 
 /**
  * `?sunbringer=preview` (query or hash) forces the entrance immediately and
@@ -238,8 +237,8 @@ const styles = `
  * One-time full-screen entrance celebrating Sunbringer's release: a
  * cinematic title card — oversized outline wordmark, hairline sun ring,
  * character art revealed bottom-up, a masked title reveal and a single
- * accent rule, over film grain and a vignette. Music is the 2:30→3:10 clip
- * of "Triple Threat" (bundled in public/).
+ * accent rule, over film grain and a vignette. Music is "Triple Threat
+ * (Instrumental)" from 0:42 to the end of the track (bundled in public/).
  *
  * Shows once per browser after RELEASE_TIME (localStorage), or on demand via
  * `?sunbringer=preview` for development. The clip autoplays on its own; if
@@ -267,28 +266,11 @@ export function SunbringerEntrance() {
     setShow(true)
   }, [])
 
-  // Transport listener living for the whole app lifetime (this component is
-  // always mounted — only the overlay is conditional), so the clip keeps
-  // playing after the entrance closes and still stops at the clip end.
-  useEffect(() => {
-    const a = audioRef.current
-    if (!a) return
-    const onTimeUpdate = () => {
-      if (a.currentTime >= CLIP_END) {
-        a.pause()
-        a.currentTime = CLIP_START
-      }
-    }
-    a.addEventListener('timeupdate', onTimeUpdate)
-    return () => {
-      a.removeEventListener('timeupdate', onTimeUpdate)
-    }
-  }, [])
-
   // First time the entrance shows: seek to the clip start and autoplay.
   // Deliberately does NOT pause on cleanup — closing the window leaves the
-  // music running. If the browser refuses autoplay (no user gesture yet), the
-  // first click/keypress anywhere in the app starts the clip instead.
+  // music running to the end of the track. If the browser refuses autoplay
+  // (no user gesture yet), the first click/keypress anywhere in the app starts
+  // the clip instead.
   useEffect(() => {
     if (!show) return
     const a = audioRef.current
@@ -303,9 +285,9 @@ export function SunbringerEntrance() {
       }
     }
     const start = () => {
-      if (a.currentTime < CLIP_START || a.currentTime >= CLIP_END) {
-        seekToStart()
-      }
+      // A rewound or already finished track (e.g. preview shown twice) starts
+      // over at the clip start; otherwise playback simply runs to the end.
+      if (a.ended || a.currentTime < CLIP_START) seekToStart()
       a.play().catch(() => {})
     }
     const onBlocked = () => {

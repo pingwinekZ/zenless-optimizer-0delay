@@ -29654,7 +29654,7 @@
               "AttributeInfliction": 150
             }
           ],
-          "SwitchLeadOneBodyOneHeart": []
+          "SwitchControlUnitedAsOne": []
         },
         "special": {
           "SpecialAttackNightburn": [
@@ -29685,15 +29685,15 @@
           ],
           "EXSpecialAttackNightburnDawnriseModified": [
             {
-              "DamagePercentage": 7.116,
-              "DamagePercentageGrowth": 0.647,
-              "StunRatio": 4.102,
-              "StunRatioGrowth": 0.187,
+              "DamagePercentage": 7.623,
+              "DamagePercentageGrowth": 0.693,
+              "StunRatio": 4.553,
+              "StunRatioGrowth": 0.207,
               "SpRecovery": 0,
               "SpRecoveryGrowth": 0,
-              "FeverRecovery": 15111.25,
+              "FeverRecovery": 16412,
               "FeverRecoveryGrowth": 0,
-              "AttributeInfliction": 450.8
+              "AttributeInfliction": 469.83
             }
           ],
           "EXSpecialAttackNightburnEternalDarknesssDemise": [
@@ -29737,15 +29737,15 @@
           ],
           "EXSpecialAttackKindledLightFadingDarknessModified": [
             {
-              "DamagePercentage": 7.623,
-              "DamagePercentageGrowth": 0.693,
-              "StunRatio": 4.553,
-              "StunRatioGrowth": 0.207,
+              "DamagePercentage": 7.116,
+              "DamagePercentageGrowth": 0.647,
+              "StunRatio": 4.102,
+              "StunRatioGrowth": 0.187,
               "SpRecovery": 0,
               "SpRecoveryGrowth": 0,
-              "FeverRecovery": 16412,
+              "FeverRecovery": 15111.25,
               "FeverRecoveryGrowth": 0,
-              "AttributeInfliction": 469.83
+              "AttributeInfliction": 450.8
             }
           ],
           "EXSpecialAttackKindledLightTorchOfEternalDay": [
@@ -29948,7 +29948,7 @@
           "DodgeExpedition": [],
           "DashAttackExpeditionShadowrealmAssault": [],
           "DodgeCounterFrostflameEdge": [],
-          "SwitchLeadOneBodyOneHeart": []
+          "SwitchControlUnitedAsOne": []
         },
         "special": {
           "SpecialAttackNightburn": [],
@@ -32530,7 +32530,7 @@
               "DamagePercentageGrowth": 0.064,
               "StunRatio": 0.386,
               "StunRatioGrowth": 0.018,
-              "SpRecovery": 126.1,
+              "SpRecovery": 180.1,
               "SpRecoveryGrowth": 0,
               "FeverRecovery": 1171.5,
               "FeverRecoveryGrowth": 0,
@@ -32541,7 +32541,7 @@
               "DamagePercentageGrowth": 0.079,
               "StunRatio": 0.539,
               "StunRatioGrowth": 0.025,
-              "SpRecovery": 176.3,
+              "SpRecovery": 155.9,
               "SpRecoveryGrowth": 0,
               "FeverRecovery": 1270.5,
               "FeverRecoveryGrowth": 0,
@@ -32552,7 +32552,7 @@
               "DamagePercentageGrowth": 0.143,
               "StunRatio": 0.925,
               "StunRatioGrowth": 0.043,
-              "SpRecovery": 302.6,
+              "SpRecovery": 336.2,
               "SpRecoveryGrowth": 0,
               "FeverRecovery": 2439.25,
               "FeverRecoveryGrowth": 0,
@@ -32563,7 +32563,7 @@
               "DamagePercentageGrowth": 0.372,
               "StunRatio": 2.515,
               "StunRatioGrowth": 0.115,
-              "SpRecovery": 823.1,
+              "SpRecovery": 755.9,
               "SpRecoveryGrowth": 0,
               "FeverRecovery": 6030.75,
               "FeverRecoveryGrowth": 0,
@@ -32954,7 +32954,7 @@
       "mindscapeParams": [
         [
           0.25,
-          0.1,
+          0.15,
           10
         ],
         [
@@ -32973,10 +32973,10 @@
         ],
         [
           6,
-          0.12,
+          0.3,
           6,
           0.5,
-          0.4
+          0.45
         ]
       ],
       "potentialParams": []

@@ -40,7 +40,7 @@
           "DamagePercentageGrowth": 0.064,
           "StunRatio": 0.386,
           "StunRatioGrowth": 0.018,
-          "SpRecovery": 126.1,
+          "SpRecovery": 180.1,
           "SpRecoveryGrowth": 0,
           "FeverRecovery": 1171.5,
           "FeverRecoveryGrowth": 0,
@@ -51,7 +51,7 @@
           "DamagePercentageGrowth": 0.079,
           "StunRatio": 0.539,
           "StunRatioGrowth": 0.025,
-          "SpRecovery": 176.3,
+          "SpRecovery": 155.9,
           "SpRecoveryGrowth": 0,
           "FeverRecovery": 1270.5,
           "FeverRecoveryGrowth": 0,
@@ -62,7 +62,7 @@
           "DamagePercentageGrowth": 0.143,
           "StunRatio": 0.925,
           "StunRatioGrowth": 0.043,
-          "SpRecovery": 302.6,
+          "SpRecovery": 336.2,
           "SpRecoveryGrowth": 0,
           "FeverRecovery": 2439.25,
           "FeverRecoveryGrowth": 0,
@@ -73,7 +73,7 @@
           "DamagePercentageGrowth": 0.372,
           "StunRatio": 2.515,
           "StunRatioGrowth": 0.115,
-          "SpRecovery": 823.1,
+          "SpRecovery": 755.9,
           "SpRecoveryGrowth": 0,
           "FeverRecovery": 6030.75,
           "FeverRecoveryGrowth": 0,
@@ -340,12 +340,12 @@
   ],
   "abilityParams": [3, 13, 1.2, 10, 0.12, 140, 30],
   "mindscapeParams": [
-    [0.25, 0.1, 10],
+    [0.25, 0.15, 10],
     [35, 0.25, 20],
     [2],
     [0.6],
     [2],
-    [6, 0.12, 6, 0.5, 0.4]
+    [6, 0.3, 6, 0.5, 0.45]
   ],
   "potentialParams": []
 }

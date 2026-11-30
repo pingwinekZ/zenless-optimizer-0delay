@@ -46,7 +46,7 @@ function DefensiveAssistDescription() {
       ns={ns}
       key18={useCoreKey(4)}
       from="Daze dealt by Dracaene's <ct color=#FFFFFF>Defensive Assist</ct>"
-      to="increased by 50%"
+      to="increases by 50%"
     />
   )
 }
@@ -57,7 +57,7 @@ function AssistFollowUpDescription() {
       ns={ns}
       key18={useCoreKey(4)}
       from="Gash Buildup Rate from Eldreda's"
-      to="increased by 20%"
+      to="increases by 20%"
     />
   )
 }
@@ -147,7 +147,7 @@ const sheet = createBaseSheet(key, {
         <GameDescSlice
           ns={ns}
           key18="mindscapes.4.desc"
-          from="Sunbringer's DMG dealt"
+          from="DMG dealt by Sunbringer"
           to="10%"
         />
       ),
@@ -161,8 +161,8 @@ const sheet = createBaseSheet(key, {
       description: (
         <GameDescSlice
           ns={ns}
-          key18="mindscapes.6.desc.3"
-          from="DMG dealt by Sunbringer's skills ignores"
+          key18="mindscapes.6.desc"
+          from="DMG dealt by skills used by Sunbringer"
           to="target's DEF"
         />
       ),

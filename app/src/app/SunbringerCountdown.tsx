@@ -2,11 +2,12 @@ import { Box, Group, Text } from '@mantine/core'
 import { useEffect, useState } from 'react'
 
 /**
- * Sunbringer (v3.4) release moment: Dec 02, 2026, 04:00 AM in Warsaw
- * (Europe/Warsaw is CET — UTC+1 — on that date; EU summer time ends on the
- * last Sunday of October 2026).
+ * Sunbringer (v3.4) release moment, shifted an hour earlier for previewing the
+ * final hour: Dec 02, 2026, 03:00 AM in Warsaw (Europe/Warsaw is CET — UTC+1 on
+ * that date; EU summer time ends on the last Sunday of October 2026). The real
+ * release is 04:00.
  */
-export const RELEASE_TIME = new Date('2026-12-02T04:00:00+01:00').getTime()
+export const RELEASE_TIME = new Date('2026-12-02T03:00:00+01:00').getTime()
 
 const pad = (n: number) => String(n).padStart(2, '0')
 

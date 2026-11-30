@@ -260,7 +260,7 @@ const sheet = createBaseSheet(key, {
           ns={NS}
           key18="mindscapes.1.desc"
           from="DMG dealt by Kafka's"
-          to="restore 10 Energy"
+          to="she gains 10 Energy"
         />
       ),
       fields: [
@@ -294,8 +294,8 @@ const sheet = createBaseSheet(key, {
         <GameDescSlice
           ns={NS}
           key18="mindscapes.6.desc"
-          from="<ct color=#FFFFFF>[EX Special Attack: Nocturne Hunt - Recitative]</ct> and the DMG"
-          to="ignore 12% of the target's DEF"
+          from="DMG dealt by <ct color=#FFFFFF>EX Special Attack: Nocturne Hunt - Recitative</ct> and the <ct color=#FFFFFF>Lightning Surge</ct> it triggers"
+          to="ignores 30% of the target's DEF"
         />
       ),
       fields: [
