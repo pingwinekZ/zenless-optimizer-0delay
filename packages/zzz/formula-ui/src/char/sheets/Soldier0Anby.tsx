@@ -139,7 +139,7 @@ const sheet = createBaseSheet(key, {
             ns="char_Soldier0Anby_gen"
             key18="mindscapes.4.desc"
             from="When hitting an enemy marked with"
-            to="Electric RES"
+            to="Electric DMG RES"
           />
         ),
         metadata: cond.m4_electric_resIgn,

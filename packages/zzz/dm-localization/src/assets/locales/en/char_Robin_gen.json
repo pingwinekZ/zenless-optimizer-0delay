@@ -52,7 +52,7 @@
       "name": "Special Attack: All Voices Sing With Me",
       "desc": {
         "0": "Press <IconSpecial /> to activate, or automatically activates while remaining on the field when Robin is switched out and is no longer the active Agent after using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid:",
-        "1": "Leaps high into the air before unleashing an energy shockwave around herself, dealing <ct color=#FE437E>Ether DMG</ct>.",
+        "1": "Leaps high into the air before unleashing an energy blast around herself, dealing <ct color=#FE437E>Ether DMG</ct>.",
         "2": "Manually activating this skill triggers the next character's <ct color=#FFFFFF>Quick Assist</ct>.",
         "3": "If Robin is switched out and is no longer the active Agent after using this skill, or if the skill activates automatically, Robin enters the Backstage Concerto state for 80s. Repeated triggers reset the duration. All squad members also gain Harmonic Shield equal to 2% of Robin's Max initial HP for 15s.",
         "4": "While Robin is in the Backstage Concerto state, she can only be actively switched in through Entry Skill: Moment of Starglow, Chain Attack: Booming Beat, Counter Assist: Neverending Harmony, or a Chain Parry. She exits the Backstage Concerto state upon switching in.",
@@ -213,7 +213,7 @@
         "2": "Using Special Attack: All Voices Sing With Me triggers a Quick Assist. If Robin is subsequently switched out and is no longer the active Agent, Robin enters the Backstage Concerto state for 80s, during which she cannot be actively switched in through normal character switching.",
         "3": "While in Backstage Concerto, all squad members gain the Guardian Aria effect, and when another active character in the squad hits an enemy with an attack, Robin performs an Aftershock and gains Starglow. Up to 160 points of Starglow can be held.",
         "4": "When Starglow reaches at least 120, normal character switching is unlocked. If Robin is in combat, she can then use Entry Skill: Moment of Starglow by switching her in normally, consuming 120 of Starglow and exiting the Backstage Concerto state.",
-        "5": "Using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants Accent Beat. A maximum of 1 Accent Beat can be held.",
+        "5": "Using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants 1 Accent Beat. A maximum of 1 Accent Beat can be held.",
         "6": "When entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%.",
         "7": "After using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid, a Quick Assist is triggered. If Robin is subsequently switched out and is no longer the active Agent, she automatically remains on the field and uses Special Attack: All Voices Sing With Me.",
         "8": "After using an Assist Follow-Up following a successful Chain Parry, Robin automatically uses Special Attack: All Voices Sing With Me if she is not the currently active character.",
@@ -226,7 +226,7 @@
         "2": "Using Special Attack: All Voices Sing With Me triggers a Quick Assist. If Robin is subsequently switched out and is no longer the active Agent, Robin enters the Backstage Concerto state for 80s, during which she cannot be actively switched in through normal character switching.",
         "3": "While in Backstage Concerto, all squad members gain the Guardian Aria effect, and when another active character in the squad hits an enemy with an attack, Robin performs an Aftershock and gains Starglow. Up to 160 points of Starglow can be held.",
         "4": "When Starglow reaches at least 120, normal character switching is unlocked. If Robin is in combat, she can then use Entry Skill: Moment of Starglow by switching her in normally, consuming 120 of Starglow and exiting the Backstage Concerto state.",
-        "5": "Using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants Accent Beat. A maximum of 1 Accent Beat can be held.",
+        "5": "Using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants 1 Accent Beat. A maximum of 1 Accent Beat can be held.",
         "6": "When entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%.",
         "7": "After using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid, a Quick Assist is triggered. If Robin is subsequently switched out and is no longer the active Agent, she automatically remains on the field and uses Special Attack: All Voices Sing With Me.",
         "8": "After using an Assist Follow-Up following a successful Chain Parry, Robin automatically uses Special Attack: All Voices Sing With Me if she is not the currently active character.",
@@ -239,7 +239,7 @@
         "2": "Using Special Attack: All Voices Sing With Me triggers a Quick Assist. If Robin is subsequently switched out and is no longer the active Agent, Robin enters the Backstage Concerto state for 80s, during which she cannot be actively switched in through normal character switching.",
         "3": "While in Backstage Concerto, all squad members gain the Guardian Aria effect, and when another active character in the squad hits an enemy with an attack, Robin performs an Aftershock and gains Starglow. Up to 160 points of Starglow can be held.",
         "4": "When Starglow reaches at least 120, normal character switching is unlocked. If Robin is in combat, she can then use Entry Skill: Moment of Starglow by switching her in normally, consuming 120 of Starglow and exiting the Backstage Concerto state.",
-        "5": "Using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants Accent Beat. A maximum of 1 Accent Beat can be held.",
+        "5": "Using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants 1 Accent Beat. A maximum of 1 Accent Beat can be held.",
         "6": "When entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%.",
         "7": "After using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid, a Quick Assist is triggered. If Robin is subsequently switched out and is no longer the active Agent, she automatically remains on the field and uses Special Attack: All Voices Sing With Me.",
         "8": "After using an Assist Follow-Up following a successful Chain Parry, Robin automatically uses Special Attack: All Voices Sing With Me if she is not the currently active character.",
@@ -252,7 +252,7 @@
         "2": "Using Special Attack: All Voices Sing With Me triggers a Quick Assist. If Robin is subsequently switched out and is no longer the active Agent, Robin enters the Backstage Concerto state for 80s, during which she cannot be actively switched in through normal character switching.",
         "3": "While in Backstage Concerto, all squad members gain the Guardian Aria effect, and when another active character in the squad hits an enemy with an attack, Robin performs an Aftershock and gains Starglow. Up to 160 points of Starglow can be held.",
         "4": "When Starglow reaches at least 120, normal character switching is unlocked. If Robin is in combat, she can then use Entry Skill: Moment of Starglow by switching her in normally, consuming 120 of Starglow and exiting the Backstage Concerto state.",
-        "5": "Using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants Accent Beat. A maximum of 1 Accent Beat can be held.",
+        "5": "Using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants 1 Accent Beat. A maximum of 1 Accent Beat can be held.",
         "6": "When entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%.",
         "7": "After using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid, a Quick Assist is triggered. If Robin is subsequently switched out and is no longer the active Agent, she automatically remains on the field and uses Special Attack: All Voices Sing With Me.",
         "8": "After using an Assist Follow-Up following a successful Chain Parry, Robin automatically uses Special Attack: All Voices Sing With Me if she is not the currently active character.",
@@ -265,7 +265,7 @@
         "2": "Using Special Attack: All Voices Sing With Me triggers a Quick Assist. If Robin is subsequently switched out and is no longer the active Agent, Robin enters the Backstage Concerto state for 80s, during which she cannot be actively switched in through normal character switching.",
         "3": "While in Backstage Concerto, all squad members gain the Guardian Aria effect, and when another active character in the squad hits an enemy with an attack, Robin performs an Aftershock and gains Starglow. Up to 160 points of Starglow can be held.",
         "4": "When Starglow reaches at least 120, normal character switching is unlocked. If Robin is in combat, she can then use Entry Skill: Moment of Starglow by switching her in normally, consuming 120 of Starglow and exiting the Backstage Concerto state.",
-        "5": "Using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants Accent Beat. A maximum of 1 Accent Beat can be held.",
+        "5": "Using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants 1 Accent Beat. A maximum of 1 Accent Beat can be held.",
         "6": "When entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%.",
         "7": "After using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid, a Quick Assist is triggered. If Robin is subsequently switched out and is no longer the active Agent, she automatically remains on the field and uses Special Attack: All Voices Sing With Me.",
         "8": "After using an Assist Follow-Up following a successful Chain Parry, Robin automatically uses Special Attack: All Voices Sing With Me if she is not the currently active character.",
@@ -278,7 +278,7 @@
         "2": "Using Special Attack: All Voices Sing With Me triggers a Quick Assist. If Robin is subsequently switched out and is no longer the active Agent, Robin enters the Backstage Concerto state for 80s, during which she cannot be actively switched in through normal character switching.",
         "3": "While in Backstage Concerto, all squad members gain the Guardian Aria effect, and when another active character in the squad hits an enemy with an attack, Robin performs an Aftershock and gains Starglow. Up to 160 points of Starglow can be held.",
         "4": "When Starglow reaches at least 120, normal character switching is unlocked. If Robin is in combat, she can then use Entry Skill: Moment of Starglow by switching her in normally, consuming 120 of Starglow and exiting the Backstage Concerto state.",
-        "5": "Using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants Accent Beat. A maximum of 1 Accent Beat can be held.",
+        "5": "Using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants 1 Accent Beat. A maximum of 1 Accent Beat can be held.",
         "6": "When entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%.",
         "7": "After using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid, a Quick Assist is triggered. If Robin is subsequently switched out and is no longer the active Agent, she automatically remains on the field and uses Special Attack: All Voices Sing With Me.",
         "8": "After using an Assist Follow-Up following a successful Chain Parry, Robin automatically uses Special Attack: All Voices Sing With Me if she is not the currently active character.",
@@ -291,7 +291,7 @@
         "2": "Using Special Attack: All Voices Sing With Me triggers a Quick Assist. If Robin is subsequently switched out and is no longer the active Agent, Robin enters the Backstage Concerto state for 80s, during which she cannot be actively switched in through normal character switching.",
         "3": "While in Backstage Concerto, all squad members gain the Guardian Aria effect, and when another active character in the squad hits an enemy with an attack, Robin performs an Aftershock and gains Starglow. Up to 160 points of Starglow can be held.",
         "4": "When Starglow reaches at least 120, normal character switching is unlocked. If Robin is in combat, she can then use Entry Skill: Moment of Starglow by switching her in normally, consuming 120 of Starglow and exiting the Backstage Concerto state.",
-        "5": "Using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants Accent Beat. A maximum of 1 Accent Beat can be held.",
+        "5": "Using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants 1 Accent Beat. A maximum of 1 Accent Beat can be held.",
         "6": "When entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%.",
         "7": "After using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid, a Quick Assist is triggered. If Robin is subsequently switched out and is no longer the active Agent, she automatically remains on the field and uses Special Attack: All Voices Sing With Me.",
         "8": "After using an Assist Follow-Up following a successful Chain Parry, Robin automatically uses Special Attack: All Voices Sing With Me if she is not the currently active character.",
@@ -312,32 +312,44 @@
     "1": {
       "name": "Life Is Like a Song",
       "desc": "When Robin uses <ct color=#FFFFFF>Entry Skill: Moment of Starglow</ct>, she gains 2 stacks of <ct color=#FFFFFF>Harmonic Protection</ct>, stacking up to 2 times. When granting <ct color=#FFFFFF>Harmonic Shield</ct>, if Robin has <ct color=#FFFFFF>Harmonic Protection</ct>, she consumes 1 stack of <ct color=#FFFFFF>Harmonic Protection</ct> to grant all squad members a special <ct color=#FFFFFF>Harmonic Shield</ct>. The special <ct color=#FFFFFF>Harmonic Shield</ct> blocks one instance of DMG exceeding the current Shield amount before being removed. Upon entering the battlefield, Robin gains 2 stacks of <ct color=#FFFFFF>Harmonic Protection</ct>. In Investigation Zone Mode, this effect can trigger once every 180s. Whenever <ct color=#FFFFFF>Accent Beat</ct> is consumed, DMG dealt by all squad members ignores 20% of the target's DEF for 80s. Repeated triggers reset the duration.",
-      "flavor": "..."
+      "flavor": {
+        "0": "Her life is like a beautiful ballad, filled with twists and turns.",
+        "1": "It begins with a somewhat somber prelude tinged with bitterness, followed by a graceful, lively melody, and an interlude rich with hidden undercurrents and unspoken meaning. And after every rise and fall, every moment of reflection and quiet anticipation, a glorious finale awaits."
+      }
     },
     "2": {
       "name": "Talent and Dedication",
       "desc": "When Robin uses an <ct color=#FFFFFF>Aftershock</ct>, DMG dealt by all squad members ignores 15% of the enemy's All-Attribute DMG RES for 20s. Repeated triggers reset the duration.",
-      "flavor": "..."
+      "flavor": {
+        "0": "Talent is a gift we're born with, but it isn't everything we need to succeed. When an interest grows into a passion, and that passion becomes a career that carries real responsibility, dedication is no longer a choice. It's the only way forward.",
+        "1": "Proper vocal training, learning instruments, writing lyrics and composing music, refining one's poise and stage presence... Every skill demands an immense investment of time and effort. Behind the scenes, the dedication she quietly pours into her craft and the hardships she endures far exceed anything the public could imagine."
+      }
     },
     "3": {
       "name": "Why Do We Sing?",
       "desc": "<ct color=#FFFFFF>Basic Attack</ct>, <ct color=#FFFFFF>Dodge</ct>, <ct color=#FFFFFF>Assist</ct>, <ct color=#FFFFFF>Special Attack</ct>, and <ct color=#FFFFFF>Chain Attack</ct> Lv. +2",
-      "flavor": "..."
+      "flavor": "Reaching the pinnacle of her career seemed like the perfect reward for all her years of hard work. Yet with success came a brief period of uncertainty. Through continued reflection and soul-searching, she rediscovered why she had started singing in the first place: not just to express her own feelings, but to share hope and warmth through her music, touching and inspiring even more hearts."
     },
     "4": {
       "name": "Onstage and Backstage",
       "desc": "Robin's DMG increases by 10%. When using <ct color=#FFFFFF>Special Attack: Songs in Harmony</ct>, if the skill upgrade is not triggered, it is instead upgraded to <ct color=#FFFFFF>EX Special Attack: Seismic Chorus</ct> at no Energy cost. This effect can trigger once every 60s.",
-      "flavor": "..."
+      "flavor": {
+        "0": "Over time, her understanding of her own role has quietly begun to evolve.",
+        "1": "In the past, she expressed her feelings through her performances and music, becoming a dazzling star in the spotlight. But now, she's no longer content with simply touching hearts from the stage. She's begun stepping behind the scenes, turning the passion and responsibility she feels into meaningful action."
+      }
     },
     "5": {
       "name": "The Song Ends, but We Remain",
       "desc": "<ct color=#FFFFFF>Basic Attack</ct>, <ct color=#FFFFFF>Dodge</ct>, <ct color=#FFFFFF>Assist</ct>, <ct color=#FFFFFF>Special Attack</ct>, and <ct color=#FFFFFF>Chain Attack</ct> Lv. +2",
-      "flavor": "..."
+      "flavor": {
+        "0": "Every song must eventually come to an end, but a truly moving melody never fades with its final note.",
+        "1": "The curtain may fall on the stage, but the story goes on. The songs once sung, the paths once traveled, and the cherished memories shared with countless others will all become echoes that never fade with time."
+      }
     },
     "6": {
       "name": "The Sky Is Where Birds Belong",
       "desc": "<ct color=#FFFFFF>EX Special Attack: Seismic Chorus</ct> is guaranteed to CRIT. The additional heavy attack DMG bonus based on Max HP for <ct color=#FFFFFF>EX Special Attack: Seismic Chorus</ct> increases to 200% of its original value. Sharp DMG dealt by all squad members with <ct color=#FFFFFF>Guardian Aria</ct> increases by 15%.",
-      "flavor": "..."
+      "flavor": "The sky is where birds belong, but that doesn't mean their journey ends there. May she always have the courage to look up at the sky and the freedom to soar toward distant horizons. She needn't confine herself to any single identity. All she has to do is follow the melody in her heart and explore the wider world."
     }
   },
   "potential": {}

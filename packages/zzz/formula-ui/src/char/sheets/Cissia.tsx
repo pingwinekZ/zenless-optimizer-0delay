@@ -163,7 +163,7 @@ const sheet = createBaseSheet(key, {
           ns="char_Cissia_gen"
           key18="mindscapes.1.desc"
           from="all squad members ignore 5%"
-          to="Electric RES"
+          to="Electric DMG RES"
           capitalize
         />
       ),
@@ -186,7 +186,7 @@ const sheet = createBaseSheet(key, {
           ns="char_Cissia_gen"
           key18="mindscapes.1.desc"
           from="<ct color=#FFFFFF>Corrode Bone</ct> DMG ignores 10%"
-          to="Electric RES"
+          to="Electric DMG RES"
         />
       ),
       header: { icon: null, text: ch('m1_corrodeBone_header') },

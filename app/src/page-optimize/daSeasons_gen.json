@@ -1,6 +1,8 @@
 [
   {
     "id": 69001,
+    "beginTime": "2024-12-20 04:00:00",
+    "endTime": "2025-01-10 03:59:59",
     "zones": [
       {
         "name": "Sacrifice - Bringer",
@@ -133,6 +135,8 @@
   },
   {
     "id": 69002,
+    "beginTime": "2025-01-10 04:00:00",
+    "endTime": "2025-01-24 03:59:59",
     "zones": [
       {
         "name": "Sacrifice - Bringer",
@@ -266,6 +270,8 @@
   },
   {
     "id": 69003,
+    "beginTime": "2025-01-24 04:00:00",
+    "endTime": "2025-02-07 03:59:59",
     "zones": [
       {
         "name": "Notorious - Dead End Butcher",
@@ -396,6 +402,8 @@
   },
   {
     "id": 69004,
+    "beginTime": "2025-02-07 04:00:00",
+    "endTime": "2025-02-21 03:59:59",
     "zones": [
       {
         "name": "Notorious - Dead End Butcher",
@@ -532,6 +540,8 @@
   },
   {
     "id": 69005,
+    "beginTime": "2025-02-21 04:00:00",
+    "endTime": "2025-03-07 03:59:59",
     "zones": [
       {
         "name": "Notorious - Pompey",
@@ -664,6 +674,8 @@
   },
   {
     "id": 69006,
+    "beginTime": "2025-03-07 04:00:00",
+    "endTime": "2025-03-21 03:59:59",
     "zones": [
       {
         "name": "Unknown Corruption Complex",
@@ -796,6 +808,8 @@
   },
   {
     "id": 69007,
+    "beginTime": "2025-03-21 04:00:00",
+    "endTime": "2025-04-04 03:59:59",
     "zones": [
       {
         "name": "Unknown Corruption Complex",
@@ -934,6 +948,8 @@
   },
   {
     "id": 69008,
+    "beginTime": "2025-04-04 04:00:00",
+    "endTime": "2025-04-18 03:59:59",
     "zones": [
       {
         "name": "Notorious - Marionette",
@@ -1072,6 +1088,8 @@
   },
   {
     "id": 69009,
+    "beginTime": "2025-04-18 04:00:00",
+    "endTime": "2025-05-02 03:59:59",
     "zones": [
       {
         "name": "Dead End Butcher",
@@ -1202,6 +1220,8 @@
   },
   {
     "id": 69010,
+    "beginTime": "2025-05-02 04:00:00",
+    "endTime": "2025-05-16 03:59:59",
     "zones": [
       {
         "name": "Sacrifice - Bringer",
@@ -1334,6 +1354,8 @@
   },
   {
     "id": 69011,
+    "beginTime": "2025-05-16 04:00:00",
+    "endTime": "2025-05-30 03:59:59",
     "zones": [
       {
         "name": "Notorious - Marionette",
@@ -1470,6 +1492,8 @@
   },
   {
     "id": 69012,
+    "beginTime": "2025-05-30 04:00:00",
+    "endTime": "2025-06-13 03:59:59",
     "zones": [
       {
         "name": "Notorious - Marionette",
@@ -1602,6 +1626,8 @@
   },
   {
     "id": 69013,
+    "beginTime": "2025-06-13 04:00:00",
+    "endTime": "2025-06-27 03:59:59",
     "zones": [
       {
         "name": "Miasma Priest",
@@ -1734,6 +1760,8 @@
   },
   {
     "id": 69014,
+    "beginTime": "2025-06-27 04:00:00",
+    "endTime": "2025-07-11 03:59:59",
     "zones": [
       {
         "name": "Notorious - Pompey",
@@ -1866,6 +1894,8 @@
   },
   {
     "id": 69015,
+    "beginTime": "2025-07-11 04:00:00",
+    "endTime": "2025-07-25 03:59:59",
     "zones": [
       {
         "name": "Miasma Priest",
@@ -1998,6 +2028,8 @@
   },
   {
     "id": 69016,
+    "beginTime": "2025-07-25 04:00:00",
+    "endTime": "2025-08-08 03:59:59",
     "zones": [
       {
         "name": "Miasma Priest",
@@ -2133,6 +2165,8 @@
   },
   {
     "id": 69017,
+    "beginTime": "2025-08-08 04:00:00",
+    "endTime": "2025-08-22 03:59:59",
     "zones": [
       {
         "name": "Miasmic Fiend - Unfathomable",
@@ -2161,7 +2195,7 @@
           {
             "id": "69011701",
             "title": "Power On",
-            "desc": "· Agent Assist Attacks, EX Special Attacks, and Ultimates deal <color=#2BAD00>25% more</color> DMG.\n· When an Agent triggers Quick Assist or Chain Attack, Decibel Generation Rate <color=#2BAD00>increases by 30%</color>, and attacks ignore <color=#2BAD00>20% of enemy RES</color> for 20s. Repeated triggers reset the duration."
+            "desc": "· Agent Assist Attacks, EX Special Attacks, and Ultimates deal <color=#2BAD00>25% more</color> DMG.\n· When an Agent triggers Quick Assist or Chain Attack, Decibel Generation Rate <color=#2BAD00>increases by 30%</color>, and attacks ignore <color=#2BAD00>20% of enemy DMG RES</color> for 20s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -2202,7 +2236,7 @@
           {
             "id": "69011701",
             "title": "Power On",
-            "desc": "· Agent Assist Attacks, EX Special Attacks, and Ultimates deal <color=#2BAD00>25% more</color> DMG.\n· When an Agent triggers Quick Assist or Chain Attack, Decibel Generation Rate <color=#2BAD00>increases by 30%</color>, and attacks ignore <color=#2BAD00>20% of enemy RES</color> for 20s. Repeated triggers reset the duration."
+            "desc": "· Agent Assist Attacks, EX Special Attacks, and Ultimates deal <color=#2BAD00>25% more</color> DMG.\n· When an Agent triggers Quick Assist or Chain Attack, Decibel Generation Rate <color=#2BAD00>increases by 30%</color>, and attacks ignore <color=#2BAD00>20% of enemy DMG RES</color> for 20s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -2243,7 +2277,7 @@
           {
             "id": "69011701",
             "title": "Power On",
-            "desc": "· Agent Assist Attacks, EX Special Attacks, and Ultimates deal <color=#2BAD00>25% more</color> DMG.\n· When an Agent triggers Quick Assist or Chain Attack, Decibel Generation Rate <color=#2BAD00>increases by 30%</color>, and attacks ignore <color=#2BAD00>20% of enemy RES</color> for 20s. Repeated triggers reset the duration."
+            "desc": "· Agent Assist Attacks, EX Special Attacks, and Ultimates deal <color=#2BAD00>25% more</color> DMG.\n· When an Agent triggers Quick Assist or Chain Attack, Decibel Generation Rate <color=#2BAD00>increases by 30%</color>, and attacks ignore <color=#2BAD00>20% of enemy DMG RES</color> for 20s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -2264,6 +2298,8 @@
   },
   {
     "id": 69018,
+    "beginTime": "2025-08-22 04:00:00",
+    "endTime": "2025-09-05 03:59:59",
     "zones": [
       {
         "name": "Notorious - Dead End Butcher",
@@ -2402,6 +2438,8 @@
   },
   {
     "id": 69019,
+    "beginTime": "2025-09-05 04:00:00",
+    "endTime": "2025-09-19 03:59:59",
     "zones": [
       {
         "name": "The Defiler",
@@ -2538,6 +2576,8 @@
   },
   {
     "id": 69020,
+    "beginTime": "2025-09-19 04:00:00",
+    "endTime": "2025-10-03 03:59:59",
     "zones": [
       {
         "name": "The Defiler",
@@ -2671,6 +2711,8 @@
   },
   {
     "id": 69021,
+    "beginTime": "2025-10-03 04:00:00",
+    "endTime": "2025-10-17 03:59:59",
     "zones": [
       {
         "name": "Miasmic Fiend - Unfathomable",
@@ -2804,6 +2846,8 @@
   },
   {
     "id": 69022,
+    "beginTime": "2025-10-17 04:00:00",
+    "endTime": "2025-10-31 03:59:59",
     "zones": [
       {
         "name": "Miasma Priest",
@@ -2947,6 +2991,8 @@
   },
   {
     "id": 69023,
+    "beginTime": "2025-10-31 04:00:00",
+    "endTime": "2025-11-14 03:59:59",
     "zones": [
       {
         "name": "Wandering Hunter",
@@ -3099,6 +3145,8 @@
   },
   {
     "id": 69024,
+    "beginTime": "2025-11-14 04:00:00",
+    "endTime": "2025-11-28 03:59:59",
     "zones": [
       {
         "name": "Wandering Hunter",
@@ -3127,7 +3175,7 @@
           {
             "id": "69012402",
             "title": "Raging Waves",
-            "desc": "· When an Agent with Rupture specialty has HP below 80%/50% of their Max HP, their attacks ignore <color=#2BAD00>10%/25%</color> of the enemy's <color=#98EFF0>Ice RES</color>.\n· When Agents activate or extend an Ether Veil, the whole squad's Sheer DMG <color=#2BAD00>increases by 20%</color>, CRIT DMG <color=#2BAD00>increases by 30%</color> for 20s, repeated triggers reset the duration."
+            "desc": "· When an Agent with Rupture specialty has HP below 80%/50% of their Max HP, their attacks ignore <color=#2BAD00>10%/25%</color> of the enemy's <color=#98EFF0>Ice DMG RES</color>.\n· When Agents activate or extend an Ether Veil, the whole squad's Sheer DMG <color=#2BAD00>increases by 20%</color>, CRIT DMG <color=#2BAD00>increases by 30%</color> for 20s, repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -3176,7 +3224,7 @@
           {
             "id": "69012402",
             "title": "Raging Waves",
-            "desc": "· When an Agent with Rupture specialty has HP below 80%/50% of their Max HP, their attacks ignore <color=#2BAD00>10%/25%</color> of the enemy's <color=#98EFF0>Ice RES</color>.\n· When Agents activate or extend an Ether Veil, the whole squad's Sheer DMG <color=#2BAD00>increases by 20%</color>, CRIT DMG <color=#2BAD00>increases by 30%</color> for 20s, repeated triggers reset the duration."
+            "desc": "· When an Agent with Rupture specialty has HP below 80%/50% of their Max HP, their attacks ignore <color=#2BAD00>10%/25%</color> of the enemy's <color=#98EFF0>Ice DMG RES</color>.\n· When Agents activate or extend an Ether Veil, the whole squad's Sheer DMG <color=#2BAD00>increases by 20%</color>, CRIT DMG <color=#2BAD00>increases by 30%</color> for 20s, repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -3224,7 +3272,7 @@
           {
             "id": "69012402",
             "title": "Raging Waves",
-            "desc": "· When an Agent with Rupture specialty has HP below 80%/50% of their Max HP, their attacks ignore <color=#2BAD00>10%/25%</color> of the enemy's <color=#98EFF0>Ice RES</color>.\n· When Agents activate or extend an Ether Veil, the whole squad's Sheer DMG <color=#2BAD00>increases by 20%</color>, CRIT DMG <color=#2BAD00>increases by 30%</color> for 20s, repeated triggers reset the duration."
+            "desc": "· When an Agent with Rupture specialty has HP below 80%/50% of their Max HP, their attacks ignore <color=#2BAD00>10%/25%</color> of the enemy's <color=#98EFF0>Ice DMG RES</color>.\n· When Agents activate or extend an Ether Veil, the whole squad's Sheer DMG <color=#2BAD00>increases by 20%</color>, CRIT DMG <color=#2BAD00>increases by 30%</color> for 20s, repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -3250,6 +3298,8 @@
   },
   {
     "id": 69025,
+    "beginTime": "2025-11-28 04:00:00",
+    "endTime": "2025-12-12 03:59:59",
     "zones": [
       {
         "name": "Notorious - Marionette",
@@ -3275,7 +3325,7 @@
           {
             "id": "69012501",
             "title": "Sever Pulse",
-            "desc": "· Agent Ultimate DMG <color=#2BAD00>increases by 30%</color>, and when Agents Stun enemies, their Stun DMG Multiplier <color=#2BAD00>increases by 50%</color>.\n· After Agents with the Stun specialty use EX Special Attack, when any squad member's attacks hit enemies, ignore <color=#2BAD00>7% All-Attribute RES</color> for 30s, stacking up to 3 times, and the duration of each stack is calculated separately."
+            "desc": "· Agent Ultimate DMG <color=#2BAD00>increases by 30%</color>, and when Agents Stun enemies, their Stun DMG Multiplier <color=#2BAD00>increases by 50%</color>.\n· After Agents with the Stun specialty use EX Special Attack, when any squad member's attacks hit enemies, ignore <color=#2BAD00>7% All-Attribute DMG RES</color> for 30s, stacking up to 3 times, and the duration of each stack is calculated separately."
           }
         ],
         "zoneBuffs": [
@@ -3320,7 +3370,7 @@
           {
             "id": "69012501",
             "title": "Sever Pulse",
-            "desc": "· Agent Ultimate DMG <color=#2BAD00>increases by 30%</color>, and when Agents Stun enemies, their Stun DMG Multiplier <color=#2BAD00>increases by 50%</color>.\n· After Agents with the Stun specialty use EX Special Attack, when any squad member's attacks hit enemies, ignore <color=#2BAD00>7% All-Attribute RES</color> for 30s, stacking up to 3 times, and the duration of each stack is calculated separately."
+            "desc": "· Agent Ultimate DMG <color=#2BAD00>increases by 30%</color>, and when Agents Stun enemies, their Stun DMG Multiplier <color=#2BAD00>increases by 50%</color>.\n· After Agents with the Stun specialty use EX Special Attack, when any squad member's attacks hit enemies, ignore <color=#2BAD00>7% All-Attribute DMG RES</color> for 30s, stacking up to 3 times, and the duration of each stack is calculated separately."
           }
         ],
         "zoneBuffs": [
@@ -3369,7 +3419,7 @@
           {
             "id": "69012501",
             "title": "Sever Pulse",
-            "desc": "· Agent Ultimate DMG <color=#2BAD00>increases by 30%</color>, and when Agents Stun enemies, their Stun DMG Multiplier <color=#2BAD00>increases by 50%</color>.\n· After Agents with the Stun specialty use EX Special Attack, when any squad member's attacks hit enemies, ignore <color=#2BAD00>7% All-Attribute RES</color> for 30s, stacking up to 3 times, and the duration of each stack is calculated separately."
+            "desc": "· Agent Ultimate DMG <color=#2BAD00>increases by 30%</color>, and when Agents Stun enemies, their Stun DMG Multiplier <color=#2BAD00>increases by 50%</color>.\n· After Agents with the Stun specialty use EX Special Attack, when any squad member's attacks hit enemies, ignore <color=#2BAD00>7% All-Attribute DMG RES</color> for 30s, stacking up to 3 times, and the duration of each stack is calculated separately."
           }
         ],
         "zoneBuffs": [
@@ -3395,6 +3445,8 @@
   },
   {
     "id": 69026,
+    "beginTime": "2025-12-12 04:00:00",
+    "endTime": "2026-01-02 03:59:59",
     "zones": [
       {
         "name": "Wandering Hunter",
@@ -3547,8 +3599,8 @@
   },
   {
     "id": 69027,
-    "beginTime": "2025-11-05 04:00:00",
-    "endTime": "2025-11-06 03:59:59",
+    "beginTime": "2026-01-02 04:00:00",
+    "endTime": "2026-01-16 03:59:59",
     "zones": [
       {
         "name": "Primordial Nightmare - \"The Creator\"",
@@ -3577,7 +3629,7 @@
           {
             "id": "69012703",
             "title": "Focus Energy",
-            "desc": "· Agent ATK <color=#2BAD00>increases by 16%</color>, and enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>.\n· When in Ether Veil, Agent attacks that hit enemies ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical RES</color> and <color=#2BAD00>15%</color> of DEF."
+            "desc": "· Agent ATK <color=#2BAD00>increases by 16%</color>, and enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>.\n· When in Ether Veil, Agent attacks that hit enemies ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical DMG RES</color> and <color=#2BAD00>15%</color> of DEF."
           }
         ],
         "zoneBuffs": [
@@ -3589,7 +3641,7 @@
           {
             "id": "69012705",
             "title": "",
-            "desc": "·Triggering <color=#FFAF2C>Miasmic Shield Purification</color> grants <color=#FFAF2C>1,000 Performance Points</color>. During the <Term:2000003>Control Skill</Term>, each successful counter against the Boss's attacks grants <color=#FFAF2C>500 Performance Points</color>. Performing a <color=#FFAF2C>Shutdown</color> on the Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2,000 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C>Counter Assists</color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
+            "desc": "·Triggering <color=#FFAF2C>Miasmic Shield Purification</color> grants <color=#FFAF2C>1,000 Performance Points</color>. During the <Term:2000003>Control Skill</Term>, each successful counter against the Boss's attacks grants <color=#FFAF2C>500 Performance Points</color>. Performing a <color=#FFAF2C>Shutdown</color> on the Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2,000 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C><Term:2000006>Counter Assists</Term></color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
           },
           {
             "id": "69013001",
@@ -3626,7 +3678,7 @@
           {
             "id": "69012703",
             "title": "Focus Energy",
-            "desc": "· Agent ATK <color=#2BAD00>increases by 16%</color>, and enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>.\n· When in Ether Veil, Agent attacks that hit enemies ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical RES</color> and <color=#2BAD00>15%</color> of DEF."
+            "desc": "· Agent ATK <color=#2BAD00>increases by 16%</color>, and enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>.\n· When in Ether Veil, Agent attacks that hit enemies ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical DMG RES</color> and <color=#2BAD00>15%</color> of DEF."
           }
         ],
         "zoneBuffs": [
@@ -3675,7 +3727,7 @@
           {
             "id": "69012703",
             "title": "Focus Energy",
-            "desc": "· Agent ATK <color=#2BAD00>increases by 16%</color>, and enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>.\n· When in Ether Veil, Agent attacks that hit enemies ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical RES</color> and <color=#2BAD00>15%</color> of DEF."
+            "desc": "· Agent ATK <color=#2BAD00>increases by 16%</color>, and enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>.\n· When in Ether Veil, Agent attacks that hit enemies ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical DMG RES</color> and <color=#2BAD00>15%</color> of DEF."
           }
         ],
         "zoneBuffs": [
@@ -3701,6 +3753,8 @@
   },
   {
     "id": 69028,
+    "beginTime": "2026-01-16 04:00:00",
+    "endTime": "2026-01-30 03:59:59",
     "zones": [
       {
         "name": "The Defiler",
@@ -3724,7 +3778,7 @@
           {
             "id": "69012703",
             "title": "Focus Energy",
-            "desc": "· Agent ATK <color=#2BAD00>increases by 16%</color>, and enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>.\n· When in Ether Veil, Agent attacks that hit enemies ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical RES</color> and <color=#2BAD00>15%</color> of DEF."
+            "desc": "· Agent ATK <color=#2BAD00>increases by 16%</color>, and enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>.\n· When in Ether Veil, Agent attacks that hit enemies ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical DMG RES</color> and <color=#2BAD00>15%</color> of DEF."
           },
           {
             "id": "69012801",
@@ -3770,7 +3824,7 @@
           {
             "id": "69012703",
             "title": "Focus Energy",
-            "desc": "· Agent ATK <color=#2BAD00>increases by 16%</color>, and enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>.\n· When in Ether Veil, Agent attacks that hit enemies ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical RES</color> and <color=#2BAD00>15%</color> of DEF."
+            "desc": "· Agent ATK <color=#2BAD00>increases by 16%</color>, and enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>.\n· When in Ether Veil, Agent attacks that hit enemies ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical DMG RES</color> and <color=#2BAD00>15%</color> of DEF."
           },
           {
             "id": "69012801",
@@ -3813,7 +3867,7 @@
           {
             "id": "69012703",
             "title": "Focus Energy",
-            "desc": "· Agent ATK <color=#2BAD00>increases by 16%</color>, and enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>.\n· When in Ether Veil, Agent attacks that hit enemies ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical RES</color> and <color=#2BAD00>15%</color> of DEF."
+            "desc": "· Agent ATK <color=#2BAD00>increases by 16%</color>, and enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>.\n· When in Ether Veil, Agent attacks that hit enemies ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical DMG RES</color> and <color=#2BAD00>15%</color> of DEF."
           },
           {
             "id": "69012801",
@@ -3844,6 +3898,8 @@
   },
   {
     "id": 69029,
+    "beginTime": "2026-01-30 04:00:00",
+    "endTime": "2026-02-13 03:59:59",
     "zones": [
       {
         "name": "Primordial Nightmare - \"The Creator\"",
@@ -3862,7 +3918,7 @@
           {
             "id": "69012901",
             "title": "Adjudication",
-            "desc": "· While in Ether Veil, Agent ATK <color=#2BAD00>increases by 20%</color>, CRIT DMG <color=#2BAD00>increases by 20%</color>.\n· Enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>, and when Agent Basic Attacks and Ultimates hit enemies, they ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical RES</color> and <color=#2BAD00>10%</color> of DEF."
+            "desc": "· While in Ether Veil, Agent ATK <color=#2BAD00>increases by 20%</color>, CRIT DMG <color=#2BAD00>increases by 20%</color>.\n· Enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>, and when Agent Basic Attacks and Ultimates hit enemies, they ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical DMG RES</color> and <color=#2BAD00>10%</color> of DEF."
           },
           {
             "id": "69012902",
@@ -3884,7 +3940,7 @@
           {
             "id": "69012705",
             "title": "",
-            "desc": "·Triggering <color=#FFAF2C>Miasmic Shield Purification</color> grants <color=#FFAF2C>1,000 Performance Points</color>. During the <Term:2000003>Control Skill</Term>, each successful counter against the Boss's attacks grants <color=#FFAF2C>500 Performance Points</color>. Performing a <color=#FFAF2C>Shutdown</color> on the Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2,000 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C>Counter Assists</color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
+            "desc": "·Triggering <color=#FFAF2C>Miasmic Shield Purification</color> grants <color=#FFAF2C>1,000 Performance Points</color>. During the <Term:2000003>Control Skill</Term>, each successful counter against the Boss's attacks grants <color=#FFAF2C>500 Performance Points</color>. Performing a <color=#FFAF2C>Shutdown</color> on the Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2,000 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C><Term:2000006>Counter Assists</Term></color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
           },
           {
             "id": "69013001",
@@ -3908,7 +3964,7 @@
           {
             "id": "69012901",
             "title": "Adjudication",
-            "desc": "· While in Ether Veil, Agent ATK <color=#2BAD00>increases by 20%</color>, CRIT DMG <color=#2BAD00>increases by 20%</color>.\n· Enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>, and when Agent Basic Attacks and Ultimates hit enemies, they ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical RES</color> and <color=#2BAD00>10%</color> of DEF."
+            "desc": "· While in Ether Veil, Agent ATK <color=#2BAD00>increases by 20%</color>, CRIT DMG <color=#2BAD00>increases by 20%</color>.\n· Enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>, and when Agent Basic Attacks and Ultimates hit enemies, they ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical DMG RES</color> and <color=#2BAD00>10%</color> of DEF."
           },
           {
             "id": "69012902",
@@ -3952,7 +4008,7 @@
           {
             "id": "69012901",
             "title": "Adjudication",
-            "desc": "· While in Ether Veil, Agent ATK <color=#2BAD00>increases by 20%</color>, CRIT DMG <color=#2BAD00>increases by 20%</color>.\n· Enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>, and when Agent Basic Attacks and Ultimates hit enemies, they ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical RES</color> and <color=#2BAD00>10%</color> of DEF."
+            "desc": "· While in Ether Veil, Agent ATK <color=#2BAD00>increases by 20%</color>, CRIT DMG <color=#2BAD00>increases by 20%</color>.\n· Enemy Stun DMG Multiplier <color=#2BAD00>increases by 30%</color>, and when Agent Basic Attacks and Ultimates hit enemies, they ignore <color=#2BAD00>10%</color> of <color=#F0D12B>Physical DMG RES</color> and <color=#2BAD00>10%</color> of DEF."
           },
           {
             "id": "69012902",
@@ -3988,6 +4044,8 @@
   },
   {
     "id": 69030,
+    "beginTime": "2026-02-13 04:00:00",
+    "endTime": "2026-02-27 03:59:59",
     "zones": [
       {
         "name": "Primordial Nightmare - \"The Creator\"",
@@ -4028,7 +4086,7 @@
           {
             "id": "69012705",
             "title": "",
-            "desc": "·Triggering <color=#FFAF2C>Miasmic Shield Purification</color> grants <color=#FFAF2C>1,000 Performance Points</color>. During the <Term:2000003>Control Skill</Term>, each successful counter against the Boss's attacks grants <color=#FFAF2C>500 Performance Points</color>. Performing a <color=#FFAF2C>Shutdown</color> on the Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2,000 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C>Counter Assists</color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
+            "desc": "·Triggering <color=#FFAF2C>Miasmic Shield Purification</color> grants <color=#FFAF2C>1,000 Performance Points</color>. During the <Term:2000003>Control Skill</Term>, each successful counter against the Boss's attacks grants <color=#FFAF2C>500 Performance Points</color>. Performing a <color=#FFAF2C>Shutdown</color> on the Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2,000 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C><Term:2000006>Counter Assists</Term></color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
           },
           {
             "id": "69013001",
@@ -4131,6 +4189,8 @@
   },
   {
     "id": 69031,
+    "beginTime": "2026-02-27 04:00:00",
+    "endTime": "2026-03-13 03:59:59",
     "zones": [
       {
         "name": "Discordant Solo - Vesper",
@@ -4155,7 +4215,7 @@
           {
             "id": "69013101",
             "title": "Blazing Sweep",
-            "desc": "· When an Agent inflicts an Attribute Anomaly on an enemy, their All-Attribute RES <color=#2BAD00>decreases by 10%</color>, and their <color=#FE437E>Ether RES</color> decreases by <color=#2BAD00>10%</color> for 15s. Repeated triggers refresh the duration.\n· Agent's Attribute Anomaly DMG <color=#2BAD00>increases by 15%</color>, their Abloom DMG <color=#2BAD00>increases by 15%</color>, and the Anomaly Buildup from their Chain Attacks and Ultimates <color=#2BAD00>increases by 20%</color>."
+            "desc": "· When an Agent inflicts an Attribute Anomaly on an enemy, their All-Attribute DMG RES <color=#2BAD00>decreases by 10%</color>, and their <color=#FE437E>Ether DMG RES</color> decreases by <color=#2BAD00>10%</color> for 15s. Repeated triggers refresh the duration.\n· Agent's Attribute Anomaly DMG <color=#2BAD00>increases by 15%</color>, their Abloom DMG <color=#2BAD00>increases by 15%</color>, and the Anomaly Buildup from their Chain Attacks and Ultimates <color=#2BAD00>increases by 20%</color>."
           },
           {
             "id": "69013102",
@@ -4177,7 +4237,7 @@
           {
             "id": "69013104",
             "title": "",
-            "desc": "During a <color=#FFAF2C>Control Skill</color>, every successful counter of a Boss attack grants <color=#FFAF2C>350 Performance Points</color>. A <color=#FFAF2C>Shutdown</color> of the Boss's <color=#FFAF2C>Control Skill</color> or counter of the final strike of certain skills inflicts on the Boss the <color=#FFAF2C>Impaired</color> effect and grants <color=#FFAF2C>750 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C>Counter Assists</color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
+            "desc": "During a <color=#FFAF2C>Control Skill</color>, every successful counter of a Boss attack grants <color=#FFAF2C>350 Performance Points</color>. A <color=#FFAF2C>Shutdown</color> of the Boss's <color=#FFAF2C>Control Skill</color> or counter of the final strike of certain skills inflicts on the Boss the <color=#FFAF2C>Impaired</color> effect and grants <color=#FFAF2C>750 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C><Term:2000006>Counter Assists</Term></color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
           }
         ],
         "hard": false
@@ -4204,7 +4264,7 @@
           {
             "id": "69013101",
             "title": "Blazing Sweep",
-            "desc": "· When an Agent inflicts an Attribute Anomaly on an enemy, their All-Attribute RES <color=#2BAD00>decreases by 10%</color>, and their <color=#FE437E>Ether RES</color> decreases by <color=#2BAD00>10%</color> for 15s. Repeated triggers refresh the duration.\n· Agent's Attribute Anomaly DMG <color=#2BAD00>increases by 15%</color>, their Abloom DMG <color=#2BAD00>increases by 15%</color>, and the Anomaly Buildup from their Chain Attacks and Ultimates <color=#2BAD00>increases by 20%</color>."
+            "desc": "· When an Agent inflicts an Attribute Anomaly on an enemy, their All-Attribute DMG RES <color=#2BAD00>decreases by 10%</color>, and their <color=#FE437E>Ether DMG RES</color> decreases by <color=#2BAD00>10%</color> for 15s. Repeated triggers refresh the duration.\n· Agent's Attribute Anomaly DMG <color=#2BAD00>increases by 15%</color>, their Abloom DMG <color=#2BAD00>increases by 15%</color>, and the Anomaly Buildup from their Chain Attacks and Ultimates <color=#2BAD00>increases by 20%</color>."
           },
           {
             "id": "69013102",
@@ -4253,7 +4313,7 @@
           {
             "id": "69013101",
             "title": "Blazing Sweep",
-            "desc": "· When an Agent inflicts an Attribute Anomaly on an enemy, their All-Attribute RES <color=#2BAD00>decreases by 10%</color>, and their <color=#FE437E>Ether RES</color> decreases by <color=#2BAD00>10%</color> for 15s. Repeated triggers refresh the duration.\n· Agent's Attribute Anomaly DMG <color=#2BAD00>increases by 15%</color>, their Abloom DMG <color=#2BAD00>increases by 15%</color>, and the Anomaly Buildup from their Chain Attacks and Ultimates <color=#2BAD00>increases by 20%</color>."
+            "desc": "· When an Agent inflicts an Attribute Anomaly on an enemy, their All-Attribute DMG RES <color=#2BAD00>decreases by 10%</color>, and their <color=#FE437E>Ether DMG RES</color> decreases by <color=#2BAD00>10%</color> for 15s. Repeated triggers refresh the duration.\n· Agent's Attribute Anomaly DMG <color=#2BAD00>increases by 15%</color>, their Abloom DMG <color=#2BAD00>increases by 15%</color>, and the Anomaly Buildup from their Chain Attacks and Ultimates <color=#2BAD00>increases by 20%</color>."
           },
           {
             "id": "69013102",
@@ -4284,6 +4344,8 @@
   },
   {
     "id": 69032,
+    "beginTime": "2026-03-13 04:00:00",
+    "endTime": "2026-03-27 03:59:59",
     "zones": [
       {
         "name": "Miasmic Fiend - Unfathomable",
@@ -4312,7 +4374,7 @@
           {
             "id": "69013202",
             "title": "Psychics",
-            "desc": "· After an Agent inflicts an Attribute Anomaly on an enemy, the enemy's All-Attribute RES is reduced by <color=#2BAD00>10%</color>, and <color=#FE437E>Ether RES</color> is reduced by <color=#2BAD00>15%</color> for 15s. Repeated triggers refresh the duration.\n· Agent EX Special Attack, Chain Attack, and Ultimate Anomaly Buildup increases by <color=#2BAD00>15%</color>. Agent Attribute Anomaly DMG increases by <color=#2BAD00>15%</color>, and Abloom DMG increases by <color=#2BAD00>20%</color>."
+            "desc": "· After an Agent inflicts an Attribute Anomaly on an enemy, the enemy's All-Attribute DMG RES is reduced by <color=#2BAD00>10%</color>, and <color=#FE437E>Ether DMG RES</color> is reduced by <color=#2BAD00>15%</color> for 15s. Repeated triggers refresh the duration.\n· Agent EX Special Attack, Chain Attack, and Ultimate Anomaly Buildup increases by <color=#2BAD00>15%</color>. Agent Attribute Anomaly DMG increases by <color=#2BAD00>15%</color>, and Abloom DMG increases by <color=#2BAD00>20%</color>."
           }
         ],
         "zoneBuffs": [
@@ -4362,7 +4424,7 @@
           {
             "id": "69013202",
             "title": "Psychics",
-            "desc": "· After an Agent inflicts an Attribute Anomaly on an enemy, the enemy's All-Attribute RES is reduced by <color=#2BAD00>10%</color>, and <color=#FE437E>Ether RES</color> is reduced by <color=#2BAD00>15%</color> for 15s. Repeated triggers refresh the duration.\n· Agent EX Special Attack, Chain Attack, and Ultimate Anomaly Buildup increases by <color=#2BAD00>15%</color>. Agent Attribute Anomaly DMG increases by <color=#2BAD00>15%</color>, and Abloom DMG increases by <color=#2BAD00>20%</color>."
+            "desc": "· After an Agent inflicts an Attribute Anomaly on an enemy, the enemy's All-Attribute DMG RES is reduced by <color=#2BAD00>10%</color>, and <color=#FE437E>Ether DMG RES</color> is reduced by <color=#2BAD00>15%</color> for 15s. Repeated triggers refresh the duration.\n· Agent EX Special Attack, Chain Attack, and Ultimate Anomaly Buildup increases by <color=#2BAD00>15%</color>. Agent Attribute Anomaly DMG increases by <color=#2BAD00>15%</color>, and Abloom DMG increases by <color=#2BAD00>20%</color>."
           }
         ],
         "zoneBuffs": [
@@ -4410,7 +4472,7 @@
           {
             "id": "69013202",
             "title": "Psychics",
-            "desc": "· After an Agent inflicts an Attribute Anomaly on an enemy, the enemy's All-Attribute RES is reduced by <color=#2BAD00>10%</color>, and <color=#FE437E>Ether RES</color> is reduced by <color=#2BAD00>15%</color> for 15s. Repeated triggers refresh the duration.\n· Agent EX Special Attack, Chain Attack, and Ultimate Anomaly Buildup increases by <color=#2BAD00>15%</color>. Agent Attribute Anomaly DMG increases by <color=#2BAD00>15%</color>, and Abloom DMG increases by <color=#2BAD00>20%</color>."
+            "desc": "· After an Agent inflicts an Attribute Anomaly on an enemy, the enemy's All-Attribute DMG RES is reduced by <color=#2BAD00>10%</color>, and <color=#FE437E>Ether DMG RES</color> is reduced by <color=#2BAD00>15%</color> for 15s. Repeated triggers refresh the duration.\n· Agent EX Special Attack, Chain Attack, and Ultimate Anomaly Buildup increases by <color=#2BAD00>15%</color>. Agent Attribute Anomaly DMG increases by <color=#2BAD00>15%</color>, and Abloom DMG increases by <color=#2BAD00>20%</color>."
           }
         ],
         "zoneBuffs": [
@@ -4431,6 +4493,8 @@
   },
   {
     "id": 69033,
+    "beginTime": "2026-03-27 04:00:00",
+    "endTime": "2026-04-10 03:59:59",
     "zones": [
       {
         "name": "Sanguine Sweeper",
@@ -4460,7 +4524,7 @@
           {
             "id": "69013402",
             "title": "Sudden Nightfall",
-            "desc": "· Agent <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>Dodge Counter</color>, and <color=#FFFFFF>Ultimate</color> DMG is <color=#2BAD00>increased by 20%</color>, and ignores <color=#2BAD00>30%</color> of the enemy's <color=#98EFF0>Ice RES</color>.\n· When inflicting Disorder on an enemy, Agent CRIT DMG is <color=#2BAD00>increased by 50%</color>, the enemy's Stun recovery speed is <color=#2BAD00>decreased by 15%</color>, and the Stun DMG Multiplier is <color=#2BAD00>increased by 30%</color> for 20s. Repeated triggers reset the duration."
+            "desc": "· Agent <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>Dodge Counter</color>, and <color=#FFFFFF>Ultimate</color> DMG is <color=#2BAD00>increased by 20%</color>, and ignores <color=#2BAD00>30%</color> of the enemy's <color=#98EFF0>Ice DMG RES</color>.\n· When inflicting Disorder on an enemy, Agent CRIT DMG is <color=#2BAD00>increased by 50%</color>, the enemy's Stun recovery speed is <color=#2BAD00>decreased by 15%</color>, and the Stun DMG Multiplier is <color=#2BAD00>increased by 30%</color> for 20s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -4508,7 +4572,7 @@
           {
             "id": "69013402",
             "title": "Sudden Nightfall",
-            "desc": "· Agent <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>Dodge Counter</color>, and <color=#FFFFFF>Ultimate</color> DMG is <color=#2BAD00>increased by 20%</color>, and ignores <color=#2BAD00>30%</color> of the enemy's <color=#98EFF0>Ice RES</color>.\n· When inflicting Disorder on an enemy, Agent CRIT DMG is <color=#2BAD00>increased by 50%</color>, the enemy's Stun recovery speed is <color=#2BAD00>decreased by 15%</color>, and the Stun DMG Multiplier is <color=#2BAD00>increased by 30%</color> for 20s. Repeated triggers reset the duration."
+            "desc": "· Agent <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>Dodge Counter</color>, and <color=#FFFFFF>Ultimate</color> DMG is <color=#2BAD00>increased by 20%</color>, and ignores <color=#2BAD00>30%</color> of the enemy's <color=#98EFF0>Ice DMG RES</color>.\n· When inflicting Disorder on an enemy, Agent CRIT DMG is <color=#2BAD00>increased by 50%</color>, the enemy's Stun recovery speed is <color=#2BAD00>decreased by 15%</color>, and the Stun DMG Multiplier is <color=#2BAD00>increased by 30%</color> for 20s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -4554,7 +4618,7 @@
           {
             "id": "69013402",
             "title": "Sudden Nightfall",
-            "desc": "· Agent <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>Dodge Counter</color>, and <color=#FFFFFF>Ultimate</color> DMG is <color=#2BAD00>increased by 20%</color>, and ignores <color=#2BAD00>30%</color> of the enemy's <color=#98EFF0>Ice RES</color>.\n· When inflicting Disorder on an enemy, Agent CRIT DMG is <color=#2BAD00>increased by 50%</color>, the enemy's Stun recovery speed is <color=#2BAD00>decreased by 15%</color>, and the Stun DMG Multiplier is <color=#2BAD00>increased by 30%</color> for 20s. Repeated triggers reset the duration."
+            "desc": "· Agent <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>Dodge Counter</color>, and <color=#FFFFFF>Ultimate</color> DMG is <color=#2BAD00>increased by 20%</color>, and ignores <color=#2BAD00>30%</color> of the enemy's <color=#98EFF0>Ice DMG RES</color>.\n· When inflicting Disorder on an enemy, Agent CRIT DMG is <color=#2BAD00>increased by 50%</color>, the enemy's Stun recovery speed is <color=#2BAD00>decreased by 15%</color>, and the Stun DMG Multiplier is <color=#2BAD00>increased by 30%</color> for 20s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -4575,6 +4639,8 @@
   },
   {
     "id": 69034,
+    "beginTime": "2026-04-10 04:00:00",
+    "endTime": "2026-04-24 03:59:59",
     "zones": [
       {
         "name": "Discordant Solo - Vesper",
@@ -4621,7 +4687,7 @@
           {
             "id": "69013104",
             "title": "",
-            "desc": "During a <color=#FFAF2C>Control Skill</color>, every successful counter of a Boss attack grants <color=#FFAF2C>350 Performance Points</color>. A <color=#FFAF2C>Shutdown</color> of the Boss's <color=#FFAF2C>Control Skill</color> or counter of the final strike of certain skills inflicts on the Boss the <color=#FFAF2C>Impaired</color> effect and grants <color=#FFAF2C>750 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C>Counter Assists</color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
+            "desc": "During a <color=#FFAF2C>Control Skill</color>, every successful counter of a Boss attack grants <color=#FFAF2C>350 Performance Points</color>. A <color=#FFAF2C>Shutdown</color> of the Boss's <color=#FFAF2C>Control Skill</color> or counter of the final strike of certain skills inflicts on the Boss the <color=#FFAF2C>Impaired</color> effect and grants <color=#FFAF2C>750 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C><Term:2000006>Counter Assists</Term></color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
           }
         ],
         "hard": false
@@ -4721,6 +4787,8 @@
   },
   {
     "id": 69035,
+    "beginTime": "2026-04-24 04:00:00",
+    "endTime": "2026-05-08 03:59:59",
     "zones": [
       {
         "name": "Sanguine Sweeper",
@@ -4750,7 +4818,7 @@
           {
             "id": "69013501",
             "title": "Swift Strike",
-            "desc": "· When there are 1/2 Agents with the Attack specialty in the squad, the whole squad's ATK <color=#2BAD00>increases by 10%/25%</color>.\n· Agents' Basic Attack DMG <color=#2BAD00>increases by 40%</color> and ignores 20% of the enemy's <color=#2EB6FF>Electric RES</color>."
+            "desc": "· When there are 1/2 Agents with the Attack specialty in the squad, the whole squad's ATK <color=#2BAD00>increases by 10%/25%</color>.\n· Agents' Basic Attack DMG <color=#2BAD00>increases by 40%</color> and ignores 20% of the enemy's <color=#2EB6FF>Electric DMG RES</color>."
           }
         ],
         "zoneBuffs": [
@@ -4799,7 +4867,7 @@
           {
             "id": "69013501",
             "title": "Swift Strike",
-            "desc": "· When there are 1/2 Agents with the Attack specialty in the squad, the whole squad's ATK <color=#2BAD00>increases by 10%/25%</color>.\n· Agents' Basic Attack DMG <color=#2BAD00>increases by 40%</color> and ignores 20% of the enemy's <color=#2EB6FF>Electric RES</color>."
+            "desc": "· When there are 1/2 Agents with the Attack specialty in the squad, the whole squad's ATK <color=#2BAD00>increases by 10%/25%</color>.\n· Agents' Basic Attack DMG <color=#2BAD00>increases by 40%</color> and ignores 20% of the enemy's <color=#2EB6FF>Electric DMG RES</color>."
           }
         ],
         "zoneBuffs": [
@@ -4811,7 +4879,7 @@
           {
             "id": "69012705",
             "title": "",
-            "desc": "·Triggering <color=#FFAF2C>Miasmic Shield Purification</color> grants <color=#FFAF2C>1,000 Performance Points</color>. During the <Term:2000003>Control Skill</Term>, each successful counter against the Boss's attacks grants <color=#FFAF2C>500 Performance Points</color>. Performing a <color=#FFAF2C>Shutdown</color> on the Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2,000 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C>Counter Assists</color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
+            "desc": "·Triggering <color=#FFAF2C>Miasmic Shield Purification</color> grants <color=#FFAF2C>1,000 Performance Points</color>. During the <Term:2000003>Control Skill</Term>, each successful counter against the Boss's attacks grants <color=#FFAF2C>500 Performance Points</color>. Performing a <color=#FFAF2C>Shutdown</color> on the Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2,000 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C><Term:2000006>Counter Assists</Term></color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
           },
           {
             "id": "69013001",
@@ -4848,7 +4916,7 @@
           {
             "id": "69013501",
             "title": "Swift Strike",
-            "desc": "· When there are 1/2 Agents with the Attack specialty in the squad, the whole squad's ATK <color=#2BAD00>increases by 10%/25%</color>.\n· Agents' Basic Attack DMG <color=#2BAD00>increases by 40%</color> and ignores 20% of the enemy's <color=#2EB6FF>Electric RES</color>."
+            "desc": "· When there are 1/2 Agents with the Attack specialty in the squad, the whole squad's ATK <color=#2BAD00>increases by 10%/25%</color>.\n· Agents' Basic Attack DMG <color=#2BAD00>increases by 40%</color> and ignores 20% of the enemy's <color=#2EB6FF>Electric DMG RES</color>."
           }
         ],
         "zoneBuffs": [
@@ -4874,6 +4942,8 @@
   },
   {
     "id": 69036,
+    "beginTime": "2026-05-08 04:00:00",
+    "endTime": "2026-05-22 03:59:59",
     "zones": [
       {
         "name": "Phaethon of the Scorched Horizon",
@@ -4897,7 +4967,7 @@
           {
             "id": "69013603",
             "title": "Scorching Frost",
-            "desc": "· Agent Anomaly Proficiency <color=#2BAD00>increases by 30 pts</color>, and <color=#FFFFFF>Abloom</color> deals <color=#2BAD00>10% bonus</color> DMG.\n· After inflicting <color=#FFFFFF>Abloom</color> on enemies, enemy <color=#98EFF0>Ice RES</color> <color=#2BAD00>drops by 25%</color>, and Agents deal <color=#2BAD00>30% bonus</color> <color=#98EFF0>Ice DMG</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Anomaly Proficiency <color=#2BAD00>increases by 30 pts</color>, and <color=#FFFFFF>Abloom</color> deals <color=#2BAD00>10% bonus</color> DMG.\n· After inflicting <color=#FFFFFF>Abloom</color> on enemies, enemy <color=#98EFF0>Ice DMG RES</color> <color=#2BAD00>drops by 25%</color>, and Agents deal <color=#2BAD00>30% bonus</color> <color=#98EFF0>Ice DMG</color> for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69013604",
@@ -4946,7 +5016,7 @@
           {
             "id": "69013603",
             "title": "Scorching Frost",
-            "desc": "· Agent Anomaly Proficiency <color=#2BAD00>increases by 30 pts</color>, and <color=#FFFFFF>Abloom</color> deals <color=#2BAD00>10% bonus</color> DMG.\n· After inflicting <color=#FFFFFF>Abloom</color> on enemies, enemy <color=#98EFF0>Ice RES</color> <color=#2BAD00>drops by 25%</color>, and Agents deal <color=#2BAD00>30% bonus</color> <color=#98EFF0>Ice DMG</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Anomaly Proficiency <color=#2BAD00>increases by 30 pts</color>, and <color=#FFFFFF>Abloom</color> deals <color=#2BAD00>10% bonus</color> DMG.\n· After inflicting <color=#FFFFFF>Abloom</color> on enemies, enemy <color=#98EFF0>Ice DMG RES</color> <color=#2BAD00>drops by 25%</color>, and Agents deal <color=#2BAD00>30% bonus</color> <color=#98EFF0>Ice DMG</color> for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69013604",
@@ -4995,7 +5065,7 @@
           {
             "id": "69013603",
             "title": "Scorching Frost",
-            "desc": "· Agent Anomaly Proficiency <color=#2BAD00>increases by 30 pts</color>, and <color=#FFFFFF>Abloom</color> deals <color=#2BAD00>10% bonus</color> DMG.\n· After inflicting <color=#FFFFFF>Abloom</color> on enemies, enemy <color=#98EFF0>Ice RES</color> <color=#2BAD00>drops by 25%</color>, and Agents deal <color=#2BAD00>30% bonus</color> <color=#98EFF0>Ice DMG</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Anomaly Proficiency <color=#2BAD00>increases by 30 pts</color>, and <color=#FFFFFF>Abloom</color> deals <color=#2BAD00>10% bonus</color> DMG.\n· After inflicting <color=#FFFFFF>Abloom</color> on enemies, enemy <color=#98EFF0>Ice DMG RES</color> <color=#2BAD00>drops by 25%</color>, and Agents deal <color=#2BAD00>30% bonus</color> <color=#98EFF0>Ice DMG</color> for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69013604",
@@ -5026,6 +5096,8 @@
   },
   {
     "id": 69037,
+    "beginTime": "2026-05-22 04:00:00",
+    "endTime": "2026-06-05 03:59:59",
     "zones": [
       {
         "name": "Notorious - Dead End Butcher",
@@ -5041,12 +5113,12 @@
           {
             "id": "69013603",
             "title": "Scorching Frost",
-            "desc": "· Agent Anomaly Proficiency <color=#2BAD00>increases by 30 pts</color>, and <color=#FFFFFF>Abloom</color> deals <color=#2BAD00>10% bonus</color> DMG.\n· After inflicting <color=#FFFFFF>Abloom</color> on enemies, enemy <color=#98EFF0>Ice RES</color> <color=#2BAD00>drops by 25%</color>, and Agents deal <color=#2BAD00>30% bonus</color> <color=#98EFF0>Ice DMG</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Anomaly Proficiency <color=#2BAD00>increases by 30 pts</color>, and <color=#FFFFFF>Abloom</color> deals <color=#2BAD00>10% bonus</color> DMG.\n· After inflicting <color=#FFFFFF>Abloom</color> on enemies, enemy <color=#98EFF0>Ice DMG RES</color> <color=#2BAD00>drops by 25%</color>, and Agents deal <color=#2BAD00>30% bonus</color> <color=#98EFF0>Ice DMG</color> for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69013701",
             "title": "Decree",
-            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>.\n· After launching EX Special Attack, Agents with Rupture specialty deal <color=#2BAD00>50% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>30%</color> of enemy <color=#F0D12B>Physical RES</color> on hit for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>.\n· After launching EX Special Attack, Agents with Rupture specialty deal <color=#2BAD00>50% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>30%</color> of enemy <color=#F0D12B>Physical DMG RES</color> on hit for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69013703",
@@ -5086,12 +5158,12 @@
           {
             "id": "69013603",
             "title": "Scorching Frost",
-            "desc": "· Agent Anomaly Proficiency <color=#2BAD00>increases by 30 pts</color>, and <color=#FFFFFF>Abloom</color> deals <color=#2BAD00>10% bonus</color> DMG.\n· After inflicting <color=#FFFFFF>Abloom</color> on enemies, enemy <color=#98EFF0>Ice RES</color> <color=#2BAD00>drops by 25%</color>, and Agents deal <color=#2BAD00>30% bonus</color> <color=#98EFF0>Ice DMG</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Anomaly Proficiency <color=#2BAD00>increases by 30 pts</color>, and <color=#FFFFFF>Abloom</color> deals <color=#2BAD00>10% bonus</color> DMG.\n· After inflicting <color=#FFFFFF>Abloom</color> on enemies, enemy <color=#98EFF0>Ice DMG RES</color> <color=#2BAD00>drops by 25%</color>, and Agents deal <color=#2BAD00>30% bonus</color> <color=#98EFF0>Ice DMG</color> for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69013701",
             "title": "Decree",
-            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>.\n· After launching EX Special Attack, Agents with Rupture specialty deal <color=#2BAD00>50% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>30%</color> of enemy <color=#F0D12B>Physical RES</color> on hit for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>.\n· After launching EX Special Attack, Agents with Rupture specialty deal <color=#2BAD00>50% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>30%</color> of enemy <color=#F0D12B>Physical DMG RES</color> on hit for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69013703",
@@ -5136,12 +5208,12 @@
           {
             "id": "69013603",
             "title": "Scorching Frost",
-            "desc": "· Agent Anomaly Proficiency <color=#2BAD00>increases by 30 pts</color>, and <color=#FFFFFF>Abloom</color> deals <color=#2BAD00>10% bonus</color> DMG.\n· After inflicting <color=#FFFFFF>Abloom</color> on enemies, enemy <color=#98EFF0>Ice RES</color> <color=#2BAD00>drops by 25%</color>, and Agents deal <color=#2BAD00>30% bonus</color> <color=#98EFF0>Ice DMG</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Anomaly Proficiency <color=#2BAD00>increases by 30 pts</color>, and <color=#FFFFFF>Abloom</color> deals <color=#2BAD00>10% bonus</color> DMG.\n· After inflicting <color=#FFFFFF>Abloom</color> on enemies, enemy <color=#98EFF0>Ice DMG RES</color> <color=#2BAD00>drops by 25%</color>, and Agents deal <color=#2BAD00>30% bonus</color> <color=#98EFF0>Ice DMG</color> for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69013701",
             "title": "Decree",
-            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>.\n· After launching EX Special Attack, Agents with Rupture specialty deal <color=#2BAD00>50% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>30%</color> of enemy <color=#F0D12B>Physical RES</color> on hit for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>.\n· After launching EX Special Attack, Agents with Rupture specialty deal <color=#2BAD00>50% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>30%</color> of enemy <color=#F0D12B>Physical DMG RES</color> on hit for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69013703",
@@ -5163,7 +5235,7 @@
           {
             "id": "69013104",
             "title": "",
-            "desc": "During a <color=#FFAF2C>Control Skill</color>, every successful counter of a Boss attack grants <color=#FFAF2C>350 Performance Points</color>. A <color=#FFAF2C>Shutdown</color> of the Boss's <color=#FFAF2C>Control Skill</color> or counter of the final strike of certain skills inflicts on the Boss the <color=#FFAF2C>Impaired</color> effect and grants <color=#FFAF2C>750 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C>Counter Assists</color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
+            "desc": "During a <color=#FFAF2C>Control Skill</color>, every successful counter of a Boss attack grants <color=#FFAF2C>350 Performance Points</color>. A <color=#FFAF2C>Shutdown</color> of the Boss's <color=#FFAF2C>Control Skill</color> or counter of the final strike of certain skills inflicts on the Boss the <color=#FFAF2C>Impaired</color> effect and grants <color=#FFAF2C>750 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C><Term:2000006>Counter Assists</Term></color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
           }
         ],
         "hard": false
@@ -5172,6 +5244,8 @@
   },
   {
     "id": 69038,
+    "beginTime": "2026-06-05 04:00:00",
+    "endTime": "2026-06-19 03:59:59",
     "zones": [
       {
         "name": "Miasmic Fiend - Unfathomable",
@@ -5195,12 +5269,12 @@
           {
             "id": "69013701",
             "title": "Decree",
-            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>.\n· After launching EX Special Attack, Agents with Rupture specialty deal <color=#2BAD00>50% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>30%</color> of enemy <color=#F0D12B>Physical RES</color> on hit for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>.\n· After launching EX Special Attack, Agents with Rupture specialty deal <color=#2BAD00>50% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>30%</color> of enemy <color=#F0D12B>Physical DMG RES</color> on hit for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69013801",
             "title": "Chilling Edge",
-            "desc": "· Agent <color=#98EFF0>Ice DMG</color> and <color=#F0D12B>Physical DMG</color> <color=#2BAD00>increase by 40%</color>, and <color=#FFFFFF>Abloom</color> DMG <color=#2BAD00>increases by 20%</color>.\n· After an Agent inflicts an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, their DEF <color=#2BAD00>is reduced by 15%</color>, and their <color=#98EFF0>Ice RES</color> <color=#2BAD00>is reduced by 30%</color> for 10s. Repeated triggers reset the duration."
+            "desc": "· Agent <color=#98EFF0>Ice DMG</color> and <color=#F0D12B>Physical DMG</color> <color=#2BAD00>increase by 40%</color>, and <color=#FFFFFF>Abloom</color> DMG <color=#2BAD00>increases by 20%</color>.\n· After an Agent inflicts an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, their DEF <color=#2BAD00>is reduced by 15%</color>, and their <color=#98EFF0>Ice DMG RES</color> <color=#2BAD00>is reduced by 30%</color> for 10s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -5245,12 +5319,12 @@
           {
             "id": "69013701",
             "title": "Decree",
-            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>.\n· After launching EX Special Attack, Agents with Rupture specialty deal <color=#2BAD00>50% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>30%</color> of enemy <color=#F0D12B>Physical RES</color> on hit for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>.\n· After launching EX Special Attack, Agents with Rupture specialty deal <color=#2BAD00>50% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>30%</color> of enemy <color=#F0D12B>Physical DMG RES</color> on hit for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69013801",
             "title": "Chilling Edge",
-            "desc": "· Agent <color=#98EFF0>Ice DMG</color> and <color=#F0D12B>Physical DMG</color> <color=#2BAD00>increase by 40%</color>, and <color=#FFFFFF>Abloom</color> DMG <color=#2BAD00>increases by 20%</color>.\n· After an Agent inflicts an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, their DEF <color=#2BAD00>is reduced by 15%</color>, and their <color=#98EFF0>Ice RES</color> <color=#2BAD00>is reduced by 30%</color> for 10s. Repeated triggers reset the duration."
+            "desc": "· Agent <color=#98EFF0>Ice DMG</color> and <color=#F0D12B>Physical DMG</color> <color=#2BAD00>increase by 40%</color>, and <color=#FFFFFF>Abloom</color> DMG <color=#2BAD00>increases by 20%</color>.\n· After an Agent inflicts an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, their DEF <color=#2BAD00>is reduced by 15%</color>, and their <color=#98EFF0>Ice DMG RES</color> <color=#2BAD00>is reduced by 30%</color> for 10s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -5294,12 +5368,12 @@
           {
             "id": "69013701",
             "title": "Decree",
-            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>.\n· After launching EX Special Attack, Agents with Rupture specialty deal <color=#2BAD00>50% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>30%</color> of enemy <color=#F0D12B>Physical RES</color> on hit for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>.\n· After launching EX Special Attack, Agents with Rupture specialty deal <color=#2BAD00>50% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>30%</color> of enemy <color=#F0D12B>Physical DMG RES</color> on hit for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69013801",
             "title": "Chilling Edge",
-            "desc": "· Agent <color=#98EFF0>Ice DMG</color> and <color=#F0D12B>Physical DMG</color> <color=#2BAD00>increase by 40%</color>, and <color=#FFFFFF>Abloom</color> DMG <color=#2BAD00>increases by 20%</color>.\n· After an Agent inflicts an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, their DEF <color=#2BAD00>is reduced by 15%</color>, and their <color=#98EFF0>Ice RES</color> <color=#2BAD00>is reduced by 30%</color> for 10s. Repeated triggers reset the duration."
+            "desc": "· Agent <color=#98EFF0>Ice DMG</color> and <color=#F0D12B>Physical DMG</color> <color=#2BAD00>increase by 40%</color>, and <color=#FFFFFF>Abloom</color> DMG <color=#2BAD00>increases by 20%</color>.\n· After an Agent inflicts an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, their DEF <color=#2BAD00>is reduced by 15%</color>, and their <color=#98EFF0>Ice DMG RES</color> <color=#2BAD00>is reduced by 30%</color> for 10s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -5325,6 +5399,8 @@
   },
   {
     "id": 69039,
+    "beginTime": "2026-06-19 04:00:00",
+    "endTime": "2026-07-03 03:59:59",
     "zones": [
       {
         "name": "Girtablullu",
@@ -5349,7 +5425,7 @@
           {
             "id": "69014102",
             "title": "Shatter",
-            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>, and HP <color=#2BAD00>increases by 15%</color>.\n· After launching <color=#FFFFFF>EX Special Attack</color>, Agents with the <color=#FFFFFF>Rupture</color> specialty deal <color=#2BAD00>40% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>15%</color> of enemy <color=#F0D12B>Physical RES</color> and <color=#FE437E>Ether RES</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>, and HP <color=#2BAD00>increases by 15%</color>.\n· After launching <color=#FFFFFF>EX Special Attack</color>, Agents with the <color=#FFFFFF>Rupture</color> specialty deal <color=#2BAD00>40% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>15%</color> of enemy <color=#F0D12B>Physical DMG RES</color> and <color=#FE437E>Ether DMG RES</color> for 15s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -5395,7 +5471,7 @@
           {
             "id": "69014102",
             "title": "Shatter",
-            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>, and HP <color=#2BAD00>increases by 15%</color>.\n· After launching <color=#FFFFFF>EX Special Attack</color>, Agents with the <color=#FFFFFF>Rupture</color> specialty deal <color=#2BAD00>40% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>15%</color> of enemy <color=#F0D12B>Physical RES</color> and <color=#FE437E>Ether RES</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>, and HP <color=#2BAD00>increases by 15%</color>.\n· After launching <color=#FFFFFF>EX Special Attack</color>, Agents with the <color=#FFFFFF>Rupture</color> specialty deal <color=#2BAD00>40% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>15%</color> of enemy <color=#F0D12B>Physical DMG RES</color> and <color=#FE437E>Ether DMG RES</color> for 15s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -5440,7 +5516,7 @@
           {
             "id": "69014102",
             "title": "Shatter",
-            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>, and HP <color=#2BAD00>increases by 15%</color>.\n· After launching <color=#FFFFFF>EX Special Attack</color>, Agents with the <color=#FFFFFF>Rupture</color> specialty deal <color=#2BAD00>40% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>15%</color> of enemy <color=#F0D12B>Physical RES</color> and <color=#FE437E>Ether RES</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· Agent Sheer DMG <color=#2BAD00>increases by 20%</color>, and HP <color=#2BAD00>increases by 15%</color>.\n· After launching <color=#FFFFFF>EX Special Attack</color>, Agents with the <color=#FFFFFF>Rupture</color> specialty deal <color=#2BAD00>40% bonus</color> CRIT DMG, and their <color=#FFFFFF>EX Special Attack</color> as well as <color=#FFFFFF>Ultimate</color> ignore <color=#2BAD00>15%</color> of enemy <color=#F0D12B>Physical DMG RES</color> and <color=#FE437E>Ether DMG RES</color> for 15s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -5466,6 +5542,8 @@
   },
   {
     "id": 69040,
+    "beginTime": "2026-07-03 04:00:00",
+    "endTime": "2026-07-17 03:59:59",
     "zones": [
       {
         "name": "Girtablullu",
@@ -5490,7 +5568,7 @@
           {
             "id": "69014002",
             "title": "Oblivion",
-            "desc": "· Daze inflicted by the Agent increases by <color=#2BAD00>20%</color>. <color=#FFFFFF>Ultimate</color>/<color=#FFFFFF>Chain Attack</color> ignore <color=#2BAD00>30%</color> of the enemy's All-Attribute RES.\n· After launching a <color=#FFFFFF>Chain Attack</color>, the whole squad's ATK increases by <color=#2BAD00>10%</color> and CRIT DMG increases by <color=#2BAD00>15%</color> for 20s, stacking up to 3 times. Repeated triggers reset the duration."
+            "desc": "· Daze inflicted by the Agent increases by <color=#2BAD00>20%</color>. <color=#FFFFFF>Ultimate</color>/<color=#FFFFFF>Chain Attack</color> ignore <color=#2BAD00>30%</color> of the enemy's All-Attribute DMG RES.\n· After launching a <color=#FFFFFF>Chain Attack</color>, the whole squad's ATK increases by <color=#2BAD00>10%</color> and CRIT DMG increases by <color=#2BAD00>15%</color> for 20s, stacking up to 3 times. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -5539,7 +5617,7 @@
           {
             "id": "69014002",
             "title": "Oblivion",
-            "desc": "· Daze inflicted by the Agent increases by <color=#2BAD00>20%</color>. <color=#FFFFFF>Ultimate</color>/<color=#FFFFFF>Chain Attack</color> ignore <color=#2BAD00>30%</color> of the enemy's All-Attribute RES.\n· After launching a <color=#FFFFFF>Chain Attack</color>, the whole squad's ATK increases by <color=#2BAD00>10%</color> and CRIT DMG increases by <color=#2BAD00>15%</color> for 20s, stacking up to 3 times. Repeated triggers reset the duration."
+            "desc": "· Daze inflicted by the Agent increases by <color=#2BAD00>20%</color>. <color=#FFFFFF>Ultimate</color>/<color=#FFFFFF>Chain Attack</color> ignore <color=#2BAD00>30%</color> of the enemy's All-Attribute DMG RES.\n· After launching a <color=#FFFFFF>Chain Attack</color>, the whole squad's ATK increases by <color=#2BAD00>10%</color> and CRIT DMG increases by <color=#2BAD00>15%</color> for 20s, stacking up to 3 times. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -5551,7 +5629,7 @@
           {
             "id": "69012705",
             "title": "",
-            "desc": "·Triggering <color=#FFAF2C>Miasmic Shield Purification</color> grants <color=#FFAF2C>1,000 Performance Points</color>. During the <Term:2000003>Control Skill</Term>, each successful counter against the Boss's attacks grants <color=#FFAF2C>500 Performance Points</color>. Performing a <color=#FFAF2C>Shutdown</color> on the Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2,000 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C>Counter Assists</color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
+            "desc": "·Triggering <color=#FFAF2C>Miasmic Shield Purification</color> grants <color=#FFAF2C>1,000 Performance Points</color>. During the <Term:2000003>Control Skill</Term>, each successful counter against the Boss's attacks grants <color=#FFAF2C>500 Performance Points</color>. Performing a <color=#FFAF2C>Shutdown</color> on the Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2,000 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C><Term:2000006>Counter Assists</Term></color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
           },
           {
             "id": "69013001",
@@ -5589,7 +5667,7 @@
           {
             "id": "69014002",
             "title": "Oblivion",
-            "desc": "· Daze inflicted by the Agent increases by <color=#2BAD00>20%</color>. <color=#FFFFFF>Ultimate</color>/<color=#FFFFFF>Chain Attack</color> ignore <color=#2BAD00>30%</color> of the enemy's All-Attribute RES.\n· After launching a <color=#FFFFFF>Chain Attack</color>, the whole squad's ATK increases by <color=#2BAD00>10%</color> and CRIT DMG increases by <color=#2BAD00>15%</color> for 20s, stacking up to 3 times. Repeated triggers reset the duration."
+            "desc": "· Daze inflicted by the Agent increases by <color=#2BAD00>20%</color>. <color=#FFFFFF>Ultimate</color>/<color=#FFFFFF>Chain Attack</color> ignore <color=#2BAD00>30%</color> of the enemy's All-Attribute DMG RES.\n· After launching a <color=#FFFFFF>Chain Attack</color>, the whole squad's ATK increases by <color=#2BAD00>10%</color> and CRIT DMG increases by <color=#2BAD00>15%</color> for 20s, stacking up to 3 times. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -5615,6 +5693,8 @@
   },
   {
     "id": 69041,
+    "beginTime": "2026-07-17 04:00:00",
+    "endTime": "2026-07-29 03:59:59",
     "zones": [
       {
         "name": "Phaethon of the Scorched Horizon",
@@ -5633,7 +5713,7 @@
           {
             "id": "69014002",
             "title": "Oblivion",
-            "desc": "· Daze inflicted by the Agent increases by <color=#2BAD00>20%</color>. <color=#FFFFFF>Ultimate</color>/<color=#FFFFFF>Chain Attack</color> ignore <color=#2BAD00>30%</color> of the enemy's All-Attribute RES.\n· After launching a <color=#FFFFFF>Chain Attack</color>, the whole squad's ATK increases by <color=#2BAD00>10%</color> and CRIT DMG increases by <color=#2BAD00>15%</color> for 20s, stacking up to 3 times. Repeated triggers reset the duration."
+            "desc": "· Daze inflicted by the Agent increases by <color=#2BAD00>20%</color>. <color=#FFFFFF>Ultimate</color>/<color=#FFFFFF>Chain Attack</color> ignore <color=#2BAD00>30%</color> of the enemy's All-Attribute DMG RES.\n· After launching a <color=#FFFFFF>Chain Attack</color>, the whole squad's ATK increases by <color=#2BAD00>10%</color> and CRIT DMG increases by <color=#2BAD00>15%</color> for 20s, stacking up to 3 times. Repeated triggers reset the duration."
           },
           {
             "id": "69014003",
@@ -5681,7 +5761,7 @@
           {
             "id": "69014002",
             "title": "Oblivion",
-            "desc": "· Daze inflicted by the Agent increases by <color=#2BAD00>20%</color>. <color=#FFFFFF>Ultimate</color>/<color=#FFFFFF>Chain Attack</color> ignore <color=#2BAD00>30%</color> of the enemy's All-Attribute RES.\n· After launching a <color=#FFFFFF>Chain Attack</color>, the whole squad's ATK increases by <color=#2BAD00>10%</color> and CRIT DMG increases by <color=#2BAD00>15%</color> for 20s, stacking up to 3 times. Repeated triggers reset the duration."
+            "desc": "· Daze inflicted by the Agent increases by <color=#2BAD00>20%</color>. <color=#FFFFFF>Ultimate</color>/<color=#FFFFFF>Chain Attack</color> ignore <color=#2BAD00>30%</color> of the enemy's All-Attribute DMG RES.\n· After launching a <color=#FFFFFF>Chain Attack</color>, the whole squad's ATK increases by <color=#2BAD00>10%</color> and CRIT DMG increases by <color=#2BAD00>15%</color> for 20s, stacking up to 3 times. Repeated triggers reset the duration."
           },
           {
             "id": "69014003",
@@ -5725,7 +5805,7 @@
           {
             "id": "69014002",
             "title": "Oblivion",
-            "desc": "· Daze inflicted by the Agent increases by <color=#2BAD00>20%</color>. <color=#FFFFFF>Ultimate</color>/<color=#FFFFFF>Chain Attack</color> ignore <color=#2BAD00>30%</color> of the enemy's All-Attribute RES.\n· After launching a <color=#FFFFFF>Chain Attack</color>, the whole squad's ATK increases by <color=#2BAD00>10%</color> and CRIT DMG increases by <color=#2BAD00>15%</color> for 20s, stacking up to 3 times. Repeated triggers reset the duration."
+            "desc": "· Daze inflicted by the Agent increases by <color=#2BAD00>20%</color>. <color=#FFFFFF>Ultimate</color>/<color=#FFFFFF>Chain Attack</color> ignore <color=#2BAD00>30%</color> of the enemy's All-Attribute DMG RES.\n· After launching a <color=#FFFFFF>Chain Attack</color>, the whole squad's ATK increases by <color=#2BAD00>10%</color> and CRIT DMG increases by <color=#2BAD00>15%</color> for 20s, stacking up to 3 times. Repeated triggers reset the duration."
           },
           {
             "id": "69014003",
@@ -5761,6 +5841,8 @@
   },
   {
     "id": 690421,
+    "beginTime": "2026-07-29 04:00:00",
+    "endTime": "2026-08-14 03:59:59",
     "zones": [
       {
         "name": "Integrated - Girtablullu",
@@ -5777,7 +5859,7 @@
           {
             "id": "69014201",
             "title": "United Strength",
-            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
+            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute DMG RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
           },
           {
             "id": "69014202",
@@ -5814,7 +5896,7 @@
           {
             "id": "69014201",
             "title": "United Strength",
-            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
+            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute DMG RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
           },
           {
             "id": "69014202",
@@ -5860,7 +5942,7 @@
           {
             "id": "69014201",
             "title": "United Strength",
-            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
+            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute DMG RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
           },
           {
             "id": "69014202",
@@ -5901,7 +5983,7 @@
           {
             "id": "69014201",
             "title": "United Strength",
-            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
+            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute DMG RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
           },
           {
             "id": "69014202",
@@ -5927,6 +6009,8 @@
   },
   {
     "id": 690431,
+    "beginTime": "2026-08-14 04:00:00",
+    "endTime": "2026-08-28 03:59:59",
     "zones": [
       {
         "name": "Rewritten - Sanguine Sweeper",
@@ -5943,12 +6027,12 @@
           {
             "id": "69014201",
             "title": "United Strength",
-            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
+            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute DMG RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
           },
           {
             "id": "69014301",
             "title": "Frost Reins",
-            "desc": "· For Agents with Attack specialty, their ATK <color=#2BAD00>increases by 25%</color>. When their <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>EX Special Attack</color>, or <color=#FFFFFF>Chain Attack</color> hits an enemy, it ignores <color=#2BAD00>30%</color> of the target's <color=#98EFF0>Ice RES</color> and <color=#FE437E>Ether RES</color>.\n· When an Agent hits a Stunned enemy, the target's Stun DMG Multiplier <color=#2BAD00>increases by 40%</color> for 5s. Repeated triggers reset the duration."
+            "desc": "· For Agents with Attack specialty, their ATK <color=#2BAD00>increases by 25%</color>. When their <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>EX Special Attack</color>, or <color=#FFFFFF>Chain Attack</color> hits an enemy, it ignores <color=#2BAD00>30%</color> of the target's <color=#98EFF0>Ice DMG RES</color> and <color=#FE437E>Ether DMG RES</color>.\n· When an Agent hits a Stunned enemy, the target's Stun DMG Multiplier <color=#2BAD00>increases by 40%</color> for 5s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -5960,7 +6044,7 @@
           {
             "id": "69014407",
             "title": "",
-            "desc": "When an Agent lands Shutdown on an enemy, the enemy's All-Attribute RES decreases by 10%, Agents with Attack specialty gain 20% bonus ATK, 25% bonus PEN Ratio, and their Ice and Ether CRIT DMG increases by 60%. \nUpon triggering a special stagger, the whole squad's Anomaly Proficiency increases by 40 pts and their Anomaly DMG increases by 30%."
+            "desc": "When an Agent lands Shutdown on an enemy, the enemy's All-Attribute DMG RES decreases by 10%, Agents with Attack specialty gain 20% bonus ATK, 25% bonus PEN Ratio, and their Ice and Ether CRIT DMG increases by 60%. \nUpon triggering a special stagger, the whole squad's Anomaly Proficiency increases by 40 pts and their Anomaly DMG increases by 30%."
           }
         ],
         "hard": true
@@ -5980,12 +6064,12 @@
           {
             "id": "69014201",
             "title": "United Strength",
-            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
+            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute DMG RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
           },
           {
             "id": "69014301",
             "title": "Frost Reins",
-            "desc": "· For Agents with Attack specialty, their ATK <color=#2BAD00>increases by 25%</color>. When their <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>EX Special Attack</color>, or <color=#FFFFFF>Chain Attack</color> hits an enemy, it ignores <color=#2BAD00>30%</color> of the target's <color=#98EFF0>Ice RES</color> and <color=#FE437E>Ether RES</color>.\n· When an Agent hits a Stunned enemy, the target's Stun DMG Multiplier <color=#2BAD00>increases by 40%</color> for 5s. Repeated triggers reset the duration."
+            "desc": "· For Agents with Attack specialty, their ATK <color=#2BAD00>increases by 25%</color>. When their <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>EX Special Attack</color>, or <color=#FFFFFF>Chain Attack</color> hits an enemy, it ignores <color=#2BAD00>30%</color> of the target's <color=#98EFF0>Ice DMG RES</color> and <color=#FE437E>Ether DMG RES</color>.\n· When an Agent hits a Stunned enemy, the target's Stun DMG Multiplier <color=#2BAD00>increases by 40%</color> for 5s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -6030,12 +6114,12 @@
           {
             "id": "69014201",
             "title": "United Strength",
-            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
+            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute DMG RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
           },
           {
             "id": "69014301",
             "title": "Frost Reins",
-            "desc": "· For Agents with Attack specialty, their ATK <color=#2BAD00>increases by 25%</color>. When their <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>EX Special Attack</color>, or <color=#FFFFFF>Chain Attack</color> hits an enemy, it ignores <color=#2BAD00>30%</color> of the target's <color=#98EFF0>Ice RES</color> and <color=#FE437E>Ether RES</color>.\n· When an Agent hits a Stunned enemy, the target's Stun DMG Multiplier <color=#2BAD00>increases by 40%</color> for 5s. Repeated triggers reset the duration."
+            "desc": "· For Agents with Attack specialty, their ATK <color=#2BAD00>increases by 25%</color>. When their <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>EX Special Attack</color>, or <color=#FFFFFF>Chain Attack</color> hits an enemy, it ignores <color=#2BAD00>30%</color> of the target's <color=#98EFF0>Ice DMG RES</color> and <color=#FE437E>Ether DMG RES</color>.\n· When an Agent hits a Stunned enemy, the target's Stun DMG Multiplier <color=#2BAD00>increases by 40%</color> for 5s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -6078,12 +6162,12 @@
           {
             "id": "69014201",
             "title": "United Strength",
-            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
+            "desc": "· If there are 2/3 Agents in the squad with <color=#FFFFFF>Anomaly</color> specialty, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 30/70</color> respectively, and Attribute Anomaly DMG dealt <color=#2BAD00>increases by 10%/25%</color> respectively.\n· After inflicting an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the enemy's All-Attribute DMG RES is <color=#2BAD00>reduced by 15%</color> for 10s. Repeated triggers reset the duration."
           },
           {
             "id": "69014301",
             "title": "Frost Reins",
-            "desc": "· For Agents with Attack specialty, their ATK <color=#2BAD00>increases by 25%</color>. When their <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>EX Special Attack</color>, or <color=#FFFFFF>Chain Attack</color> hits an enemy, it ignores <color=#2BAD00>30%</color> of the target's <color=#98EFF0>Ice RES</color> and <color=#FE437E>Ether RES</color>.\n· When an Agent hits a Stunned enemy, the target's Stun DMG Multiplier <color=#2BAD00>increases by 40%</color> for 5s. Repeated triggers reset the duration."
+            "desc": "· For Agents with Attack specialty, their ATK <color=#2BAD00>increases by 25%</color>. When their <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>EX Special Attack</color>, or <color=#FFFFFF>Chain Attack</color> hits an enemy, it ignores <color=#2BAD00>30%</color> of the target's <color=#98EFF0>Ice DMG RES</color> and <color=#FE437E>Ether DMG RES</color>.\n· When an Agent hits a Stunned enemy, the target's Stun DMG Multiplier <color=#2BAD00>increases by 40%</color> for 5s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -6109,6 +6193,8 @@
   },
   {
     "id": 690441,
+    "beginTime": "2026-08-28 04:00:00",
+    "endTime": "2026-09-11 03:59:59",
     "zones": [
       {
         "name": "Rewritten - Sanguine Sweeper",
@@ -6125,12 +6211,12 @@
           {
             "id": "69014401",
             "title": "Icy Raid",
-            "desc": "· DMG dealt by Agents' <color=#FFFFFF>Basic Attack</color> and <color=#FFFFFF>Ultimate</color> <color=#2BAD00>increases by 30%</color>. When an Agent with Attack specialty hits an enemy, their attacks ignore <color=#2BAD00>20%</color> of the target's <color=#98EFF0>Ice RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, their own <color=#98EFF0>Ice DMG</color> <color=#2BAD00>increases by 30%</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· DMG dealt by Agents' <color=#FFFFFF>Basic Attack</color> and <color=#FFFFFF>Ultimate</color> <color=#2BAD00>increases by 30%</color>. When an Agent with Attack specialty hits an enemy, their attacks ignore <color=#2BAD00>20%</color> of the target's <color=#98EFF0>Ice DMG RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, their own <color=#98EFF0>Ice DMG</color> <color=#2BAD00>increases by 30%</color> for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69014402",
             "title": "Mutation",
-            "desc": "· If there are 2/3 Agents with <color=#FFFFFF>Anomaly</color> specialty in your squad, the whole squad's Attribute Anomaly DMG <color=#2BAD00>increases by 10%/30%</color>, and their ATK <color=#2BAD00>increases by 5%/15%</color> respectively.\n· When dealing Attribute Anomaly DMG to an enemy, ignore <color=#2BAD00>10%</color> of their All-Attribute RES and <color=#2BAD00>10%</color> of their DEF."
+            "desc": "· If there are 2/3 Agents with <color=#FFFFFF>Anomaly</color> specialty in your squad, the whole squad's Attribute Anomaly DMG <color=#2BAD00>increases by 10%/30%</color>, and their ATK <color=#2BAD00>increases by 5%/15%</color> respectively.\n· When dealing Attribute Anomaly DMG to an enemy, ignore <color=#2BAD00>10%</color> of their All-Attribute DMG RES and <color=#2BAD00>10%</color> of their DEF."
           }
         ],
         "zoneBuffs": [
@@ -6142,7 +6228,7 @@
           {
             "id": "69014407",
             "title": "",
-            "desc": "When an Agent lands Shutdown on an enemy, the enemy's All-Attribute RES decreases by 10%, Agents with Attack specialty gain 20% bonus ATK, 25% bonus PEN Ratio, and their Ice and Ether CRIT DMG increases by 60%. \nUpon triggering a special stagger, the whole squad's Anomaly Proficiency increases by 40 pts and their Anomaly DMG increases by 30%."
+            "desc": "When an Agent lands Shutdown on an enemy, the enemy's All-Attribute DMG RES decreases by 10%, Agents with Attack specialty gain 20% bonus ATK, 25% bonus PEN Ratio, and their Ice and Ether CRIT DMG increases by 60%. \nUpon triggering a special stagger, the whole squad's Anomaly Proficiency increases by 40 pts and their Anomaly DMG increases by 30%."
           }
         ],
         "hard": true
@@ -6166,12 +6252,12 @@
           {
             "id": "69014401",
             "title": "Icy Raid",
-            "desc": "· DMG dealt by Agents' <color=#FFFFFF>Basic Attack</color> and <color=#FFFFFF>Ultimate</color> <color=#2BAD00>increases by 30%</color>. When an Agent with Attack specialty hits an enemy, their attacks ignore <color=#2BAD00>20%</color> of the target's <color=#98EFF0>Ice RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, their own <color=#98EFF0>Ice DMG</color> <color=#2BAD00>increases by 30%</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· DMG dealt by Agents' <color=#FFFFFF>Basic Attack</color> and <color=#FFFFFF>Ultimate</color> <color=#2BAD00>increases by 30%</color>. When an Agent with Attack specialty hits an enemy, their attacks ignore <color=#2BAD00>20%</color> of the target's <color=#98EFF0>Ice DMG RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, their own <color=#98EFF0>Ice DMG</color> <color=#2BAD00>increases by 30%</color> for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69014402",
             "title": "Mutation",
-            "desc": "· If there are 2/3 Agents with <color=#FFFFFF>Anomaly</color> specialty in your squad, the whole squad's Attribute Anomaly DMG <color=#2BAD00>increases by 10%/30%</color>, and their ATK <color=#2BAD00>increases by 5%/15%</color> respectively.\n· When dealing Attribute Anomaly DMG to an enemy, ignore <color=#2BAD00>10%</color> of their All-Attribute RES and <color=#2BAD00>10%</color> of their DEF."
+            "desc": "· If there are 2/3 Agents with <color=#FFFFFF>Anomaly</color> specialty in your squad, the whole squad's Attribute Anomaly DMG <color=#2BAD00>increases by 10%/30%</color>, and their ATK <color=#2BAD00>increases by 5%/15%</color> respectively.\n· When dealing Attribute Anomaly DMG to an enemy, ignore <color=#2BAD00>10%</color> of their All-Attribute DMG RES and <color=#2BAD00>10%</color> of their DEF."
           }
         ],
         "zoneBuffs": [
@@ -6206,12 +6292,12 @@
           {
             "id": "69014401",
             "title": "Icy Raid",
-            "desc": "· DMG dealt by Agents' <color=#FFFFFF>Basic Attack</color> and <color=#FFFFFF>Ultimate</color> <color=#2BAD00>increases by 30%</color>. When an Agent with Attack specialty hits an enemy, their attacks ignore <color=#2BAD00>20%</color> of the target's <color=#98EFF0>Ice RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, their own <color=#98EFF0>Ice DMG</color> <color=#2BAD00>increases by 30%</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· DMG dealt by Agents' <color=#FFFFFF>Basic Attack</color> and <color=#FFFFFF>Ultimate</color> <color=#2BAD00>increases by 30%</color>. When an Agent with Attack specialty hits an enemy, their attacks ignore <color=#2BAD00>20%</color> of the target's <color=#98EFF0>Ice DMG RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, their own <color=#98EFF0>Ice DMG</color> <color=#2BAD00>increases by 30%</color> for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69014402",
             "title": "Mutation",
-            "desc": "· If there are 2/3 Agents with <color=#FFFFFF>Anomaly</color> specialty in your squad, the whole squad's Attribute Anomaly DMG <color=#2BAD00>increases by 10%/30%</color>, and their ATK <color=#2BAD00>increases by 5%/15%</color> respectively.\n· When dealing Attribute Anomaly DMG to an enemy, ignore <color=#2BAD00>10%</color> of their All-Attribute RES and <color=#2BAD00>10%</color> of their DEF."
+            "desc": "· If there are 2/3 Agents with <color=#FFFFFF>Anomaly</color> specialty in your squad, the whole squad's Attribute Anomaly DMG <color=#2BAD00>increases by 10%/30%</color>, and their ATK <color=#2BAD00>increases by 5%/15%</color> respectively.\n· When dealing Attribute Anomaly DMG to an enemy, ignore <color=#2BAD00>10%</color> of their All-Attribute DMG RES and <color=#2BAD00>10%</color> of their DEF."
           }
         ],
         "zoneBuffs": [
@@ -6255,12 +6341,12 @@
           {
             "id": "69014401",
             "title": "Icy Raid",
-            "desc": "· DMG dealt by Agents' <color=#FFFFFF>Basic Attack</color> and <color=#FFFFFF>Ultimate</color> <color=#2BAD00>increases by 30%</color>. When an Agent with Attack specialty hits an enemy, their attacks ignore <color=#2BAD00>20%</color> of the target's <color=#98EFF0>Ice RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, their own <color=#98EFF0>Ice DMG</color> <color=#2BAD00>increases by 30%</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· DMG dealt by Agents' <color=#FFFFFF>Basic Attack</color> and <color=#FFFFFF>Ultimate</color> <color=#2BAD00>increases by 30%</color>. When an Agent with Attack specialty hits an enemy, their attacks ignore <color=#2BAD00>20%</color> of the target's <color=#98EFF0>Ice DMG RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, their own <color=#98EFF0>Ice DMG</color> <color=#2BAD00>increases by 30%</color> for 15s. Repeated triggers reset the duration."
           },
           {
             "id": "69014402",
             "title": "Mutation",
-            "desc": "· If there are 2/3 Agents with <color=#FFFFFF>Anomaly</color> specialty in your squad, the whole squad's Attribute Anomaly DMG <color=#2BAD00>increases by 10%/30%</color>, and their ATK <color=#2BAD00>increases by 5%/15%</color> respectively.\n· When dealing Attribute Anomaly DMG to an enemy, ignore <color=#2BAD00>10%</color> of their All-Attribute RES and <color=#2BAD00>10%</color> of their DEF."
+            "desc": "· If there are 2/3 Agents with <color=#FFFFFF>Anomaly</color> specialty in your squad, the whole squad's Attribute Anomaly DMG <color=#2BAD00>increases by 10%/30%</color>, and their ATK <color=#2BAD00>increases by 5%/15%</color> respectively.\n· When dealing Attribute Anomaly DMG to an enemy, ignore <color=#2BAD00>10%</color> of their All-Attribute DMG RES and <color=#2BAD00>10%</color> of their DEF."
           }
         ],
         "zoneBuffs": [
@@ -6272,7 +6358,7 @@
           {
             "id": "69012705",
             "title": "",
-            "desc": "·Triggering <color=#FFAF2C>Miasmic Shield Purification</color> grants <color=#FFAF2C>1,000 Performance Points</color>. During the <Term:2000003>Control Skill</Term>, each successful counter against the Boss's attacks grants <color=#FFAF2C>500 Performance Points</color>. Performing a <color=#FFAF2C>Shutdown</color> on the Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2,000 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C>Counter Assists</color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
+            "desc": "·Triggering <color=#FFAF2C>Miasmic Shield Purification</color> grants <color=#FFAF2C>1,000 Performance Points</color>. During the <Term:2000003>Control Skill</Term>, each successful counter against the Boss's attacks grants <color=#FFAF2C>500 Performance Points</color>. Performing a <color=#FFAF2C>Shutdown</color> on the Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2,000 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C><Term:2000006>Counter Assists</Term></color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
           },
           {
             "id": "69013001",
@@ -6286,6 +6372,8 @@
   },
   {
     "id": 690451,
+    "beginTime": "2026-09-11 04:00:00",
+    "endTime": "2026-09-25 03:59:59",
     "zones": [
       {
         "name": "Integrated - Phaethon of the Scorched Horizon",
@@ -6307,7 +6395,7 @@
           {
             "id": "69014603",
             "title": "Sharp Rupture",
-            "desc": "· Agent PEN Ratio <color=#2BAD00>increases by 5%</color>. When an attack hits an enemy, it ignores <color=#2BAD00>15%</color> of the target's <color=#2EB6FF>Electric RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 20%</color> and DEF <color=#2BAD00>increases by 10%</color> for 20s. Repeated triggers reset the duration."
+            "desc": "· Agent PEN Ratio <color=#2BAD00>increases by 5%</color>. When an attack hits an enemy, it ignores <color=#2BAD00>15%</color> of the target's <color=#2EB6FF>Electric DMG RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 20%</color> and DEF <color=#2BAD00>increases by 10%</color> for 20s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -6351,7 +6439,7 @@
           {
             "id": "69014603",
             "title": "Sharp Rupture",
-            "desc": "· Agent PEN Ratio <color=#2BAD00>increases by 5%</color>. When an attack hits an enemy, it ignores <color=#2BAD00>15%</color> of the target's <color=#2EB6FF>Electric RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 20%</color> and DEF <color=#2BAD00>increases by 10%</color> for 20s. Repeated triggers reset the duration."
+            "desc": "· Agent PEN Ratio <color=#2BAD00>increases by 5%</color>. When an attack hits an enemy, it ignores <color=#2BAD00>15%</color> of the target's <color=#2EB6FF>Electric DMG RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 20%</color> and DEF <color=#2BAD00>increases by 10%</color> for 20s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -6393,7 +6481,7 @@
           {
             "id": "69014603",
             "title": "Sharp Rupture",
-            "desc": "· Agent PEN Ratio <color=#2BAD00>increases by 5%</color>. When an attack hits an enemy, it ignores <color=#2BAD00>15%</color> of the target's <color=#2EB6FF>Electric RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 20%</color> and DEF <color=#2BAD00>increases by 10%</color> for 20s. Repeated triggers reset the duration."
+            "desc": "· Agent PEN Ratio <color=#2BAD00>increases by 5%</color>. When an attack hits an enemy, it ignores <color=#2BAD00>15%</color> of the target's <color=#2EB6FF>Electric DMG RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 20%</color> and DEF <color=#2BAD00>increases by 10%</color> for 20s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -6443,7 +6531,7 @@
           {
             "id": "69014603",
             "title": "Sharp Rupture",
-            "desc": "· Agent PEN Ratio <color=#2BAD00>increases by 5%</color>. When an attack hits an enemy, it ignores <color=#2BAD00>15%</color> of the target's <color=#2EB6FF>Electric RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 20%</color> and DEF <color=#2BAD00>increases by 10%</color> for 20s. Repeated triggers reset the duration."
+            "desc": "· Agent PEN Ratio <color=#2BAD00>increases by 5%</color>. When an attack hits an enemy, it ignores <color=#2BAD00>15%</color> of the target's <color=#2EB6FF>Electric DMG RES</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 20%</color> and DEF <color=#2BAD00>increases by 10%</color> for 20s. Repeated triggers reset the duration."
           }
         ],
         "zoneBuffs": [
@@ -6469,6 +6557,8 @@
   },
   {
     "id": 690461,
+    "beginTime": "2026-09-25 04:00:00",
+    "endTime": "2026-10-09 03:59:59",
     "zones": [
       {
         "name": "Integrated - Phaethon of the Scorched Horizon",
@@ -6480,7 +6570,7 @@
           {
             "id": "69014501",
             "title": "Ultimate Edge",
-            "desc": "· Agent Sharp DMG <color=#2BAD00>increases by 15%</color>, and their DEF <color=#2BAD00>increases by 15%</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, <color=#FFFFFF>Special Attack</color> or <color=#FFFFFF>Ultimate</color>, attacks ignore <color=#2BAD00>20%</color> of enemy <color=#2EB6FF>Electric RES</color> on hit for 20s. Repeated triggers reset the duration."
+            "desc": "· Agent Sharp DMG <color=#2BAD00>increases by 15%</color>, and their DEF <color=#2BAD00>increases by 15%</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, <color=#FFFFFF>Special Attack</color> or <color=#FFFFFF>Ultimate</color>, attacks ignore <color=#2BAD00>20%</color> of enemy <color=#2EB6FF>Electric DMG RES</color> on hit for 20s. Repeated triggers reset the duration."
           },
           {
             "id": "69014502",
@@ -6524,7 +6614,7 @@
           {
             "id": "69014501",
             "title": "Ultimate Edge",
-            "desc": "· Agent Sharp DMG <color=#2BAD00>increases by 15%</color>, and their DEF <color=#2BAD00>increases by 15%</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, <color=#FFFFFF>Special Attack</color> or <color=#FFFFFF>Ultimate</color>, attacks ignore <color=#2BAD00>20%</color> of enemy <color=#2EB6FF>Electric RES</color> on hit for 20s. Repeated triggers reset the duration."
+            "desc": "· Agent Sharp DMG <color=#2BAD00>increases by 15%</color>, and their DEF <color=#2BAD00>increases by 15%</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, <color=#FFFFFF>Special Attack</color> or <color=#FFFFFF>Ultimate</color>, attacks ignore <color=#2BAD00>20%</color> of enemy <color=#2EB6FF>Electric DMG RES</color> on hit for 20s. Repeated triggers reset the duration."
           },
           {
             "id": "69014502",
@@ -6573,7 +6663,7 @@
           {
             "id": "69014501",
             "title": "Ultimate Edge",
-            "desc": "· Agent Sharp DMG <color=#2BAD00>increases by 15%</color>, and their DEF <color=#2BAD00>increases by 15%</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, <color=#FFFFFF>Special Attack</color> or <color=#FFFFFF>Ultimate</color>, attacks ignore <color=#2BAD00>20%</color> of enemy <color=#2EB6FF>Electric RES</color> on hit for 20s. Repeated triggers reset the duration."
+            "desc": "· Agent Sharp DMG <color=#2BAD00>increases by 15%</color>, and their DEF <color=#2BAD00>increases by 15%</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, <color=#FFFFFF>Special Attack</color> or <color=#FFFFFF>Ultimate</color>, attacks ignore <color=#2BAD00>20%</color> of enemy <color=#2EB6FF>Electric DMG RES</color> on hit for 20s. Repeated triggers reset the duration."
           },
           {
             "id": "69014502",
@@ -6623,7 +6713,7 @@
           {
             "id": "69014501",
             "title": "Ultimate Edge",
-            "desc": "· Agent Sharp DMG <color=#2BAD00>increases by 15%</color>, and their DEF <color=#2BAD00>increases by 15%</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, <color=#FFFFFF>Special Attack</color> or <color=#FFFFFF>Ultimate</color>, attacks ignore <color=#2BAD00>20%</color> of enemy <color=#2EB6FF>Electric RES</color> on hit for 20s. Repeated triggers reset the duration."
+            "desc": "· Agent Sharp DMG <color=#2BAD00>increases by 15%</color>, and their DEF <color=#2BAD00>increases by 15%</color>.\n· After an Agent uses an <color=#FFFFFF>EX Special Attack</color>, <color=#FFFFFF>Special Attack</color> or <color=#FFFFFF>Ultimate</color>, attacks ignore <color=#2BAD00>20%</color> of enemy <color=#2EB6FF>Electric DMG RES</color> on hit for 20s. Repeated triggers reset the duration."
           },
           {
             "id": "69014502",
@@ -6659,6 +6749,8 @@
   },
   {
     "id": 690471,
+    "beginTime": "2026-10-09 04:00:00",
+    "endTime": "2026-10-23 03:59:59",
     "zones": [
       {
         "name": "Integrated - Girtablullu",
@@ -6843,6 +6935,8 @@
   },
   {
     "id": 690481,
+    "beginTime": "2026-10-23 04:00:00",
+    "endTime": "2026-11-06 03:59:59",
     "zones": [
       {
         "name": "Integrated - Girtablullu - Stagnant Aberrant",
@@ -6859,7 +6953,7 @@
           {
             "id": "69014802",
             "title": "Radiant Sky",
-            "desc": "· <color=#FFFFFF>Stun</color> specialty Agents' Daze <color=#2BAD00>increases by 20%</color>, and Energy generation efficiency <color=#2BAD00>increases by 20%</color>.\n· After the Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 30%</color>, and attacks that hit enemies ignore <color=#2BAD00>20%</color> of their <color=#2EB6FF>Electric RES</color> and <color=#FE437E>Ether RES</color> for 15s; repeated triggers reset the duration."
+            "desc": "· <color=#FFFFFF>Stun</color> specialty Agents' Daze <color=#2BAD00>increases by 20%</color>, and Energy generation efficiency <color=#2BAD00>increases by 20%</color>.\n· After the Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 30%</color>, and attacks that hit enemies ignore <color=#2BAD00>20%</color> of their <color=#2EB6FF>Electric DMG RES</color> and <color=#FE437E>Ether DMG RES</color> for 15s; repeated triggers reset the duration."
           },
           {
             "id": "69014803",
@@ -6875,16 +6969,16 @@
           },
           {
             "id": "69014804",
-            "title": "TBD",
+            "title": "",
             "desc": "· When an Agent inflicts an Attribute Anomaly on an enemy, the target enemy gains 1 stack of Blight Mark of the corresponding attribute. When an enemy's Gash is removed upon Maim DMG settlement, they gain 2 stacks of non-Attribute Blight Marks, lasting 10s. Blight Marks can stack up to 3 times, and reapplying a Blight Mark of the same Attribute resets its duration.\n· For each Blight Mark an enemy has, <color=#FFAF2C>Anomaly DMG they take is increased by 15%</color>, <color=#FFAF2C>DMG from <Term:2000001></Term> is increased by 15%</color>, and <color=#FFAF2C>Sharp DMG is increased by 35%</color>.\n· When Impaired or Shutdown is inflicted on an enemy, <color=#FFAF2C>the whole squad's Anomaly Proficiency increases by 50</color> for 15s. Repeated triggers reset the duration."
           }
         ],
         "hard": true
       },
       {
-        "name": "僭越者",
+        "name": "Etheric Other - Truvia",
         "monsterLevel": 70,
-        "monsterName": "僭越者",
+        "monsterName": "Etheric Other - Truvia",
         "monsterDef": 952.8000000000001,
         "monsterImage": "HollowVenger",
         "enemyResists": {
@@ -6902,7 +6996,7 @@
           {
             "id": "69014802",
             "title": "Radiant Sky",
-            "desc": "· <color=#FFFFFF>Stun</color> specialty Agents' Daze <color=#2BAD00>increases by 20%</color>, and Energy generation efficiency <color=#2BAD00>increases by 20%</color>.\n· After the Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 30%</color>, and attacks that hit enemies ignore <color=#2BAD00>20%</color> of their <color=#2EB6FF>Electric RES</color> and <color=#FE437E>Ether RES</color> for 15s; repeated triggers reset the duration."
+            "desc": "· <color=#FFFFFF>Stun</color> specialty Agents' Daze <color=#2BAD00>increases by 20%</color>, and Energy generation efficiency <color=#2BAD00>increases by 20%</color>.\n· After the Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 30%</color>, and attacks that hit enemies ignore <color=#2BAD00>20%</color> of their <color=#2EB6FF>Electric DMG RES</color> and <color=#FE437E>Ether DMG RES</color> for 15s; repeated triggers reset the duration."
           },
           {
             "id": "69014803",
@@ -6948,7 +7042,7 @@
           {
             "id": "69014802",
             "title": "Radiant Sky",
-            "desc": "· <color=#FFFFFF>Stun</color> specialty Agents' Daze <color=#2BAD00>increases by 20%</color>, and Energy generation efficiency <color=#2BAD00>increases by 20%</color>.\n· After the Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 30%</color>, and attacks that hit enemies ignore <color=#2BAD00>20%</color> of their <color=#2EB6FF>Electric RES</color> and <color=#FE437E>Ether RES</color> for 15s; repeated triggers reset the duration."
+            "desc": "· <color=#FFFFFF>Stun</color> specialty Agents' Daze <color=#2BAD00>increases by 20%</color>, and Energy generation efficiency <color=#2BAD00>increases by 20%</color>.\n· After the Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 30%</color>, and attacks that hit enemies ignore <color=#2BAD00>20%</color> of their <color=#2EB6FF>Electric DMG RES</color> and <color=#FE437E>Ether DMG RES</color> for 15s; repeated triggers reset the duration."
           },
           {
             "id": "69014803",
@@ -6993,7 +7087,7 @@
           {
             "id": "69014802",
             "title": "Radiant Sky",
-            "desc": "· <color=#FFFFFF>Stun</color> specialty Agents' Daze <color=#2BAD00>increases by 20%</color>, and Energy generation efficiency <color=#2BAD00>increases by 20%</color>.\n· After the Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 30%</color>, and attacks that hit enemies ignore <color=#2BAD00>20%</color> of their <color=#2EB6FF>Electric RES</color> and <color=#FE437E>Ether RES</color> for 15s; repeated triggers reset the duration."
+            "desc": "· <color=#FFFFFF>Stun</color> specialty Agents' Daze <color=#2BAD00>increases by 20%</color>, and Energy generation efficiency <color=#2BAD00>increases by 20%</color>.\n· After the Agent uses an <color=#FFFFFF>EX Special Attack</color> or <color=#FFFFFF>Special Attack</color>, Sharp DMG <color=#2BAD00>increases by 30%</color>, and attacks that hit enemies ignore <color=#2BAD00>20%</color> of their <color=#2EB6FF>Electric DMG RES</color> and <color=#FE437E>Ether DMG RES</color> for 15s; repeated triggers reset the duration."
           },
           {
             "id": "69014803",
@@ -7015,7 +7109,7 @@
           {
             "id": "69013104",
             "title": "",
-            "desc": "During a <color=#FFAF2C>Control Skill</color>, every successful counter of a Boss attack grants <color=#FFAF2C>350 Performance Points</color>. A <color=#FFAF2C>Shutdown</color> of the Boss's <color=#FFAF2C>Control Skill</color> or counter of the final strike of certain skills inflicts on the Boss the <color=#FFAF2C>Impaired</color> effect and grants <color=#FFAF2C>750 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C>Counter Assists</color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
+            "desc": "During a <color=#FFAF2C>Control Skill</color>, every successful counter of a Boss attack grants <color=#FFAF2C>350 Performance Points</color>. A <color=#FFAF2C>Shutdown</color> of the Boss's <color=#FFAF2C>Control Skill</color> or counter of the final strike of certain skills inflicts on the Boss the <color=#FFAF2C>Impaired</color> effect and grants <color=#FFAF2C>750 Performance Points</color>. During the <Term:2000003></Term>, when triggering <color=#FFAF2C>Shutdown</color> via <color=#FFAF2C><Term:2000006>Counter Assists</Term></color>, obtain the remaining Performance Points available from the current <color=#FFAF2C>Control Skill</color>. Maximum obtainable Performance Points: 5,000."
           }
         ],
         "hard": false
@@ -7024,6 +7118,8 @@
   },
   {
     "id": 690491,
+    "beginTime": "2026-11-06 04:00:00",
+    "endTime": "2026-11-20 03:59:59",
     "zones": [
       {
         "name": "Rewritten - Sanguine Sweeper",
@@ -7056,16 +7152,16 @@
           },
           {
             "id": "69014904",
-            "title": "TBD",
+            "title": "",
             "desc": "· After Shutdown against a Boss enemy's Control Skill, <color=#FFAF2C>Daze</color> dealt by the whole squad's Agents increases by 15%, <color=#FFAF2C>DEF</color> increases by 30%, and when their attacks hit enemies, <color=#FFAF2C>CRIT DMG</color> increases by 75%, and <color=#FFFFFF>Attribute Anomaly DMG</color> increases by 15%.\n· While the Boss is Stunned, <color=#FFAF2C>Sharp DMG</color> dealt by the whole squad's Agents increases by 60%, <color=#A6C5FD>Wind</color> and <color=#98EFF0>Ice</color> CRIT DMG dealt increases by 80% and ignores 40% of the Boss's DEF."
           }
         ],
         "hard": true
       },
       {
-        "name": "僭越者",
+        "name": "Etheric Other - Truvia",
         "monsterLevel": 70,
-        "monsterName": "僭越者",
+        "monsterName": "Etheric Other - Truvia",
         "monsterDef": 952.8000000000001,
         "monsterImage": "HollowVenger",
         "enemyResists": {
@@ -7198,7 +7294,7 @@
           {
             "id": "69014906",
             "title": "",
-            "desc": "· Successfully <color=#FFAF2C>triggering a Perfect Assist</color> grants <color=#FFAF2C>300 Performance Points</color>.\n· Successfully <color=#FFAF2C>causing Impaired</color> grants <color=#FFAF2C>900 Performance Points</color>. A maximum of 5,000 Performance Points can be obtained."
+            "desc": "· Successfully <color=#FFAF2C>triggering a Perfect Assist</color> grants <color=#FFAF2C>300 Performance Points</color>.\n· Successfully <color=#FFAF2C>causing Impaired</color> grants <color=#FFAF2C>900 Performance Points</color>. A maximum of 5,000 Performance Points can be obtained.\n· Boss <color=#FFAF2C>Anti-Interrupt Level increases</color> during Special Attacks."
           }
         ],
         "hard": false
@@ -7207,6 +7303,8 @@
   },
   {
     "id": 690501,
+    "beginTime": "2026-11-20 04:00:00",
+    "endTime": "2026-12-02 03:59:59",
     "zones": [
       {
         "name": "Integrated - Girtablullu",
@@ -7218,7 +7316,7 @@
           {
             "id": "69015001",
             "title": "Sweeping Frost",
-            "desc": "· Agents' <color=#A6C5FD>Wind DMG</color> <color=#2BAD00>increases by 30%</color>. When attacks hit enemies, ignore <color=#2BAD00>30%</color> of their <color=#A6C5FD>Wind RES</color>.\n· <color=#FFFFFF>Attack</color> specialty Agents' CRIT DMG <color=#2BAD00>increases by 40%</color> and <color=#FFFFFF>Basic Attack</color> DMG <color=#2BAD00>increases by 50%</color>."
+            "desc": "· Agents' <color=#A6C5FD>Wind DMG</color> <color=#2BAD00>increases by 30%</color>. When attacks hit enemies, ignore <color=#2BAD00>30%</color> of their <color=#A6C5FD>Wind DMG RES</color>.\n· <color=#FFFFFF>Attack</color> specialty Agents' CRIT DMG <color=#2BAD00>increases by 40%</color> and <color=#FFFFFF>Basic Attack</color> DMG <color=#2BAD00>increases by 50%</color>."
           },
           {
             "id": "69015002",
@@ -7262,7 +7360,7 @@
           {
             "id": "69015001",
             "title": "Sweeping Frost",
-            "desc": "· Agents' <color=#A6C5FD>Wind DMG</color> <color=#2BAD00>increases by 30%</color>. When attacks hit enemies, ignore <color=#2BAD00>30%</color> of their <color=#A6C5FD>Wind RES</color>.\n· <color=#FFFFFF>Attack</color> specialty Agents' CRIT DMG <color=#2BAD00>increases by 40%</color> and <color=#FFFFFF>Basic Attack</color> DMG <color=#2BAD00>increases by 50%</color>."
+            "desc": "· Agents' <color=#A6C5FD>Wind DMG</color> <color=#2BAD00>increases by 30%</color>. When attacks hit enemies, ignore <color=#2BAD00>30%</color> of their <color=#A6C5FD>Wind DMG RES</color>.\n· <color=#FFFFFF>Attack</color> specialty Agents' CRIT DMG <color=#2BAD00>increases by 40%</color> and <color=#FFFFFF>Basic Attack</color> DMG <color=#2BAD00>increases by 50%</color>."
           },
           {
             "id": "69015002",
@@ -7306,7 +7404,7 @@
           {
             "id": "69015001",
             "title": "Sweeping Frost",
-            "desc": "· Agents' <color=#A6C5FD>Wind DMG</color> <color=#2BAD00>increases by 30%</color>. When attacks hit enemies, ignore <color=#2BAD00>30%</color> of their <color=#A6C5FD>Wind RES</color>.\n· <color=#FFFFFF>Attack</color> specialty Agents' CRIT DMG <color=#2BAD00>increases by 40%</color> and <color=#FFFFFF>Basic Attack</color> DMG <color=#2BAD00>increases by 50%</color>."
+            "desc": "· Agents' <color=#A6C5FD>Wind DMG</color> <color=#2BAD00>increases by 30%</color>. When attacks hit enemies, ignore <color=#2BAD00>30%</color> of their <color=#A6C5FD>Wind DMG RES</color>.\n· <color=#FFFFFF>Attack</color> specialty Agents' CRIT DMG <color=#2BAD00>increases by 40%</color> and <color=#FFFFFF>Basic Attack</color> DMG <color=#2BAD00>increases by 50%</color>."
           },
           {
             "id": "69015002",
@@ -7355,7 +7453,7 @@
           {
             "id": "69015001",
             "title": "Sweeping Frost",
-            "desc": "· Agents' <color=#A6C5FD>Wind DMG</color> <color=#2BAD00>increases by 30%</color>. When attacks hit enemies, ignore <color=#2BAD00>30%</color> of their <color=#A6C5FD>Wind RES</color>.\n· <color=#FFFFFF>Attack</color> specialty Agents' CRIT DMG <color=#2BAD00>increases by 40%</color> and <color=#FFFFFF>Basic Attack</color> DMG <color=#2BAD00>increases by 50%</color>."
+            "desc": "· Agents' <color=#A6C5FD>Wind DMG</color> <color=#2BAD00>increases by 30%</color>. When attacks hit enemies, ignore <color=#2BAD00>30%</color> of their <color=#A6C5FD>Wind DMG RES</color>.\n· <color=#FFFFFF>Attack</color> specialty Agents' CRIT DMG <color=#2BAD00>increases by 40%</color> and <color=#FFFFFF>Basic Attack</color> DMG <color=#2BAD00>increases by 50%</color>."
           },
           {
             "id": "69015002",
@@ -7391,7 +7489,7 @@
   },
   {
     "id": 690511,
-    "beginTime": "2026-10-21 04:00:00",
+    "beginTime": "2026-12-02 04:00:00",
     "endTime": "2026-12-18 03:59:59",
     "zones": [
       {
@@ -7437,7 +7535,7 @@
         "hard": true
       },
       {
-        "name": "新生之结·？？？",
+        "name": "Newborn Chain - Nameless Kelim",
         "monsterLevel": 70,
         "monsterName": "Newborn Chain",
         "monsterDef": 952.8000000000001,
@@ -7474,12 +7572,12 @@
           {
             "id": "69015107",
             "title": "",
-            "desc": "· Parrying and breaking a Boss's enhanced part or stunning its clone grants 1 stack of Fracture Core. Each stack increases the Boss's <color=#2BAD00>Stun DMG Multiplier by 10%</color> and grants the whole squad <color=#2BAD00>15% bonus Sharp DMG</color>. 2 stacks max.\nThe Boss takes <color=#2BAD00>40% less Anomaly DMG</color>."
+            "desc": "· Using Defensive Assist to break the Boss's enhanced part or stunning its split clones grants 1 stack of Fractured Core. Each stack increases the Boss's <color=#2BAD00>Stun DMG Multiplier by 10%</color> and grants the whole squad <color=#2BAD00>15% bonus Sharp DMG</color>. 2 stacks max.\nThe Boss takes <color=#2BAD00>40% less Anomaly DMG</color>."
           },
           {
             "id": "69015108",
             "title": "",
-            "desc": "· Successfully <color=#FFAF2C>stunning a split cline</color> grants <color=#FFAF2C>2000 Performance Points</color>.\n· Performing <color=#FFAF2C>Shutdown</color> on a Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2000 Performance Points</color>.\n· Successfully <color=#FFAF2C>breaking a Creator's Ritual Sword$$</color> grants <color=#FFAF2C>1500 Performance Points</color>, up to a maximum of 5000 Performance Points."
+            "desc": "· Successfully <color=#FFAF2C>stunning a split cline</color> grants <color=#FFAF2C>2000 Performance Points</color>.\n· Performing <color=#FFAF2C>Shutdown</color> on a Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2000 Performance Points</color>.\n· Successfully <color=#FFAF2C>breaking a Creator Ritual Sword</color> grants <color=#FFAF2C>1500 Performance Points</color>, up to a maximum of 5000 Performance Points."
           }
         ],
         "hard": false
@@ -7534,9 +7632,9 @@
         "hard": false
       },
       {
-        "name": "僭越者",
+        "name": "Etheric Other - Truvia",
         "monsterLevel": 70,
-        "monsterName": "僭越者",
+        "monsterName": "Etheric Other - Truvia",
         "monsterDef": 952.8000000000001,
         "monsterImage": "HollowVenger",
         "enemyResists": {
@@ -7585,8 +7683,8 @@
   },
   {
     "id": 690521,
-    "beginTime": "2026-10-21 04:00:00",
-    "endTime": "2026-12-18 03:59:59",
+    "beginTime": "2026-12-18 04:00:00",
+    "endTime": "2027-01-01 03:59:59",
     "zones": [
       {
         "name": "Integrated - Girtablullu - Stagnant Aberrant",
@@ -7598,7 +7696,7 @@
           {
             "id": "69015201",
             "title": "Pierce",
-            "desc": "· <color=#FFFFFF>[Armorer]</color> specialty Agents gain <color=#2BAD00>20%</color> <color=#FF5521>Fire DMG</color> and <color=#2BAD00>20%</color> Sharp DMG. After an attack hits an enemy, the enemy's Daze Vulnerability multiplier is <color=#2BAD00>increased by 15%</color> for 10s. Repeated triggers reset the duration, and the effect does not stack.\n· When an Agent triggers <color=#FFFFFF>[Maim]</color>, they restore <color=#2BAD00>300 Decibels</color>. This effect can trigger once every 10s."
+            "desc": "· <color=#FFFFFF>Armorer</color> specialty Agents gain <color=#2BAD00>20%</color> <color=#FF5521>Fire DMG</color> and <color=#2BAD00>20%</color> Sharp DMG. After an attack hits an enemy, it increases their Stun DMG Multiplier by <color=#2BAD00>15%</color> for 10s. Repeated triggers reset the duration, and this effect cannot stack.\n· When an Agent triggers <color=#FFFFFF>Maim</color>, they restore <color=#2BAD00>300 Decibels</color>. This effect can trigger once every 10s."
           },
           {
             "id": "69015202",
@@ -7620,13 +7718,13 @@
           {
             "id": "69015205",
             "title": "",
-            "desc": "· When an Agent inflicts an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the target gains 1 stack of the corresponding attribute's <color=#FFFFFF>[Withering Mark]</color> for 10s. <color=#FFFFFF>[Withering Mark]</color> can stack up to 3 times. Repeated triggers of the same attribute's <color=#FFFFFF>[Withering Mark]</color> reset the duration.\n· For each stack of <color=#FFFFFF>[Withering Mark]</color> an enemy has, Attribute Anomaly DMG taken increases by <color=#2BAD00>10%</color>, and DMG taken by <Term:2000001>Corruptive Barrier</Term> increases by <color=#2BAD00>25%</color>.\n· When an enemy's Gash is removed by <color=#FFFFFF>[Maim]</color> resolution, Sharp DMG dealt by the whole squad increases by <color=#2BAD00>40%</color>, and DMG taken by <Term:2000001>Corruptive Barrier</Term> increases by <color=#2BAD00>25%</color>. Stacks up to 2 times and lasts 60s. Repeated triggers reset the duration.\n· When <color=#FFFFFF>[Impaired]</color> or <color=#FFFFFF>[Shutdown]</color> is inflicted on an enemy, the whole squad's Anomaly Proficiency increases by <color=#2BAD00>40</color> and Laceration DMG increases by <color=#2BAD00>15%</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· When an Agent inflicts an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the target enemy gains 1 stack of <color=#FFFFFF>Blight Mark</color> of the corresponding attribute for 10s. <color=#FFFFFF>Blight Mark</color> can stack up to 3 times, and repeated triggers of the same attribute's <color=#FFFFFF>Blight Mark</color> reset the duration.\n· For each stack of <color=#FFFFFF>Blight Mark</color> an enemy has, Attribute Anomaly DMG they take <color=#2BAD00> increases by 10%</color>, and DMG taken by <Term:2000001>Corruptive Barrier</Term> <color=#2BAD00> increases by 25%</color>.\n· When an enemy's Gash is removed upon <color=#FFFFFF>Maim</color> finalization, Sharp DMG dealt by the whole squad <color=#2BAD00> increases by 40%</color>, and DMG taken by <Term:2000001>Corruptive Barrier</Term> <color=#2BAD00> increases by 25%</color>, stacking up to 2 times and lasting 60s. Repeated triggers reset the duration.\n· When <color=#FFFFFF>Impaired</color> or <color=#FFFFFF>Shutdown</color> is inflicted on an enemy, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 40</color> and Laceration DMG <color=#2BAD00> increases by 15%</color> for 15s. Repeated triggers reset the duration."
           }
         ],
         "hard": true
       },
       {
-        "name": "新生之结·？？？",
+        "name": "Newborn Chain - Nameless Kelim",
         "monsterLevel": 70,
         "monsterName": "Newborn Chain",
         "monsterDef": 952.8000000000001,
@@ -7641,7 +7739,7 @@
           {
             "id": "69015201",
             "title": "Pierce",
-            "desc": "· <color=#FFFFFF>[Armorer]</color> specialty Agents gain <color=#2BAD00>20%</color> <color=#FF5521>Fire DMG</color> and <color=#2BAD00>20%</color> Sharp DMG. After an attack hits an enemy, the enemy's Daze Vulnerability multiplier is <color=#2BAD00>increased by 15%</color> for 10s. Repeated triggers reset the duration, and the effect does not stack.\n· When an Agent triggers <color=#FFFFFF>[Maim]</color>, they restore <color=#2BAD00>300 Decibels</color>. This effect can trigger once every 10s."
+            "desc": "· <color=#FFFFFF>Armorer</color> specialty Agents gain <color=#2BAD00>20%</color> <color=#FF5521>Fire DMG</color> and <color=#2BAD00>20%</color> Sharp DMG. After an attack hits an enemy, it increases their Stun DMG Multiplier by <color=#2BAD00>15%</color> for 10s. Repeated triggers reset the duration, and this effect cannot stack.\n· When an Agent triggers <color=#FFFFFF>Maim</color>, they restore <color=#2BAD00>300 Decibels</color>. This effect can trigger once every 10s."
           },
           {
             "id": "69015202",
@@ -7663,12 +7761,12 @@
           {
             "id": "69015107",
             "title": "",
-            "desc": "· Parrying and breaking a Boss's enhanced part or stunning its clone grants 1 stack of Fracture Core. Each stack increases the Boss's <color=#2BAD00>Stun DMG Multiplier by 10%</color> and grants the whole squad <color=#2BAD00>15% bonus Sharp DMG</color>. 2 stacks max.\nThe Boss takes <color=#2BAD00>40% less Anomaly DMG</color>."
+            "desc": "· Using Defensive Assist to break the Boss's enhanced part or stunning its split clones grants 1 stack of Fractured Core. Each stack increases the Boss's <color=#2BAD00>Stun DMG Multiplier by 10%</color> and grants the whole squad <color=#2BAD00>15% bonus Sharp DMG</color>. 2 stacks max.\nThe Boss takes <color=#2BAD00>40% less Anomaly DMG</color>."
           },
           {
             "id": "69015108",
             "title": "",
-            "desc": "· Successfully <color=#FFAF2C>stunning a split cline</color> grants <color=#FFAF2C>2000 Performance Points</color>.\n· Performing <color=#FFAF2C>Shutdown</color> on a Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2000 Performance Points</color>.\n· Successfully <color=#FFAF2C>breaking a Creator's Ritual Sword$$</color> grants <color=#FFAF2C>1500 Performance Points</color>, up to a maximum of 5000 Performance Points."
+            "desc": "· Successfully <color=#FFAF2C>stunning a split cline</color> grants <color=#FFAF2C>2000 Performance Points</color>.\n· Performing <color=#FFAF2C>Shutdown</color> on a Boss's <color=#FFAF2C>Control Skill</color> grants <color=#FFAF2C>2000 Performance Points</color>.\n· Successfully <color=#FFAF2C>breaking a Creator Ritual Sword</color> grants <color=#FFAF2C>1500 Performance Points</color>, up to a maximum of 5000 Performance Points."
           }
         ],
         "hard": false
@@ -7691,7 +7789,7 @@
           {
             "id": "69015201",
             "title": "Pierce",
-            "desc": "· <color=#FFFFFF>[Armorer]</color> specialty Agents gain <color=#2BAD00>20%</color> <color=#FF5521>Fire DMG</color> and <color=#2BAD00>20%</color> Sharp DMG. After an attack hits an enemy, the enemy's Daze Vulnerability multiplier is <color=#2BAD00>increased by 15%</color> for 10s. Repeated triggers reset the duration, and the effect does not stack.\n· When an Agent triggers <color=#FFFFFF>[Maim]</color>, they restore <color=#2BAD00>300 Decibels</color>. This effect can trigger once every 10s."
+            "desc": "· <color=#FFFFFF>Armorer</color> specialty Agents gain <color=#2BAD00>20%</color> <color=#FF5521>Fire DMG</color> and <color=#2BAD00>20%</color> Sharp DMG. After an attack hits an enemy, it increases their Stun DMG Multiplier by <color=#2BAD00>15%</color> for 10s. Repeated triggers reset the duration, and this effect cannot stack.\n· When an Agent triggers <color=#FFFFFF>Maim</color>, they restore <color=#2BAD00>300 Decibels</color>. This effect can trigger once every 10s."
           },
           {
             "id": "69015202",
@@ -7736,7 +7834,7 @@
           {
             "id": "69015201",
             "title": "Pierce",
-            "desc": "· <color=#FFFFFF>[Armorer]</color> specialty Agents gain <color=#2BAD00>20%</color> <color=#FF5521>Fire DMG</color> and <color=#2BAD00>20%</color> Sharp DMG. After an attack hits an enemy, the enemy's Daze Vulnerability multiplier is <color=#2BAD00>increased by 15%</color> for 10s. Repeated triggers reset the duration, and the effect does not stack.\n· When an Agent triggers <color=#FFFFFF>[Maim]</color>, they restore <color=#2BAD00>300 Decibels</color>. This effect can trigger once every 10s."
+            "desc": "· <color=#FFFFFF>Armorer</color> specialty Agents gain <color=#2BAD00>20%</color> <color=#FF5521>Fire DMG</color> and <color=#2BAD00>20%</color> Sharp DMG. After an attack hits an enemy, it increases their Stun DMG Multiplier by <color=#2BAD00>15%</color> for 10s. Repeated triggers reset the duration, and this effect cannot stack.\n· When an Agent triggers <color=#FFFFFF>Maim</color>, they restore <color=#2BAD00>300 Decibels</color>. This effect can trigger once every 10s."
           },
           {
             "id": "69015202",
@@ -7772,8 +7870,8 @@
   },
   {
     "id": 690531,
-    "beginTime": "2026-10-21 04:00:00",
-    "endTime": "2026-12-18 03:59:59",
+    "beginTime": "2027-01-01 04:00:00",
+    "endTime": "2027-01-15 03:59:59",
     "zones": [
       {
         "name": "Integrated - Girtablullu - Stagnant Aberrant",
@@ -7785,7 +7883,7 @@
           {
             "id": "69015301",
             "title": "Peak",
-            "desc": "· Agent DEF <color=#2BAD00>increases by 10%</color>. On hit, attacks ignore <color=#2BAD00>10%</color> of enemy <color=#FF5521>Fire DMG RES</color>.\n· After an <color=#FFFFFF>Armorer</color> specialty Agent triggers a critical hit, they restore <color=#2BAD00>300 Decibels</color>, and their Sharp DMG <color=#2BAD00>increases by 10%</color> for 15s. Repeated triggers reset the duration. This effect can trigger once every 15s."
+            "desc": "· When a <color=#FFFFFF>Defense</color> specialty Agent is in the squad, the whole squad's DEF <color=#2BAD00>increases by 10%</color>, and attacks ignore <color=#2BAD00>10%</color> of enemy <color=#FF5521>Fire DMG RES</color> on hit. This effect cannot stack.\n· After an <color=#FFFFFF>Armorer</color> specialty Agent triggers a critical hit, they restore <color=#2BAD00>300 Decibels</color>, and their Sharp DMG <color=#2BAD00>increases by 10%</color> for 15s. Repeated triggers reset the duration. The Decibel recovery effect can trigger once every 15s."
           },
           {
             "id": "69015302",
@@ -7807,7 +7905,7 @@
           {
             "id": "69015205",
             "title": "",
-            "desc": "· When an Agent inflicts an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the target gains 1 stack of the corresponding attribute's <color=#FFFFFF>[Withering Mark]</color> for 10s. <color=#FFFFFF>[Withering Mark]</color> can stack up to 3 times. Repeated triggers of the same attribute's <color=#FFFFFF>[Withering Mark]</color> reset the duration.\n· For each stack of <color=#FFFFFF>[Withering Mark]</color> an enemy has, Attribute Anomaly DMG taken increases by <color=#2BAD00>10%</color>, and DMG taken by <Term:2000001>Corruptive Barrier</Term> increases by <color=#2BAD00>25%</color>.\n· When an enemy's Gash is removed by <color=#FFFFFF>[Maim]</color> resolution, Sharp DMG dealt by the whole squad increases by <color=#2BAD00>40%</color>, and DMG taken by <Term:2000001>Corruptive Barrier</Term> increases by <color=#2BAD00>25%</color>. Stacks up to 2 times and lasts 60s. Repeated triggers reset the duration.\n· When <color=#FFFFFF>[Impaired]</color> or <color=#FFFFFF>[Shutdown]</color> is inflicted on an enemy, the whole squad's Anomaly Proficiency increases by <color=#2BAD00>40</color> and Laceration DMG increases by <color=#2BAD00>15%</color> for 15s. Repeated triggers reset the duration."
+            "desc": "· When an Agent inflicts an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the target enemy gains 1 stack of <color=#FFFFFF>Blight Mark</color> of the corresponding attribute for 10s. <color=#FFFFFF>Blight Mark</color> can stack up to 3 times, and repeated triggers of the same attribute's <color=#FFFFFF>Blight Mark</color> reset the duration.\n· For each stack of <color=#FFFFFF>Blight Mark</color> an enemy has, Attribute Anomaly DMG they take <color=#2BAD00> increases by 10%</color>, and DMG taken by <Term:2000001>Corruptive Barrier</Term> <color=#2BAD00> increases by 25%</color>.\n· When an enemy's Gash is removed upon <color=#FFFFFF>Maim</color> finalization, Sharp DMG dealt by the whole squad <color=#2BAD00> increases by 40%</color>, and DMG taken by <Term:2000001>Corruptive Barrier</Term> <color=#2BAD00> increases by 25%</color>, stacking up to 2 times and lasting 60s. Repeated triggers reset the duration.\n· When <color=#FFFFFF>Impaired</color> or <color=#FFFFFF>Shutdown</color> is inflicted on an enemy, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 40</color> and Laceration DMG <color=#2BAD00> increases by 15%</color> for 15s. Repeated triggers reset the duration."
           }
         ],
         "hard": true
@@ -7829,7 +7927,7 @@
           {
             "id": "69015301",
             "title": "Peak",
-            "desc": "· Agent DEF <color=#2BAD00>increases by 10%</color>. On hit, attacks ignore <color=#2BAD00>10%</color> of enemy <color=#FF5521>Fire DMG RES</color>.\n· After an <color=#FFFFFF>Armorer</color> specialty Agent triggers a critical hit, they restore <color=#2BAD00>300 Decibels</color>, and their Sharp DMG <color=#2BAD00>increases by 10%</color> for 15s. Repeated triggers reset the duration. This effect can trigger once every 15s."
+            "desc": "· When a <color=#FFFFFF>Defense</color> specialty Agent is in the squad, the whole squad's DEF <color=#2BAD00>increases by 10%</color>, and attacks ignore <color=#2BAD00>10%</color> of enemy <color=#FF5521>Fire DMG RES</color> on hit. This effect cannot stack.\n· After an <color=#FFFFFF>Armorer</color> specialty Agent triggers a critical hit, they restore <color=#2BAD00>300 Decibels</color>, and their Sharp DMG <color=#2BAD00>increases by 10%</color> for 15s. Repeated triggers reset the duration. The Decibel recovery effect can trigger once every 15s."
           },
           {
             "id": "69015302",
@@ -7878,7 +7976,7 @@
           {
             "id": "69015301",
             "title": "Peak",
-            "desc": "· Agent DEF <color=#2BAD00>increases by 10%</color>. On hit, attacks ignore <color=#2BAD00>10%</color> of enemy <color=#FF5521>Fire DMG RES</color>.\n· After an <color=#FFFFFF>Armorer</color> specialty Agent triggers a critical hit, they restore <color=#2BAD00>300 Decibels</color>, and their Sharp DMG <color=#2BAD00>increases by 10%</color> for 15s. Repeated triggers reset the duration. This effect can trigger once every 15s."
+            "desc": "· When a <color=#FFFFFF>Defense</color> specialty Agent is in the squad, the whole squad's DEF <color=#2BAD00>increases by 10%</color>, and attacks ignore <color=#2BAD00>10%</color> of enemy <color=#FF5521>Fire DMG RES</color> on hit. This effect cannot stack.\n· After an <color=#FFFFFF>Armorer</color> specialty Agent triggers a critical hit, they restore <color=#2BAD00>300 Decibels</color>, and their Sharp DMG <color=#2BAD00>increases by 10%</color> for 15s. Repeated triggers reset the duration. The Decibel recovery effect can trigger once every 15s."
           },
           {
             "id": "69015302",
@@ -7905,15 +8003,15 @@
           {
             "id": "69014906",
             "title": "",
-            "desc": "· Successfully <color=#FFAF2C>triggering a Perfect Assist</color> grants <color=#FFAF2C>300 Performance Points</color>.\n· Successfully <color=#FFAF2C>causing Impaired</color> grants <color=#FFAF2C>900 Performance Points</color>. A maximum of 5,000 Performance Points can be obtained."
+            "desc": "· Successfully <color=#FFAF2C>triggering a Perfect Assist</color> grants <color=#FFAF2C>300 Performance Points</color>.\n· Successfully <color=#FFAF2C>causing Impaired</color> grants <color=#FFAF2C>900 Performance Points</color>. A maximum of 5,000 Performance Points can be obtained.\n· Boss <color=#FFAF2C>Anti-Interrupt Level increases</color> during Special Attacks."
           }
         ],
         "hard": false
       },
       {
-        "name": "僭越者",
+        "name": "Etheric Other - Truvia",
         "monsterLevel": 70,
-        "monsterName": "僭越者",
+        "monsterName": "Etheric Other - Truvia",
         "monsterDef": 952.8000000000001,
         "monsterImage": "HollowVenger",
         "enemyResists": {
@@ -7926,7 +8024,7 @@
           {
             "id": "69015301",
             "title": "Peak",
-            "desc": "· Agent DEF <color=#2BAD00>increases by 10%</color>. On hit, attacks ignore <color=#2BAD00>10%</color> of enemy <color=#FF5521>Fire DMG RES</color>.\n· After an <color=#FFFFFF>Armorer</color> specialty Agent triggers a critical hit, they restore <color=#2BAD00>300 Decibels</color>, and their Sharp DMG <color=#2BAD00>increases by 10%</color> for 15s. Repeated triggers reset the duration. This effect can trigger once every 15s."
+            "desc": "· When a <color=#FFFFFF>Defense</color> specialty Agent is in the squad, the whole squad's DEF <color=#2BAD00>increases by 10%</color>, and attacks ignore <color=#2BAD00>10%</color> of enemy <color=#FF5521>Fire DMG RES</color> on hit. This effect cannot stack.\n· After an <color=#FFFFFF>Armorer</color> specialty Agent triggers a critical hit, they restore <color=#2BAD00>300 Decibels</color>, and their Sharp DMG <color=#2BAD00>increases by 10%</color> for 15s. Repeated triggers reset the duration. The Decibel recovery effect can trigger once every 15s."
           },
           {
             "id": "69015302",

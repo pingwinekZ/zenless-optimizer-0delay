@@ -308,7 +308,7 @@
   "mindscapes": {
     "1": {
       "name": "Lucky Constitution",
-      "desc": "Yuzuha regains 30 Energy when she enters the battlefield. In Investigation Zone Mode, this effect can trigger at most once every 180s. Enemies in the <ct color=#FFFFFF>Sweet Scare</ct> state have their All-Attribute RES reduced by 10%. The Attribute Anomaly DMG and <ct color=#FFFFFF>Disorder</ct> DMG buff from her <ct color=#FFFFFF>Additional Ability</ct> is increased to 130% of its original value.",
+      "desc": "Yuzuha regains 30 Energy when she enters the battlefield. In Investigation Zone Mode, this effect can trigger at most once every 180s. Enemies in the <ct color=#FFFFFF>Sweet Scare</ct> state have their All-Attribute DMG RES reduced by 10%. The Attribute Anomaly DMG and <ct color=#FFFFFF>Disorder</ct> DMG buff from her <ct color=#FFFFFF>Additional Ability</ct> is increased to 130% of its original value.",
       "flavor": {
         "0": "\"Ugh, I'm done for!\"",
         "1": "\"Yuzuha, you failed too? ...Hold up, a 92?! Are you seriously telling me you guessed your way to that score? You're just showing off!\"",

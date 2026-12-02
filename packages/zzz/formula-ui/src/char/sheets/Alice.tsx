@@ -90,7 +90,7 @@ const sheet = createBaseSheet(key, {
           ns="char_Alice_gen"
           key18="mindscapes.4.desc"
           from="Alice ignores 10%"
-          to="Physical RES</ct>"
+          to="Physical DMG RES</ct>"
         />
       ),
       header: { icon: null, text: ch('m4_header') },

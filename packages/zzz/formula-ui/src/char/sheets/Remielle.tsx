@@ -187,7 +187,7 @@ const sheet = createBaseSheet(key, {
           ns="char_Remielle_gen"
           key18="mindscapes.1.desc"
           from="When Remielle triggers Luminize to deal DMG"
-          to="All-Attribute RES"
+          to="All-Attribute DMG RES"
         />
       ),
       fields: [

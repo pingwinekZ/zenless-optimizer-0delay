@@ -239,7 +239,7 @@ const sheet = createBaseSheet(key, {
             ns={ns}
             key18="mindscapes.1.desc"
             from="When Velina triggers <ct color=#FFFFFF>Vortex</ct>"
-            to="All-Attribute RES"
+            to="All-Attribute DMG RES"
           />
         ),
         metadata: cond.vortexAllResIgn,

@@ -55,8 +55,9 @@ const dm = {
     starglowThreshold: data_gen.coreParams[7][0],
     starglowCost: data_gen.coreParams[8][0],
     accentBeatMax: data_gen.coreParams[9][0],
-    accentBeatDef_: data_gen.coreParams[11][0],
-    maimEnergy: data_gen.coreParams[12][0],
+    accentBeatGranted: data_gen.coreParams[11][0],
+    accentBeatDef_: data_gen.coreParams[12][0],
+    maimEnergy: data_gen.coreParams[13][0],
   },
   ability: {
     decibels: data_gen.abilityParams[0],

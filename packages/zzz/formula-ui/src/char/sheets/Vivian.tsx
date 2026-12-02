@@ -148,7 +148,7 @@ const sheet = createBaseSheet(key, {
           ns="char_Vivian_gen"
           key18="potential.desc.6.1"
           from="Vivian's <ct color=#FFFFFF>Abloom</ct>"
-          to="25%"
+          to="15%"
         />
       ),
       fields: [
@@ -199,7 +199,7 @@ const sheet = createBaseSheet(key, {
         <GameDescSlice
           ns="char_Vivian_gen"
           key18="mindscapes.2.desc"
-          from="15% of the target's All-Attribute RES"
+          from="15% of the target's All-Attribute DMG RES"
           to="ignored"
         />
       ),

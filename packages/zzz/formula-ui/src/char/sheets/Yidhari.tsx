@@ -91,7 +91,7 @@ const sheet = createBaseSheet(key, {
           ns="char_Yidhari_gen"
           key18="mindscapes.1.desc"
           from="Yidhari's <ct color=#FFFFFF>Basic Attacks</ct> and <ct color=#FFFFFF>EX Special Attacks</ct> ignore"
-          to="Ice RES"
+          to="Ice DMG RES"
         />
       ),
       fields: [

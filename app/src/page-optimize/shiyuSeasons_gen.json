@@ -19,190 +19,260 @@
   {
     "id": 62001,
     "name": "Critical Node",
-    "beginTime": "2024-05-07 04:00:00",
-    "endTime": "2024-05-14 03:59:59",
+    "beginTime": "2024-07-04 04:00:00",
+    "endTime": "2024-08-01 03:59:59",
     "rooms": []
   },
   {
     "id": 62002,
     "name": "Critical Node",
-    "beginTime": "2024-05-14 04:00:00",
-    "endTime": "2024-05-21 03:59:59",
+    "beginTime": "2024-08-01 04:00:00",
+    "endTime": "2024-08-16 03:59:59",
     "rooms": []
   },
   {
     "id": 62003,
     "name": "Critical Node",
+    "beginTime": "2024-08-16 04:00:00",
+    "endTime": "2024-09-01 03:59:59",
     "rooms": []
   },
   {
     "id": 62004,
     "name": "Critical Node",
+    "beginTime": "2024-09-01 04:00:00",
+    "endTime": "2024-09-16 03:59:59",
     "rooms": []
   },
   {
     "id": 62005,
     "name": "Critical Node",
+    "beginTime": "2024-09-16 04:00:00",
+    "endTime": "2024-10-01 03:59:59",
     "rooms": []
   },
   {
     "id": 62006,
     "name": "Critical Node",
+    "beginTime": "2024-10-01 04:00:00",
+    "endTime": "2024-10-16 03:59:59",
     "rooms": []
   },
   {
     "id": 62007,
     "name": "Critical Node",
+    "beginTime": "2024-10-16 04:00:00",
+    "endTime": "2024-11-01 03:59:59",
     "rooms": []
   },
   {
     "id": 62008,
     "name": "Critical Node",
+    "beginTime": "2024-11-01 04:00:00",
+    "endTime": "2024-11-16 03:59:59",
     "rooms": []
   },
   {
     "id": 62009,
     "name": "Critical Node",
+    "beginTime": "2024-11-16 04:00:00",
+    "endTime": "2024-12-01 03:59:59",
     "rooms": []
   },
   {
     "id": 62010,
     "name": "Critical Node",
+    "beginTime": "2024-12-01 04:00:00",
+    "endTime": "2024-12-17 03:59:59",
     "rooms": []
   },
   {
     "id": 62011,
     "name": "Critical Node",
+    "beginTime": "2024-12-17 04:00:00",
+    "endTime": "2025-01-03 03:59:59",
     "rooms": []
   },
   {
     "id": 62012,
     "name": "Critical Node",
+    "beginTime": "2025-01-03 04:00:00",
+    "endTime": "2025-01-17 03:59:59",
     "rooms": []
   },
   {
     "id": 62013,
     "name": "Critical Node",
+    "beginTime": "2025-01-17 04:00:00",
+    "endTime": "2025-01-31 03:59:59",
     "rooms": []
   },
   {
     "id": 62014,
     "name": "Critical Node",
+    "beginTime": "2025-01-31 04:00:00",
+    "endTime": "2025-02-14 03:59:59",
     "rooms": []
   },
   {
     "id": 62015,
     "name": "Critical Node",
+    "beginTime": "2025-02-14 04:00:00",
+    "endTime": "2025-02-28 03:59:59",
     "rooms": []
   },
   {
     "id": 62016,
     "name": "Critical Node",
+    "beginTime": "2025-02-28 04:00:00",
+    "endTime": "2025-03-14 03:59:59",
     "rooms": []
   },
   {
     "id": 62017,
     "name": "Critical Node",
+    "beginTime": "2025-03-14 04:00:00",
+    "endTime": "2025-03-28 03:59:59",
     "rooms": []
   },
   {
     "id": 62018,
     "name": "Critical Node",
+    "beginTime": "2025-03-28 04:00:00",
+    "endTime": "2025-04-11 03:59:59",
     "rooms": []
   },
   {
     "id": 62019,
     "name": "Critical Node",
+    "beginTime": "2025-04-11 04:00:00",
+    "endTime": "2025-04-25 03:59:59",
     "rooms": []
   },
   {
     "id": 62020,
     "name": "Critical Node",
+    "beginTime": "2025-04-25 04:00:00",
+    "endTime": "2025-05-09 03:59:59",
     "rooms": []
   },
   {
     "id": 62021,
     "name": "Critical Node",
+    "beginTime": "2025-05-09 04:00:00",
+    "endTime": "2025-05-23 03:59:59",
     "rooms": []
   },
   {
     "id": 62022,
     "name": "Critical Node",
+    "beginTime": "2025-05-23 04:00:00",
+    "endTime": "2025-06-06 03:59:59",
     "rooms": []
   },
   {
     "id": 62023,
     "name": "Critical Node",
+    "beginTime": "2025-06-06 04:00:00",
+    "endTime": "2025-06-20 03:59:59",
     "rooms": []
   },
   {
     "id": 62024,
     "name": "Critical Node",
+    "beginTime": "2025-06-20 04:00:00",
+    "endTime": "2025-07-04 03:59:59",
     "rooms": []
   },
   {
     "id": 62025,
     "name": "Critical Node",
+    "beginTime": "2025-07-04 04:00:00",
+    "endTime": "2025-07-18 03:59:59",
     "rooms": []
   },
   {
     "id": 62026,
     "name": "Critical Node",
+    "beginTime": "2025-07-18 04:00:00",
+    "endTime": "2025-08-01 03:59:59",
     "rooms": []
   },
   {
     "id": 62027,
     "name": "Critical Node",
+    "beginTime": "2025-08-01 04:00:00",
+    "endTime": "2025-08-15 03:59:59",
     "rooms": []
   },
   {
     "id": 62028,
     "name": "Critical Node",
+    "beginTime": "2025-08-15 04:00:00",
+    "endTime": "2025-08-29 03:59:59",
     "rooms": []
   },
   {
     "id": 62029,
     "name": "Critical Node",
+    "beginTime": "2025-08-29 04:00:00",
+    "endTime": "2025-09-12 03:59:59",
     "rooms": []
   },
   {
     "id": 62030,
     "name": "Critical Node",
+    "beginTime": "2025-09-12 04:00:00",
+    "endTime": "2025-09-26 03:59:59",
     "rooms": []
   },
   {
     "id": 62031,
     "name": "Critical Node",
+    "beginTime": "2025-09-26 04:00:00",
+    "endTime": "2025-10-10 03:59:59",
     "rooms": []
   },
   {
     "id": 62032,
     "name": "Critical Node",
+    "beginTime": "2025-10-10 04:00:00",
+    "endTime": "2025-10-24 03:59:59",
     "rooms": []
   },
   {
     "id": 62033,
     "name": "Critical Node",
+    "beginTime": "2025-10-24 04:00:00",
+    "endTime": "2025-11-07 03:59:59",
     "rooms": []
   },
   {
     "id": 62034,
     "name": "Critical Node",
+    "beginTime": "2025-11-07 04:00:00",
+    "endTime": "2025-11-21 03:59:59",
     "rooms": []
   },
   {
     "id": 62035,
     "name": "Critical Node",
+    "beginTime": "2025-11-21 04:00:00",
+    "endTime": "2025-12-05 03:59:59",
     "rooms": []
   },
   {
     "id": 62036,
     "name": "Critical Node",
+    "beginTime": "2025-12-05 04:00:00",
+    "endTime": "2025-12-19 03:59:59",
     "rooms": []
   },
   {
     "id": 62037,
     "name": "Critical Node",
+    "beginTime": "2025-12-19 04:00:00",
+    "endTime": "2025-12-29 14:59:59",
     "rooms": []
   },
   {
@@ -420,7 +490,7 @@
         "buff": {
           "id": "62001401",
           "title": "Fleeting Glory",
-          "desc": "· While in <color=#FFFFFF>Ether Veil</color>, Agent ATK increases by 25% and CRIT DMG increases by 20%.\n· When Agents hit enemies, they ignore 10% of enemy <color=#F0D12B>Physical RES</color>."
+          "desc": "· While in <color=#FFFFFF>Ether Veil</color>, Agent ATK increases by 25% and CRIT DMG increases by 20%.\n· When Agents hit enemies, they ignore 10% of enemy <color=#F0D12B>Physical DMG RES</color>."
         }
       },
       {
@@ -604,7 +674,7 @@
         "buff": {
           "id": "62001401",
           "title": "Fleeting Glory",
-          "desc": "· While in <color=#FFFFFF>Ether Veil</color>, Agent ATK increases by 25% and CRIT DMG increases by 20%.\n· When Agents hit enemies, they ignore 10% of enemy <color=#F0D12B>Physical RES</color>."
+          "desc": "· While in <color=#FFFFFF>Ether Veil</color>, Agent ATK increases by 25% and CRIT DMG increases by 20%.\n· When Agents hit enemies, they ignore 10% of enemy <color=#F0D12B>Physical DMG RES</color>."
         }
       },
       {
@@ -752,7 +822,7 @@
         "buff": {
           "id": "62001433",
           "title": "Mecha Wings",
-          "desc": "· Agent <color=#FE437E>Ether DMG</color> increases by 20%. \n· While in <color=#FFFFFF>Ether Veil</color>, Agent ATK increases by 30%, and attacks ignore 10% of enemy <color=#FE437E>Ether RES</color>."
+          "desc": "· Agent <color=#FE437E>Ether DMG</color> increases by 20%. \n· While in <color=#FFFFFF>Ether Veil</color>, Agent ATK increases by 30%, and attacks ignore 10% of enemy <color=#FE437E>Ether DMG RES</color>."
         }
       }
     ]
@@ -971,7 +1041,7 @@
         "buff": {
           "id": "62001433",
           "title": "Mecha Wings",
-          "desc": "· Agent <color=#FE437E>Ether DMG</color> increases by 20%. \n· While in <color=#FFFFFF>Ether Veil</color>, Agent ATK increases by 30%, and attacks ignore 10% of enemy <color=#FE437E>Ether RES</color>."
+          "desc": "· Agent <color=#FE437E>Ether DMG</color> increases by 20%. \n· While in <color=#FFFFFF>Ether Veil</color>, Agent ATK increases by 30%, and attacks ignore 10% of enemy <color=#FE437E>Ether DMG RES</color>."
         }
       },
       {
@@ -1154,7 +1224,7 @@
         "buff": {
           "id": "62001481",
           "title": "Perpetual Frigidity",
-          "desc": "· Agent <color=#98EFF0>Ice DMG</color> increases by 10%, and Anomaly Proficiency increases by 40.\n· When an enemy is inflicted with an Attribute Anomaly, the whole squad's <color=#FFFFFF>Abloom</color> DMG increases by 30%, and <color=#FFFFFF>Abloom</color> DMG ignores 20% of enemy <color=#98EFF0>Ice RES</color> for 10s. Repeated triggers reset the duration."
+          "desc": "· Agent <color=#98EFF0>Ice DMG</color> increases by 10%, and Anomaly Proficiency increases by 40.\n· When an enemy is inflicted with an Attribute Anomaly, the whole squad's <color=#FFFFFF>Abloom</color> DMG increases by 30%, and <color=#FFFFFF>Abloom</color> DMG ignores 20% of enemy <color=#98EFF0>Ice DMG RES</color> for 10s. Repeated triggers reset the duration."
         }
       },
       {
@@ -1246,7 +1316,7 @@
         "buff": {
           "id": "62001491",
           "title": "Overwhelming Force",
-          "desc": "· Agent Sheer DMG increases by 35%, and their <color=#F0D12B>Physical DMG</color> increases by 10%.\n· Agent <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>EX Special Attack</color>, and <color=#FFFFFF>Ultimate</color> ignore 10% of enemy <color=#F0D12B>Physical RES</color> on hit."
+          "desc": "· Agent Sheer DMG increases by 35%, and their <color=#F0D12B>Physical DMG</color> increases by 10%.\n· Agent <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>EX Special Attack</color>, and <color=#FFFFFF>Ultimate</color> ignore 10% of enemy <color=#F0D12B>Physical DMG RES</color> on hit."
         }
       },
       {
@@ -1273,7 +1343,7 @@
         "buff": {
           "id": "62001481",
           "title": "Perpetual Frigidity",
-          "desc": "· Agent <color=#98EFF0>Ice DMG</color> increases by 10%, and Anomaly Proficiency increases by 40.\n· When an enemy is inflicted with an Attribute Anomaly, the whole squad's <color=#FFFFFF>Abloom</color> DMG increases by 30%, and <color=#FFFFFF>Abloom</color> DMG ignores 20% of enemy <color=#98EFF0>Ice RES</color> for 10s. Repeated triggers reset the duration."
+          "desc": "· Agent <color=#98EFF0>Ice DMG</color> increases by 10%, and Anomaly Proficiency increases by 40.\n· When an enemy is inflicted with an Attribute Anomaly, the whole squad's <color=#FFFFFF>Abloom</color> DMG increases by 30%, and <color=#FFFFFF>Abloom</color> DMG ignores 20% of enemy <color=#98EFF0>Ice DMG RES</color> for 10s. Repeated triggers reset the duration."
         }
       },
       {
@@ -1365,7 +1435,7 @@
         "buff": {
           "id": "62001491",
           "title": "Overwhelming Force",
-          "desc": "· Agent Sheer DMG increases by 35%, and their <color=#F0D12B>Physical DMG</color> increases by 10%.\n· Agent <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>EX Special Attack</color>, and <color=#FFFFFF>Ultimate</color> ignore 10% of enemy <color=#F0D12B>Physical RES</color> on hit."
+          "desc": "· Agent Sheer DMG increases by 35%, and their <color=#F0D12B>Physical DMG</color> increases by 10%.\n· Agent <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>EX Special Attack</color>, and <color=#FFFFFF>Ultimate</color> ignore 10% of enemy <color=#F0D12B>Physical DMG RES</color> on hit."
         }
       },
       {
@@ -1520,7 +1590,7 @@
         "buff": {
           "id": "62001521",
           "title": "Glacial Gale",
-          "desc": "· Agent <color=#A6C5FD>Wind DMG</color> and <color=#98EFF0>Ice DMG</color> increase by 10%.\n· When hitting an enemy afflicted with an <color=#FFFFFF>Attribute Anomaly</color>, DMG increases by 15%, and 10% of the enemy's All-Attribute RES is ignored."
+          "desc": "· Agent <color=#A6C5FD>Wind DMG</color> and <color=#98EFF0>Ice DMG</color> increase by 10%.\n· When hitting an enemy afflicted with an <color=#FFFFFF>Attribute Anomaly</color>, DMG increases by 15%, and 10% of the enemy's All-Attribute DMG RES is ignored."
         }
       },
       {
@@ -1640,7 +1710,7 @@
         "buff": {
           "id": "62001532",
           "title": "Chain Circuit",
-          "desc": "· Agent's Anomaly Proficiency increases by 20 points, and Attribute Anomaly DMG increases by 15%.\n· When there are 1/2 Agents with the <color=#FFFFFF>Anomaly</color> specialty in the squad, Attribute Anomaly DMG dealt to enemies ignores 5%/15% of their All-Attribute RES."
+          "desc": "· Agent's Anomaly Proficiency increases by 20 points, and Attribute Anomaly DMG increases by 15%.\n· When there are 1/2 Agents with the <color=#FFFFFF>Anomaly</color> specialty in the squad, Attribute Anomaly DMG dealt to enemies ignores 5%/15% of their All-Attribute DMG RES."
         }
       },
       {
@@ -1823,7 +1893,7 @@
         "buff": {
           "id": "62001552",
           "title": "Treacherous Domain",
-          "desc": "· Agent <color=#FE437E>Ether DMG</color> increases by 20%.\n· When Agents inflict an <color=#FFFFFF>Attribute Anomaly</color> on enemies, their DEF is reduced by 15%, and All-Attribute RES is reduced by 15% for 10s. Repeated triggers reset the duration."
+          "desc": "· Agent <color=#FE437E>Ether DMG</color> increases by 20%.\n· When Agents inflict an <color=#FFFFFF>Attribute Anomaly</color> on enemies, their DEF is reduced by 15%, and All-Attribute DMG RES is reduced by 15% for 10s. Repeated triggers reset the duration."
         }
       },
       {
@@ -1848,7 +1918,7 @@
         "buff": {
           "id": "62001553",
           "title": "Biting Cold",
-          "desc": "· When an Agent with <color=#FFFFFF>Attack</color> specialty lands <color=#FFFFFF>Basic Attack</color>, it ignores 30% of enemy <color=#98EFF0>Ice RES</color>. \n· After an Agent with <color=#FFFFFF>Attack</color> specialty uses a <color=#FFFFFF>Chain Attack</color> or <color=#FFFFFF>EX Special Attack</color>, their <color=#98EFF0>Ice DMG</color> increases by 20% and CRIT DMG increases by 40% for 15s. Repeated triggers reset the duration."
+          "desc": "· When an Agent with <color=#FFFFFF>Attack</color> specialty lands <color=#FFFFFF>Basic Attack</color>, it ignores 30% of enemy <color=#98EFF0>Ice DMG RES</color>. \n· After an Agent with <color=#FFFFFF>Attack</color> specialty uses a <color=#FFFFFF>Chain Attack</color> or <color=#FFFFFF>EX Special Attack</color>, their <color=#98EFF0>Ice DMG</color> increases by 20% and CRIT DMG increases by 40% for 15s. Repeated triggers reset the duration."
         }
       }
     ]
@@ -1937,7 +2007,7 @@
         "buff": {
           "id": "62001562",
           "title": "Lightning Piercer",
-          "desc": "· Agent DEF increases by 15%, and attacks against enemies ignore 20% of their <color=#2EB6FF>Electric RES</color>. \n· After an Agent uses <color=#FFFFFF>EX Special Attack</color>, their CRIT Rate increases by 5% and CRIT DMG increases by 20% for 15s. Repeated triggers reset the duration."
+          "desc": "· Agent DEF increases by 15%, and attacks against enemies ignore 20% of their <color=#2EB6FF>Electric DMG RES</color>. \n· After an Agent uses <color=#FFFFFF>EX Special Attack</color>, their CRIT Rate increases by 5% and CRIT DMG increases by 20% for 15s. Repeated triggers reset the duration."
         }
       }
     ]
@@ -2156,7 +2226,7 @@
         "buff": {
           "id": "62001591",
           "title": "Master of Wind & Lightning",
-          "desc": "· Agent Sharp DMG increases by 20%. After defeating normal enemies, Agents with the <color=#FFFFFF>Stun</color> specialty restore 15 Energy.\n· When Agents' <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>Special Attack</color>, and <color=#FFFFFF>Ultimate</color> hit enemies, PEN Ratio increases by 10%. If the enemy is Stunned, ignore 15% of their <color=#2EB6FF>Electric RES</color>."
+          "desc": "· Agent Sharp DMG increases by 20%. After defeating normal enemies, Agents with the <color=#FFFFFF>Stun</color> specialty restore 15 Energy.\n· When Agents' <color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>Special Attack</color>, and <color=#FFFFFF>Ultimate</color> hit enemies, PEN Ratio increases by 10%. If the enemy is Stunned, ignore 15% of their <color=#2EB6FF>Electric DMG RES</color>."
         }
       },
       {
@@ -2213,7 +2283,7 @@
         "buff": {
           "id": "62001593",
           "title": "Fleeting Blaze",
-          "desc": "· Agent <color=#FF5521>Fire DMG</color> and <color=#FE437E>Ether DMG</color> increase by 15%, and Sheer DMG increases by 15%.\n· Agent <color=#FFFFFF>Ultimate</color> DMG increases by 30%. When an Ultimate attack hits an enemy, it ignores 10% of the target's All-Attribute RES."
+          "desc": "· Agent <color=#FF5521>Fire DMG</color> and <color=#FE437E>Ether DMG</color> increase by 15%, and Sheer DMG increases by 15%.\n· Agent <color=#FFFFFF>Ultimate</color> DMG increases by 30%. When an Ultimate attack hits an enemy, it ignores 10% of the target's All-Attribute DMG RES."
         }
       }
     ]
@@ -2340,7 +2410,7 @@
         "buff": {
           "id": "62001611",
           "title": "Tempest Flames",
-          "desc": "· <color=#FFFFFF>Attack</color> specialty Agents' ATK increases by 35%, and <color=#A6C5FD>Wind DMG</color> increases by 20%.\n· When an Agent's <color=#FFFFFF>Ultimate</color> hits an enemy, the enemy's <color=#A6C5FD>Wind RES</color> reduces by 15% for 30s; repeated triggers reset the duration."
+          "desc": "· <color=#FFFFFF>Attack</color> specialty Agents' ATK increases by 35%, and <color=#A6C5FD>Wind DMG</color> increases by 20%.\n· When an Agent's <color=#FFFFFF>Ultimate</color> hits an enemy, the enemy's <color=#A6C5FD>Wind DMG RES</color> reduces by 15% for 30s; repeated triggers reset the duration."
         }
       },
       {
@@ -2368,7 +2438,7 @@
         "buff": {
           "id": "62001612",
           "title": "Blazing Nightfire",
-          "desc": "· Agents with the <color=#FFFFFF>Anomaly</color> specialty that deal <color=#FFFFFF>Attribute Anomaly</color> DMG and trigger a CRIT increase the whole squad's ATK by 10% and Attribute Anomaly DMG by 20% for 15s; repeated triggers reset the duration.\n· When an Agent inflicts an enemy with <color=#FF5521>Fire Anomaly</color>, the target's <color=#FF5521>Fire RES</color> is reduced by 10% for 15s; repeated triggers reset the duration."
+          "desc": "· Agents with the <color=#FFFFFF>Anomaly</color> specialty that deal <color=#FFFFFF>Attribute Anomaly</color> DMG and trigger a CRIT increase the whole squad's ATK by 10% and Attribute Anomaly DMG by 20% for 15s; repeated triggers reset the duration.\n· When an Agent inflicts an enemy with <color=#FF5521>Fire Anomaly</color>, the target's <color=#FF5521>Fire DMG RES</color> is reduced by 10% for 15s; repeated triggers reset the duration."
         }
       },
       {
@@ -2432,7 +2502,7 @@
         "buff": {
           "id": "62001621",
           "title": "Rending Gale",
-          "desc": "· <color=#FFFFFF>Attack</color> specialty Agents' <color=#A6C5FD>Wind DMG</color> increases by 30% and CRIT DMG increases by 40%.\n· After an Agent uses <color=#FFFFFF>EX Special Attack</color>, attacks ignore 20% of the enemy's <color=#A6C5FD>Wind RES</color> on hit for 15s; repeated triggers reset the duration."
+          "desc": "· <color=#FFFFFF>Attack</color> specialty Agents' <color=#A6C5FD>Wind DMG</color> increases by 30% and CRIT DMG increases by 40%.\n· After an Agent uses <color=#FFFFFF>EX Special Attack</color>, attacks ignore 20% of the enemy's <color=#A6C5FD>Wind DMG RES</color> on hit for 15s; repeated triggers reset the duration."
         }
       },
       {
@@ -2440,27 +2510,27 @@
         "name": "Room 2",
         "monsterLevel": 70,
         "enemyResists": {
-          "physical": 40
+          "ether": 40
         },
         "enemyWeak": {
           "fire": 20,
           "electric": 20
         },
         "bigMonster": {
-          "id": "30051",
-          "name": "Doppelganger - Starlight - Billy",
+          "id": "30036",
+          "name": "Miasmic - Terror Raptor",
           "image": "MiasmaTerrorBird",
           "stats": {
-            "Hp": 59088468.599999994,
+            "Hp": 44977634.1,
             "Attack": 3521.454545454546,
             "Defence": 952.8000000000001,
-            "Stun": 19540.25
+            "Stun": 14327.95
           }
         },
         "buff": {
           "id": "62001622",
           "title": "Thunderfire Starburn",
-          "desc": "· <color=#FFFFFF>Armorer</color> specialty Agents' DEF increases by 15%, and Sharp DMG increases by 15%.\n· When an Agent's attack hits an enemy, it ignores 10% of the enemy's <color=#FF5521>Fire RES</color> and <color=#2EB6FF>Electric RES</color>."
+          "desc": "· <color=#FFFFFF>Armorer</color> specialty Agents' DEF increases by 15%, and Sharp DMG increases by 15%.\n· When an Agent's attack hits an enemy, it ignores 10% of the enemy's <color=#FF5521>Fire DMG RES</color> and <color=#2EB6FF>Electric DMG RES</color>."
         }
       },
       {
@@ -2488,7 +2558,99 @@
         "buff": {
           "id": "62001623",
           "title": "Spirit Realm Wallbreaker",
-          "desc": "· Agents' Anomaly Proficiency increases by 30. After Stunning an enemy, their Stun recovery rate decreases by 10% for 15s; repeated triggers reset the duration.\n· While in <color=#FFFFFF>Ether Veil</color>, Agent ATK increases by 15%, and attacks ignore 20% of the enemy's <color=#FE437E>Ether RES</color>."
+          "desc": "· Agents' Anomaly Proficiency increases by 30. After Stunning an enemy, their Stun recovery rate decreases by 10% for 15s; repeated triggers reset the duration.\n· While in <color=#FFFFFF>Ether Veil</color>, Agent ATK increases by 15%, and attacks ignore 20% of the enemy's <color=#FE437E>Ether DMG RES</color>."
+        }
+      }
+    ]
+  },
+  {
+    "id": 62063,
+    "name": "Critical Node",
+    "beginTime": "2026-12-11 04:00:00",
+    "endTime": "2026-12-25 03:59:59",
+    "rooms": [
+      {
+        "id": "62063051",
+        "name": "Room 1",
+        "monsterLevel": 70,
+        "enemyResists": {
+          "ice": 40
+        },
+        "enemyWeak": {
+          "fire": 20,
+          "electric": 20
+        },
+        "bigMonster": {
+          "id": "30056",
+          "name": "Metamorphosed - Tepes",
+          "image": "EvolvedTepes",
+          "stats": {
+            "Hp": 51698070.9,
+            "Attack": 3521.454545454546,
+            "Defence": 952.8000000000001,
+            "Stun": 17585.05
+          }
+        },
+        "buff": {
+          "id": "62001631",
+          "title": "Molten Edge Inferno",
+          "desc": "· Agent DEF increases by 15%, and Sharp DMG increases by 20%.\n· When an <color=#FFFFFF>Armorer</color> specialty Agent's attack hits an enemy, it ignores 20% of the enemy's <color=#FF5521>Fire DMG RES</color>. After <color=#FFFFFF>Defensive Assist</color> hits an enemy, it also builds up 5% Daze on the target."
+        }
+      },
+      {
+        "id": "62063052",
+        "name": "Room 2",
+        "monsterLevel": 70,
+        "enemyResists": {
+          "ice": 40
+        },
+        "enemyWeak": {
+          "fire": 20,
+          "ether": 20
+        },
+        "bigMonster": {
+          "id": "930169",
+          "name": "Miasma Ravager - Avarus",
+          "image": "Avarus",
+          "stats": {
+            "Hp": 65369339.64,
+            "Attack": 3179.0909090909095,
+            "Defence": 952.8000000000001,
+            "Stun": 15486.5
+          }
+        },
+        "buff": {
+          "id": "62001632",
+          "title": "Burning Embers Chain",
+          "desc": "· <color=#FFFFFF>Anomaly</color> specialty Agents' <color=#FF5521>Fire Anomaly Buildup Rate</color> increases by 10%, and <color=#FF5521>Fire Anomaly DMG</color> dealt increases by 10%.\n· When an Agent deals <color=#FFFFFF>Attribute Anomaly</color> DMG and triggers a critical hit, the whole squad recovers 20 Energy and their Anomaly Proficiency increases by 60 for 20s. This effect can trigger once every 20s."
+        }
+      },
+      {
+        "id": "62063053",
+        "name": "Room 3",
+        "monsterLevel": 70,
+        "enemyResists": {
+          "ether": 40
+        },
+        "enemyWeak": {
+          "ice": 20,
+          "wind": 20
+        },
+        "bigMonster": {
+          "id": "30048",
+          "name": "Airspace Sentinel",
+          "image": "Sentinel",
+          "stats": {
+            "Hp": 52724088,
+            "Attack": 3179.0909090909095,
+            "Defence": 952.8000000000001,
+            "Stun": 21119.45
+          }
+        },
+        "buff": {
+          "id": "62001633",
+          "title": "Gale-Riding Breakthrough",
+          "desc": "· <color=#FFFFFF>Attack</color> specialty Agents' <color=#A6C5FD>Wind DMG</color> increases by 30%, and their ATK increases by 10%.\n· After an Agent uses <color=#FFFFFF>EX Special Attack</color>, attacks ignore 20% of the enemy's <color=#A6C5FD>Wind DMG RES</color> on hit, and <color=#FFFFFF>Basic Attack</color> DMG increases by 40%, lasting 15s. Repeated triggers reset the duration."
         }
       }
     ]
@@ -2586,6 +2748,98 @@
     ]
   },
   {
+    "id": 62064,
+    "name": "Critical Node",
+    "beginTime": "2026-12-25 04:00:00",
+    "endTime": "2027-01-08 03:59:59",
+    "rooms": [
+      {
+        "id": "62064051",
+        "name": "Room 1",
+        "monsterLevel": 70,
+        "enemyResists": {
+          "fire": 40
+        },
+        "enemyWeak": {
+          "ether": 20,
+          "physical": 20
+        },
+        "bigMonster": {
+          "id": "30015",
+          "name": "Mirage Archer Unit",
+          "image": "ObsoleteAndroid",
+          "stats": {
+            "Hp": 57658293,
+            "Attack": 3521.454545454546,
+            "Defence": 952.8000000000001,
+            "Stun": 18236
+          }
+        },
+        "buff": {
+          "id": "62001641",
+          "title": "Thunder Smite Chaos",
+          "desc": "· <color=#FFFFFF>Anomaly</color> specialty Agents' ATK increases by 15%.\n· When an Agent inflicts an enemy with <color=#2EB6FF>Electric Attribute Anomaly</color>, the whole squad's <color=#FFFFFF>Disorder</color> DMG increases by 40% and their Anomaly Proficiency increases by 40 for 15s. Repeated triggers reset the duration."
+        }
+      },
+      {
+        "id": "62064052",
+        "name": "Room 2",
+        "monsterLevel": 70,
+        "enemyResists": {
+          "ice": 40
+        },
+        "enemyWeak": {
+          "fire": 20,
+          "electric": 20
+        },
+        "bigMonster": {
+          "id": "30056",
+          "name": "Metamorphosed - Tepes",
+          "image": "EvolvedTepes",
+          "stats": {
+            "Hp": 51698070.9,
+            "Attack": 3521.454545454546,
+            "Defence": 952.8000000000001,
+            "Stun": 17585.05
+          }
+        },
+        "buff": {
+          "id": "62001642",
+          "title": "Fiery Purgatory",
+          "desc": "· Agent <color=#FF5521>Fire DMG</color> increases by 30%.\n· After an <color=#FFFFFF>Armorer</color> specialty Agent uses <color=#FFFFFF>EX Special Attack</color>, their DEF increases by 10%, Sharp DMG increases by 20%, and Daze dealt by the whole squad increases by 20% for 15s. Repeated triggers reset the duration."
+        }
+      },
+      {
+        "id": "62064053",
+        "name": "Room 3",
+        "monsterLevel": 70,
+        "enemyResists": {
+          "electric": 40
+        },
+        "enemyWeak": {
+          "ether": 20,
+          "wind": 20
+        },
+        "bigMonster": {
+          "id": "930178",
+          "name": "Miasmic - Thracian",
+          "image": "MiasmaThracian",
+          "stats": {
+            "Hp": 59356948.85999999,
+            "Attack": 3521.454545454546,
+            "Defence": 952.8000000000001,
+            "Stun": 14327.95
+          }
+        },
+        "buff": {
+          "id": "62001643",
+          "title": "Extinction and Rebirth",
+          "desc": "· Agent Max HP increases by 15%, and Sheer DMG increases by 30%.\n· After a <color=#FFFFFF>Rupture</color> specialty Agent uses <color=#FFFFFF>Ultimate</color>, CRIT DMG increases by 30% for 20s. Repeated triggers reset the duration."
+        }
+      }
+    ]
+  },
+  {
     "id": 620641,
     "name": "Critical Node",
     "beginTime": "2026-10-21 04:00:00",
@@ -2673,6 +2927,98 @@
           "id": "62001643",
           "title": "Extinction and Rebirth",
           "desc": "· Agent Max HP increases by 15%, and Sheer DMG increases by 30%.\n· After a <color=#FFFFFF>Rupture</color> specialty Agent uses <color=#FFFFFF>Ultimate</color>, CRIT DMG increases by 30% for 20s. Repeated triggers reset the duration."
+        }
+      }
+    ]
+  },
+  {
+    "id": 62065,
+    "name": "Critical Node",
+    "beginTime": "2027-01-08 04:00:00",
+    "endTime": "2027-01-22 03:59:59",
+    "rooms": [
+      {
+        "id": "62065051",
+        "name": "Room 1",
+        "monsterLevel": 70,
+        "enemyResists": {
+          "ice": 40
+        },
+        "enemyWeak": {
+          "fire": 20,
+          "electric": 20
+        },
+        "bigMonster": {
+          "id": "30056",
+          "name": "Metamorphosed - Tepes",
+          "image": "EvolvedTepes",
+          "stats": {
+            "Hp": 51698070.9,
+            "Attack": 3521.454545454546,
+            "Defence": 952.8000000000001,
+            "Stun": 17585.05
+          }
+        },
+        "buff": {
+          "id": "62001651",
+          "title": "Straight Breach",
+          "desc": "· Agent DEF increases by 20%, and Sharp DMG increases by 10%.\n· When an <color=#FFFFFF>Armorer</color> specialty Agent hits an enemy, the attack ignores 15% of the enemy's All-Attribute DMG RES and 15% of their <color=#FF5521>Fire DMG RES</color>. After <color=#FFFFFF>Defensive Assist</color> hits an enemy, it also builds up 5% Daze on the target."
+        }
+      },
+      {
+        "id": "62065052",
+        "name": "Room 2",
+        "monsterLevel": 70,
+        "enemyResists": {
+          "physical": 40
+        },
+        "enemyWeak": {
+          "electric": 20,
+          "wind": 20
+        },
+        "bigMonster": {
+          "id": "30055",
+          "name": "Conqueror",
+          "image": "HACMecha",
+          "stats": {
+            "Hp": 66519877.22999999,
+            "Attack": 2469.909090909091,
+            "Defence": 952.8000000000001,
+            "Stun": 17585.05
+          }
+        },
+        "buff": {
+          "id": "62001652",
+          "title": "Illusory Radiance",
+          "desc": "· <color=#FFFFFF>Anomaly</color> specialty Agents' ATK increases by 10% and their Anomaly Proficiency increases by 30.\n· When an Agent inflicts <color=#2EB6FF>Electric Attribute Anomaly</color> on an enemy, the whole squad's Anomaly Buildup Rate increases by 10% and their <color=#FFFFFF>Disorder</color> DMG increases by 25% for 15s. Repeated triggers reset the duration."
+        }
+      },
+      {
+        "id": "62065053",
+        "name": "Room 3",
+        "monsterLevel": 70,
+        "enemyResists": {
+          "ice": 40
+        },
+        "enemyWeak": {
+          "electric": 20,
+          "wind": 20
+        },
+        "bigMonster": {
+          "id": "30050",
+          "name": "Metamorphosed - Scorpse",
+          "image": "WingedChelonethid",
+          "stats": {
+            "Hp": 44202319.245,
+            "Attack": 3521.454545454546,
+            "Defence": 952.8000000000001,
+            "Stun": 19540.25
+          }
+        },
+        "buff": {
+          "id": "62001653",
+          "title": "Windsweep",
+          "desc": "· When an <color=#FFFFFF>Assist</color> specialty Agent uses <color=#FFFFFF>EX Special Attack</color>, the whole squad's ATK increases by 20% for 15s. Repeated triggers reset the duration.\n· <color=#A6C5FD>Wind DMG</color> dealt by the whole squad increases by 30%, and attacks ignore 20% of enemy <color=#A6C5FD>Wind DMG RES</color> on hit."
         }
       }
     ]

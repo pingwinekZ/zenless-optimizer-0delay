@@ -248,7 +248,7 @@ const sheet = createBaseSheet(key, {
           ns={ns}
           key18="mindscapes.6.desc"
           from="The DMG dealt by attacks ignores"
-          to="Wind RES"
+          to="Wind DMG RES"
         />
       ),
       fields: [fieldForBuff(buff.m6_wind_resIgn_)],

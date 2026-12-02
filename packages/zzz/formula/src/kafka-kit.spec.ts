@@ -196,9 +196,9 @@ describe('Kafka kit', () => {
     expect(formulaValue(m6, recitative)).toBeGreaterThan(
       formulaValue(m5, recitative)
     )
-    expect(dm.m6.defIgn_).toBeCloseTo(0.12, 6)
+    expect(dm.m6.defIgn_).toBeCloseTo(0.3, 6)
     expect(formulaValue(m6, aria)).toBeCloseTo(formulaValue(m5, aria), 6)
-    // Both display rows report the 12% DEF ignore, and only at M6.
+    // Both display rows report the 30% DEF ignore, and only at M6.
     expect(formulaValue(m6, buffs.Kafka.m6_defIgn_exSpecial_.tag)).toBeCloseTo(
       dm.m6.defIgn_,
       6

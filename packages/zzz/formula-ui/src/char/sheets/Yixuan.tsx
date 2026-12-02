@@ -169,7 +169,7 @@ const sheet = createBaseSheet(key, {
           ns="char_Yixuan_gen"
           key18="mindscapes.2.desc"
           from="When an"
-          to="Ether RES"
+          to="Ether DMG RES"
         />
       ),
       fields: [

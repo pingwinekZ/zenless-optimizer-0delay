@@ -183,7 +183,7 @@
     },
     "2": {
       "name": "Atomic Smash",
-      "desc": "When Corin's <ct color=#FFFFFF>EX Special Attack</ct>, <ct color=#FFFFFF>Chain Attack</ct> or <ct color=#FFFFFF>Ultimate</ct> hits an enemy, the target's <ct color=#F0D12B>Physical RES</ct> is reduced by 0.5%, stacking up to 20 times and lasting 5s. The duration of each stack is calculated separately.",
+      "desc": "When Corin's <ct color=#FFFFFF>EX Special Attack</ct>, <ct color=#FFFFFF>Chain Attack</ct> or <ct color=#FFFFFF>Ultimate</ct> hits an enemy, the target's <ct color=#F0D12B>Physical DMG RES</ct> is reduced by 0.5%, stacking up to 20 times and lasting 5s. The duration of each stack is calculated separately.",
       "flavor": {
         "0": "\"Sorry, Mr. or Ms. Ethereal!\"",
         "1": "\"But I've got work to do... I really am sorry!\"",

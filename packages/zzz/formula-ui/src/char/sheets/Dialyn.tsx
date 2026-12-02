@@ -136,7 +136,7 @@ const sheet = createBaseSheet(key, {
             ns="char_Dialyn_gen"
             key18="mindscapes.1.desc"
             from="While the <ct color=#FFFFFF>Overwhelmingly Positive</ct> effect is active"
-            to="All-Attribute RES"
+            to="All-Attribute DMG RES"
           />
         ),
         metadata: cond.overwhelmingly_positive_resIgn,

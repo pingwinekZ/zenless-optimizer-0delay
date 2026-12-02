@@ -67,7 +67,7 @@ const sheet = createBaseSheet(key, {
           ns="char_OrphieMagus_gen"
           key18="mindscapes.1.desc"
           from="Orphie & Magus' Special Attack: Corrosive Flash"
-          to="Fire RES</ct>"
+          to="Fire DMG RES</ct>"
           toExact
         />
       ),

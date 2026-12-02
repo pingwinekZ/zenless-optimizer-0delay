@@ -801,7 +801,7 @@ describe('Disc sheets test', () => {
     expect(calcAt(3).compute(char.final.anomProf).val).toBeCloseTo(
       baseProf + 3 * 48
     )
-    // Phase 5: 48% DMG and 24% Disorder DMG only at 3 stacks
+    // Phase 5: 56% DMG and 24% Disorder DMG only at 3 stacks
     expect(
       calcAt(2).compute(char.final.common_dmg_).val -
         base.compute(char.final.common_dmg_).val
@@ -809,7 +809,7 @@ describe('Disc sheets test', () => {
     expect(
       calcAt(3).compute(char.final.common_dmg_).val -
         base.compute(char.final.common_dmg_).val
-    ).toBeCloseTo(0.48)
+    ).toBeCloseTo(0.56)
     expect(calcAt(2).compute(char.combat.buff_.disorder[0]).val).toBeCloseTo(0)
     expect(calcAt(3).compute(char.combat.buff_.disorder[0]).val).toBeCloseTo(
       0.24

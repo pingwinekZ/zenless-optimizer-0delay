@@ -52,7 +52,7 @@ function M2SkillDescription() {
       ns={ns}
       key18="mindscapes.2.desc"
       from="While Claret is in the Crimson Inscription state"
-      to="Electric RES"
+      to="Electric DMG RES"
     />
   )
 }

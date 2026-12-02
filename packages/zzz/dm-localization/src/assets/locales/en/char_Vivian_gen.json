@@ -300,7 +300,7 @@
     },
     "2": {
       "name": "\"Stormy Night, Stormy Night\"",
-      "desc": "Vivian's <ct color=#FE437E>Ether Anomaly Buildup Rate</ct> increases by 25%. The benefits of <ct color=#FFFFFF>Abloom</ct> from Anomaly Proficiency are raised to 130% of the original value, and 15% of the target's All-Attribute RES is ignored.",
+      "desc": "Vivian's <ct color=#FE437E>Ether Anomaly Buildup Rate</ct> increases by 25%. The benefits of <ct color=#FFFFFF>Abloom</ct> from Anomaly Proficiency are raised to 130% of the original value, and 15% of the target's All-Attribute DMG RES is ignored.",
       "flavor": {
         "0": "\"If I had never seen the sun, I could have endured the darkness.\"",
         "1": "The word \"savior\" feels too heavy, and \"good person\" seems too light.",
@@ -356,24 +356,24 @@
       "",
       "",
       {
-        "0": "<ct color=#FFFFFF>Basic Attack: Featherbloom</ct>'s Anomaly Buildup Rate increases by <ct color=#2BAD00>11%</ct>. Each time <ct color=#FFFFFF>Basic Attack: Featherbloom</ct> is used, damage dealt by the whole squad increases by <ct color=#2BAD00>8%</ct>, and Vivian's Anomaly Mastery increases by <ct color=#2BAD00>2</ct>, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.",
-        "1": "Vivian's <ct color=#FFFFFF>Abloom</ct> DMG increases by <ct color=#2BAD00>20%</ct>. The whole squad's <ct color=#FFFFFF>Disorder</ct> DMG increases by <ct color=#2BAD00>25%</ct>."
+        "0": "<ct color=#FFFFFF>Basic Attack: Featherbloom</ct>'s Anomaly Buildup Rate increases by <ct color=#2BAD00>11%</ct>. Each time <ct color=#FFFFFF>Basic Attack: Featherbloom</ct> is used, damage dealt by the whole squad increases by 7%, and Vivian's Anomaly Mastery increases by <ct color=#2BAD00>2</ct>, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.",
+        "1": "Vivian's <ct color=#FFFFFF>Abloom</ct> DMG ratio increases by <ct color=#2BAD00>20%</ct>. The whole squad's <ct color=#FFFFFF>Disorder</ct> DMG increases by 15%."
       },
       {
-        "0": "<ct color=#FFFFFF>Basic Attack: Featherbloom</ct>'s Anomaly Buildup Rate increases by <ct color=#2BAD00>17%</ct>. Each time <ct color=#FFFFFF>Basic Attack: Featherbloom</ct> is used, damage dealt by the whole squad increases by <ct color=#2BAD00>8%</ct>, and Vivian's Anomaly Mastery increases by <ct color=#2BAD00>3</ct>, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.",
-        "1": "Vivian's <ct color=#FFFFFF>Abloom</ct> DMG increases by <ct color=#2BAD00>31%</ct>. The whole squad's <ct color=#FFFFFF>Disorder</ct> DMG increases by <ct color=#2BAD00>25%</ct>."
+        "0": "<ct color=#FFFFFF>Basic Attack: Featherbloom</ct>'s Anomaly Buildup Rate increases by <ct color=#2BAD00>17%</ct>. Each time <ct color=#FFFFFF>Basic Attack: Featherbloom</ct> is used, damage dealt by the whole squad increases by 7%, and Vivian's Anomaly Mastery increases by <ct color=#2BAD00>3</ct>, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.",
+        "1": "Vivian's <ct color=#FFFFFF>Abloom</ct> DMG ratio increases by <ct color=#2BAD00>31%</ct>. The whole squad's <ct color=#FFFFFF>Disorder</ct> DMG increases by 15%."
       },
       {
-        "0": "<ct color=#FFFFFF>Basic Attack: Featherbloom</ct>'s Anomaly Buildup Rate increases by <ct color=#2BAD00>23%</ct>. Each time <ct color=#FFFFFF>Basic Attack: Featherbloom</ct> is used, damage dealt by the whole squad increases by <ct color=#2BAD00>8%</ct>, and Vivian's Anomaly Mastery increases by <ct color=#2BAD00>4</ct>, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.",
-        "1": "Vivian's <ct color=#FFFFFF>Abloom</ct> DMG increases by <ct color=#2BAD00>42%</ct>. The whole squad's <ct color=#FFFFFF>Disorder</ct> DMG increases by <ct color=#2BAD00>25%</ct>."
+        "0": "<ct color=#FFFFFF>Basic Attack: Featherbloom</ct>'s Anomaly Buildup Rate increases by <ct color=#2BAD00>23%</ct>. Each time <ct color=#FFFFFF>Basic Attack: Featherbloom</ct> is used, damage dealt by the whole squad increases by 7%, and Vivian's Anomaly Mastery increases by <ct color=#2BAD00>4</ct>, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.",
+        "1": "Vivian's <ct color=#FFFFFF>Abloom</ct> DMG ratio increases by <ct color=#2BAD00>42%</ct>. The whole squad's <ct color=#FFFFFF>Disorder</ct> DMG increases by 15%."
       },
       {
-        "0": "<ct color=#FFFFFF>Basic Attack: Featherbloom</ct>'s Anomaly Buildup Rate increases by <ct color=#2BAD00>29%</ct>. Each time <ct color=#FFFFFF>Basic Attack: Featherbloom</ct> is used, damage dealt by the whole squad increases by <ct color=#2BAD00>8%</ct>, and Vivian's Anomaly Mastery increases by <ct color=#2BAD00>5</ct>, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.",
-        "1": "Vivian's <ct color=#FFFFFF>Abloom</ct> DMG increases by <ct color=#2BAD00>53%</ct>. The whole squad's <ct color=#FFFFFF>Disorder</ct> DMG increases by <ct color=#2BAD00>25%</ct>."
+        "0": "<ct color=#FFFFFF>Basic Attack: Featherbloom</ct>'s Anomaly Buildup Rate increases by <ct color=#2BAD00>29%</ct>. Each time <ct color=#FFFFFF>Basic Attack: Featherbloom</ct> is used, damage dealt by the whole squad increases by 7%, and Vivian's Anomaly Mastery increases by <ct color=#2BAD00>5</ct>, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.",
+        "1": "Vivian's <ct color=#FFFFFF>Abloom</ct> DMG ratio increases by <ct color=#2BAD00>53%</ct>. The whole squad's <ct color=#FFFFFF>Disorder</ct> DMG increases by 15%."
       },
       {
-        "0": "<ct color=#FFFFFF>Basic Attack: Featherbloom</ct>'s Anomaly Buildup Rate increases by <ct color=#2BAD00>35%</ct>. Each time <ct color=#FFFFFF>Basic Attack: Featherbloom</ct> is used, damage dealt by the whole squad increases by <ct color=#2BAD00>8%</ct>, and Vivian's Anomaly Mastery increases by <ct color=#2BAD00>6</ct>, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.",
-        "1": "Vivian's <ct color=#FFFFFF>Abloom</ct> DMG increases by <ct color=#2BAD00>65%</ct>. The whole squad's <ct color=#FFFFFF>Disorder</ct> DMG increases by <ct color=#2BAD00>25%</ct>."
+        "0": "<ct color=#FFFFFF>Basic Attack: Featherbloom</ct>'s Anomaly Buildup Rate increases by <ct color=#2BAD00>35%</ct>. Each time <ct color=#FFFFFF>Basic Attack: Featherbloom</ct> is used, damage dealt by the whole squad increases by 7%, and Vivian's Anomaly Mastery increases by <ct color=#2BAD00>6</ct>, stacking up to 3 times and lasting 30s. Repeated triggers reset the duration.",
+        "1": "Vivian's <ct color=#FFFFFF>Abloom</ct> DMG ratio increases by <ct color=#2BAD00>65%</ct>. The whole squad's <ct color=#FFFFFF>Disorder</ct> DMG increases by 15%."
       }
     ]
   }

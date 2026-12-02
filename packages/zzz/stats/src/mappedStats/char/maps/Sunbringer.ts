@@ -118,13 +118,13 @@ const dm = {
     decibels: data_gen.mindscapeParams[1][2],
   },
   m4: {
-    decibels: data_gen.mindscapeParams[3][0],
-    embermarkBoost: data_gen.mindscapeParams[3][2],
-    dmg_: data_gen.mindscapeParams[3][4],
+    dmg_: data_gen.mindscapeParams[3][0],
+    decibels: data_gen.mindscapeParams[3][1],
+    embermarkBoost: data_gen.mindscapeParams[3][3],
   },
   m6: {
-    embermark: data_gen.mindscapeParams[5][2],
-    defIgn_: data_gen.mindscapeParams[5][3],
+    defIgn_: data_gen.mindscapeParams[5][0],
+    embermark: data_gen.mindscapeParams[5][3],
   },
 } as const
 

@@ -93,7 +93,7 @@ const sheet = createBaseSheet(key, {
             ns={ns}
             key18="mindscapes.2.desc"
             from="While in the <ct color=#FFFFFF>Molten Edge</ct> state"
-            to="Fire RES"
+            to="Fire DMG RES"
           />
         ),
         metadata: cond.moltenEdge_m2,

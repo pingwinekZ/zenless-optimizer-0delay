@@ -199,7 +199,7 @@ const sheet = createBaseSheet(key, {
           ns="char_Promeia_gen"
           key18="mindscapes.6.desc"
           from="Attribute Anomaly DMG and"
-          to="All-Attribute RES."
+          to="All-Attribute DMG RES."
         />
       ),
       fields: [
