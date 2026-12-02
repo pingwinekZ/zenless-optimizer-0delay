@@ -17,11 +17,10 @@ import {
   IconGhost,
   IconHeart,
   IconPhoto,
-  IconPlayerPlay,
   IconRefresh,
   IconX,
 } from '@tabler/icons-react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { GoonState, GoonStorage } from './dailyPick'
 import {
@@ -98,10 +97,12 @@ function GoonVideoPlayer({
   url,
   poster,
   onReady,
+  style,
 }: {
   url: string
   poster?: string
   onReady?: () => void
+  style?: CSSProperties
 }) {
   const [src, setSrc] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
@@ -150,10 +151,10 @@ function GoonVideoPlayer({
       preload="metadata"
       onLoadedMetadata={onReady}
       ref={(el) => {
-        // `muted` must land as a property for autoplay policies to honor
-        // it; the attribute alone is unreliable in React.
+        // Play with sound by default. Browsers may refuse an unmuted autoplay
+        // until the user interacts; the native controls then take over.
         if (el) {
-          el.muted = true
+          el.muted = false
           void el.play().catch(() => {})
         }
       }}
@@ -162,6 +163,7 @@ function GoonVideoPlayer({
         height: '100%',
         maxWidth: '100%',
         objectFit: 'contain',
+        ...style,
       }}
     />
   )
@@ -172,34 +174,10 @@ function goonThumb(item: GoonMediaItem): string {
   return item.type === 'photo' ? item.url : (item.thumbnailUrl ?? item.url)
 }
 
-/** Centered play chip over video/gif thumbs, like the official client. */
-function GoonPlayBadge() {
-  return (
-    <Box
-      style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        pointerEvents: 'none',
-      }}
-    >
-      <Box
-        style={{
-          borderRadius: '50%',
-          background: 'rgba(0, 0, 0, 0.55)',
-          padding: 10,
-          display: 'flex',
-        }}
-      >
-        <IconPlayerPlay size={22} color="white" />
-      </Box>
-    </Box>
-  )
-}
-
-/** One mosaic cell: fills its grid area, cover-cropped, opens the gallery. */
+/**
+ * One mosaic cell. Videos and gifs play right in the cell; photos stay
+ * clickable and open the fullscreen gallery.
+ */
 function GoonMosaicItem({
   item,
   onOpen,
@@ -209,6 +187,23 @@ function GoonMosaicItem({
   onOpen: () => void
   spanRows?: boolean
 }) {
+  const cellStyle: CSSProperties = {
+    position: 'relative',
+    height: '100%',
+    minHeight: 0,
+    ...(spanRows ? { gridRow: '1 / span 2' } : {}),
+  }
+  if (item.type !== 'photo') {
+    return (
+      <Box style={cellStyle}>
+        <GoonVideoPlayer
+          url={item.url}
+          poster={item.thumbnailUrl}
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+      </Box>
+    )
+  }
   return (
     <Box
       component="button"
@@ -216,14 +211,11 @@ function GoonMosaicItem({
       aria-label="open media viewer"
       onClick={onOpen}
       style={{
+        ...cellStyle,
         padding: 0,
         border: 'none',
         background: 'none',
         cursor: 'pointer',
-        position: 'relative',
-        height: '100%',
-        minHeight: 0,
-        ...(spanRows ? { gridRow: '1 / span 2' } : {}),
       }}
     >
       <img
@@ -237,7 +229,6 @@ function GoonMosaicItem({
           display: 'block',
         }}
       />
-      {item.type !== 'photo' ? <GoonPlayBadge /> : null}
     </Box>
   )
 }
@@ -677,41 +668,60 @@ export function GoonCorner() {
                       Sensitive media hidden. Open the post on X to view it.
                     </Text>
                   ) : card.media.length === 1 ? (
-                    <Box
-                      component="button"
-                      type="button"
-                      aria-label="open media viewer"
-                      onClick={() => setGalleryOpen(true)}
-                      style={{
-                        padding: 0,
-                        border: 'none',
-                        background: 'none',
-                        cursor: 'pointer',
-                        position: 'relative',
-                        borderRadius: 12,
-                        overflow: 'hidden',
-                        width: '100%',
-                      }}
-                    >
-                      <img
-                        src={goonThumb(card.media[0])}
-                        alt=""
-                        referrerPolicy="no-referrer"
+                    card.media[0].type === 'photo' ? (
+                      <Box
+                        component="button"
+                        type="button"
+                        aria-label="open media viewer"
+                        onClick={() => setGalleryOpen(true)}
                         style={{
+                          padding: 0,
+                          border: 'none',
+                          background: 'none',
+                          cursor: 'pointer',
+                          position: 'relative',
+                          borderRadius: 12,
+                          overflow: 'hidden',
                           width: '100%',
-                          ...(card.media[0].width && card.media[0].height
-                            ? {
-                                aspectRatio: `${card.media[0].width} / ${card.media[0].height}`,
-                              }
-                            : {}),
-                          objectFit: 'cover',
-                          display: 'block',
                         }}
-                      />
-                      {card.media[0].type !== 'photo' ? (
-                        <GoonPlayBadge />
-                      ) : null}
-                    </Box>
+                      >
+                        <img
+                          src={goonThumb(card.media[0])}
+                          alt=""
+                          referrerPolicy="no-referrer"
+                          style={{
+                            width: '100%',
+                            ...(card.media[0].width && card.media[0].height
+                              ? {
+                                  aspectRatio: `${card.media[0].width} / ${card.media[0].height}`,
+                                }
+                              : {}),
+                            objectFit: 'cover',
+                            display: 'block',
+                          }}
+                        />
+                      </Box>
+                    ) : (
+                      <Box
+                        style={{
+                          borderRadius: 12,
+                          overflow: 'hidden',
+                          background: 'black',
+                        }}
+                      >
+                        <GoonVideoPlayer
+                          url={card.media[0].url}
+                          poster={card.media[0].thumbnailUrl}
+                          style={{
+                            width: '100%',
+                            height: 'auto',
+                            maxHeight: '60vh',
+                            objectFit: 'contain',
+                            display: 'block',
+                          }}
+                        />
+                      </Box>
+                    )
                   ) : card.media.length === 2 ? (
                     <Box
                       style={{
