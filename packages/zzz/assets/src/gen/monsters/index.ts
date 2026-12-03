@@ -24,6 +24,7 @@ import HugoVlad_Boss from './HugoVlad_Boss.webp'
 import InnerKnightSlime from './InnerKnightSlime.webp'
 import IsoldetheDefiler from './IsoldetheDefiler.webp'
 import Larval from './Larval.webp'
+import Larval_EX from './Larval_EX.webp'
 import MentorMevorakh from './MentorMevorakh.webp'
 import MiasmaDubiousHero from './MiasmaDubiousHero.webp'
 import MiasmaHugoSlime from './MiasmaHugoSlime.webp'
@@ -44,6 +45,7 @@ import Sentinel from './Sentinel.webp'
 import SymbioticEtherealSinner from './SymbioticEtherealSinner.webp'
 import Tepes from './Tepes.webp'
 import Thracian from './Thracian.webp'
+import Transgressor from './Transgressor.webp'
 import TyphonDestroyer from './TyphonDestroyer.webp'
 import TyrantPompey from './TyrantPompey.webp'
 import Vesper from './Vesper.webp'
@@ -77,6 +79,7 @@ const data = {
   InnerKnightSlime,
   IsoldetheDefiler,
   Larval,
+  Larval_EX,
   MentorMevorakh,
   MiasmaDubiousHero,
   MiasmaHugoSlime,
@@ -97,6 +100,7 @@ const data = {
   SymbioticEtherealSinner,
   Tepes,
   Thracian,
+  Transgressor,
   TyphonDestroyer,
   TyrantPompey,
   Vesper,

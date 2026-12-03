@@ -42,6 +42,15 @@ export type AssetData = {
   >
 }
 
+/**
+ * Agents whose InterKnot avatar in the game data isn't the one to use.
+ * Sunbringer has three InterKnot icons (IconInterKnotRole1601/1602/1603); the
+ * data references 1603, but 1601 is the avatar used across the app.
+ */
+const interknotIconOverrides: Partial<Record<CharacterKey, string>> = {
+  Sunbringer: 'IconInterKnotRole1601.png',
+}
+
 const runExecutor: PromiseExecutor<GenAssetsDataExecutorSchema> = async (
   options
 ) => {
@@ -58,22 +67,27 @@ const runExecutor: PromiseExecutor<GenAssetsDataExecutorSchema> = async (
       }
     }),
 
-    chars: objMap(charactersDetailedJSONData, ({ icon, interknotIcon }) => {
-      // Newer agents use the full 4-digit id in the icon name (IconRole1601),
-      // older ones use a 2-digit sprite id (IconRole01).
-      const strKey = icon.match(/IconRole(\d+)$/)?.[1]
-      if (!strKey) throw Error(`Failed to parse character icon name: ${icon}`)
-      return {
-        full: `IconRole${strKey}.png`,
-        circle: `IconRoleCircle${strKey}.png`,
-        general: `IconRoleGeneral${strKey}.png`,
-        select: `IconRoleSelect${strKey}.png`,
-        // Unreleased agents have no InterKnot avatar yet.
-        interknot: interknotIcon
-          ? `${interknotIcon}.png`
-          : `IconInterKnotRole00${strKey.slice(-2)}.png`,
+    chars: objMap(
+      charactersDetailedJSONData,
+      ({ icon, interknotIcon }, key) => {
+        // Newer agents use the full 4-digit id in the icon name (IconRole1601),
+        // older ones use a 2-digit sprite id (IconRole01).
+        const strKey = icon.match(/IconRole(\d+)$/)?.[1]
+        if (!strKey) throw Error(`Failed to parse character icon name: ${icon}`)
+        return {
+          full: `IconRole${strKey}.png`,
+          circle: `IconRoleCircle${strKey}.png`,
+          general: `IconRoleGeneral${strKey}.png`,
+          select: `IconRoleSelect${strKey}.png`,
+          // Unreleased agents have no InterKnot avatar yet.
+          interknot:
+            interknotIconOverrides[key] ??
+            (interknotIcon
+              ? `${interknotIcon}.png`
+              : `IconInterKnotRole00${strKey.slice(-2)}.png`),
+        }
       }
-    }),
+    ),
     wengines: objMap(wengineDetailedJSONData, ({ icon }) => {
       const strKey = icon.match(/([^/]+)\.png/)?.[1]
       if (!strKey) throw Error(`Failed to parse wengine icon name: ${icon}`)
