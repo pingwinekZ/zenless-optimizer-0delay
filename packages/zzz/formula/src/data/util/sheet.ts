@@ -227,11 +227,20 @@ export function customSharpDmg(
   { team, cond = 'infer' }: FormulaArg = {},
   ...extra: TagMapNodeEntries
 ): TagMapNodeEntries {
+  // Armorer skills are Sharp DMG, but their hits still carry the move type in
+  // `damageType1`. Mark Sharp as the secondary damage type so damage-type-scoped
+  // Sharp buffs (e.g. Fire Sharp DEF ignore) reach these hits. The synthetic
+  // `sharpDmgInst` already has `damageType1: 'sharp'`; adding both would make
+  // `addWithDmgType('sharp', ...)` apply twice there.
+  const sharpTag: DmgTag =
+    dmgTag.damageType1 === 'sharp'
+      ? dmgTag
+      : { damageType2: 'sharp', ...dmgTag }
   return registerFormula(
     name,
     team,
     'sharpDmg',
-    tag(cond, dmgTag),
+    tag(cond, sharpTag),
     ownBuff.formula.base.add(base),
     ...extra
   )
