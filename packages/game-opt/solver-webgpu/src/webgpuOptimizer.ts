@@ -1,5 +1,6 @@
 import type { BuildResult, Progress } from '@zenless-optimizer/game-opt/solver'
 import type { Candidate, NumTagFree } from '@zenless-optimizer/pando/engine'
+import { maxCoordRows, planCandidateBatches } from './batchPlan'
 import { compileWgsl } from './codegen/compileWgsl'
 import { dispatchStartIndices } from './codegen/mixedRadix'
 import { FixedSizeNumericMinQueue } from './topK'
@@ -94,6 +95,13 @@ export interface OptimizationConfig<ID> {
    * `?cal=1` / `?cal=0`.
    */
   calibrate?: boolean
+  /**
+   * Coordinate keys (the numeric fields shared by candidate objects), already
+   * collected from the full candidate space. When a wide pool is swept in
+   * several batches, the caller collects this once instead of rescanning every
+   * batch's candidates. Omitted, each call derives it from its own candidates.
+   */
+  coordKeys?: string[]
 }
 
 const f32Scratch = new Float32Array(1)
@@ -215,15 +223,18 @@ function isTdrRiskPlatform(): boolean {
   return /win/i.test(platform)
 }
 
-function encodeCandidates(candidates: Candidate<string | number>[][]): {
-  coords: Float32Array<ArrayBuffer>
-  coordKeys: string[]
-  coordIndex: Map<string, number>
-} {
+/** Union of the numeric keys carried by any candidate (ids excluded). */
+export function collectCoordKeys<ID>(candidates: Candidate<ID>[][]): string[] {
   const keySet = new Set<string>()
   for (const slot of candidates)
     for (const cnd of slot) for (const k in cnd) if (k !== 'id') keySet.add(k)
-  const coordKeys = [...keySet]
+  return [...keySet]
+}
+
+function encodeCandidates<ID>(
+  candidates: Candidate<ID>[][],
+  coordKeys: string[] = collectCoordKeys(candidates)
+): Float32Array<ArrayBuffer> {
   const rows = candidates.flat()
   const coords = new Float32Array(rows.length * coordKeys.length)
   // Column-major (SoA): coords[k * rows + row] so the GPU's fastest-varying
@@ -234,11 +245,7 @@ function encodeCandidates(candidates: Candidate<string | number>[][]): {
       if (typeof v === 'number') coords[k * rows.length + r] = v
     }
   }
-  return {
-    coords,
-    coordKeys,
-    coordIndex: new Map(coordKeys.map((k, i) => [k, i])),
-  }
+  return coords
 }
 
 export async function optimize<ID>(
@@ -251,12 +258,12 @@ export async function optimize<ID>(
   // The device promise is cached, so this is the same device `optimizeInner`
   // uses below; scopes nest as a stack, so concurrent solves must not share
   // a device (the app only ever runs one solve at a time).
-  const { device } = await getWebgpuDevice(cfg.f16)
+  const { device, f16 } = await getWebgpuDevice(cfg.f16)
   device.pushErrorScope('validation')
   let scopeError: GPUError | null = null
   let result: BuildResult<ID>[]
   try {
-    result = await optimizeInner(cfg)
+    result = await optimizeBatched(cfg, device, f16)
   } finally {
     scopeError = await device.popErrorScope()
   }
@@ -264,8 +271,65 @@ export async function optimize<ID>(
   return result
 }
 
+/**
+ * Sweep the candidate space, splitting it into several dispatches when the
+ * coords matrix would not fit one storage buffer.
+ *
+ * The GPU stores one coordinate row per candidate entry, so a wide pool (a
+ * theoretical-max recipe space with several 2-piece variants easily reaches
+ * millions of rows) can exceed `maxStorageBufferBindingSize`. Without a split
+ * the bind group fails validation, the dispatch becomes a no-op and the whole
+ * run yields nothing. Only the largest slot is split (the shader bakes slot
+ * sizes in, so equal slices reuse the same pipeline) and the per-batch top-N
+ * results are merged — the global top-N is always inside their union.
+ */
+async function optimizeBatched<ID>(
+  cfg: OptimizationConfig<ID>,
+  device: GPUDevice,
+  f16: boolean
+): Promise<BuildResult<ID>[]> {
+  const coordKeys = cfg.coordKeys ?? collectCoordKeys(cfg.candidates)
+  const rowLimit = maxCoordRows(device.limits, coordKeys.length, f16 ? 2 : 4)
+  const batches = planCandidateBatches(cfg.candidates, rowLimit)
+  if (batches.length <= 1) return optimizeInner(cfg, coordKeys)
+
+  const total = batches.reduce((n, batch) => n + batch.count, 0)
+  console.info(
+    `[solver-webgpu] coords matrix (${coordKeys.length} coords x ${rowLimit}-row cap) split into ${batches.length} batches for ${total.toLocaleString('en-US')} permutations`
+  )
+  const merged: BuildResult<ID>[] = []
+  let done = 0
+  for (const batch of batches) {
+    if (cfg.isAborted()) return []
+    const base = done
+    merged.push(
+      ...(await optimizeInner(
+        {
+          ...cfg,
+          coordKeys,
+          candidates: batch.candidates,
+          // Re-base the per-batch progress onto the whole sweep.
+          setProgress: (p) => {
+            const computed = Math.min(total, base + p.computed)
+            cfg.setProgress({
+              ...p,
+              computed,
+              remaining: Math.max(0, total - computed),
+            })
+          },
+        },
+        coordKeys
+      ))
+    )
+    done += batch.count
+  }
+  merged.sort((a, b) => b.value - a.value)
+  return merged.slice(0, cfg.topN)
+}
+
 async function optimizeInner<ID>(
-  cfg: OptimizationConfig<ID>
+  cfg: OptimizationConfig<ID>,
+  coordKeys: string[]
 ): Promise<BuildResult<ID>[]> {
   const { candidates, nodes, minimum, topN, isAborted } = cfg
   const { workgroupSize, cyclesPerInvocation, targetChunks, chunkMs } =
@@ -291,9 +355,7 @@ async function optimizeInner<ID>(
   // TDR-risk platforms by the calibration below.
   let chunkSize = computeChunkSize(permLimit, targetChunks)
 
-  const { coords: allCoords, coordKeys } = encodeCandidates(
-    orderedCandidates as Candidate<string | number>[][]
-  )
+  const allCoords = encodeCandidates(orderedCandidates, coordKeys)
   // Per-slot coordinate availability: which keys each slot's candidates carry.
   // The codegen uses this to drop per-cycle loads for coords absent from slot
   // 0 (pure hoisted-base reads) and to skip base recompute for coords confined

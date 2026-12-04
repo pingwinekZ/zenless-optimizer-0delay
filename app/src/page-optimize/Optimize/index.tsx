@@ -15,6 +15,8 @@ import {
   useTeam,
 } from '@zenless-optimizer/zzz/db-ui'
 import { useZzzCalcContext } from '@zenless-optimizer/zzz/formula-ui'
+import type { TheoreticalFilterIssue } from '@zenless-optimizer/zzz/solver'
+import { theoreticalMaxFilterIssue } from '@zenless-optimizer/zzz/solver'
 import { buildRowId } from '@zenless-optimizer/zzz/solver/buildStatsUtils'
 import { getCharStat } from '@zenless-optimizer/zzz/stats'
 import { DiscEditorModal } from '@zenless-optimizer/zzz/ui'
@@ -141,6 +143,17 @@ function OptimizeWrapper() {
   const setUsePotentialBest = useCallback(
     (v: boolean) => setPotentialMode(characterKey, v),
     [setPotentialMode, characterKey]
+  )
+
+  // Theoretical max bakes exactly one 4-piece and at least one 2-piece set into
+  // every recipe. Without them the generated pool is empty, which used to show
+  // up only as a silent "0 results" run, so block Start and explain why.
+  const theoreticalFilterIssue = useMemo<TheoreticalFilterIssue | null>(
+    () =>
+      useTheoreticalMax
+        ? theoreticalMaxFilterIssue(optConfig.setFilter2, optConfig.setFilter4)
+        : null,
+    [useTheoreticalMax, optConfig.setFilter2, optConfig.setFilter4]
   )
 
   // Theoretical max disc cache — maps fake disc IDs to ICachedDisc for stat computation
@@ -519,6 +532,7 @@ function OptimizeWrapper() {
           hasTarget={!!target}
           statDisplay={statDisplay}
           useTheoreticalMax={useTheoreticalMax}
+          theoreticalFilterIssue={theoreticalFilterIssue}
           engine={engine}
           resultLimit={optConfig.maxBuildsToShow}
           selectedBuild={selectedBuild}

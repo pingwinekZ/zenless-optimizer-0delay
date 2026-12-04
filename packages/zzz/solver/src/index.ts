@@ -40,6 +40,10 @@ export {
   type TheoreticalDiscContext,
 } from './generateTheoreticalDiscs'
 export {
+  type TheoreticalFilterIssue,
+  theoreticalMaxFilterIssue,
+} from './theoreticalFilters'
+export {
   type TheoryPipelineInput,
   type TheoryPipelineOutput,
   type TheoryStage,

@@ -1,4 +1,5 @@
 import type { NumTagFree } from '@zenless-optimizer/pando/engine'
+import { storageLimitsFor } from './batchPlan'
 import {
   f32Literal,
   generateConstraintFilter,
@@ -128,9 +129,16 @@ export function getWebgpuDevice(preferF16 = false): Promise<WebgpuDevice> {
       powerPreference: 'high-performance',
     })
     if (!adapter) throw new Error('WebGPU: no adapter available')
+    // Request the adapter's real storage-buffer limits. The spec default for
+    // `maxStorageBufferBindingSize` is only 128 MiB, which a wide theoretical-max
+    // coords matrix (millions of rows) can exceed — the bind group would then
+    // fail validation and the run would produce nothing. `optimize()` still
+    // splits the matrix when even the raised limit is not enough.
+    const requiredLimits = storageLimitsFor(adapter.limits)
     if (preferF16 && adapter.features.has('shader-f16')) {
       const device = await adapter.requestDevice({
         requiredFeatures: ['shader-f16'],
+        requiredLimits,
       })
       device.lost.then((info) => {
         f16DevicePromise = undefined
@@ -139,7 +147,7 @@ export function getWebgpuDevice(preferF16 = false): Promise<WebgpuDevice> {
       })
       return { device, f16: true }
     }
-    const device = await adapter.requestDevice()
+    const device = await adapter.requestDevice({ requiredLimits })
     device.lost.then((info) => {
       f32DevicePromise = undefined
       f16DevicePromise = undefined

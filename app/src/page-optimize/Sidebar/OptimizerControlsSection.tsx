@@ -3,6 +3,7 @@ import { modals } from '@mantine/modals'
 import { IconBoltFilled, IconRefresh, IconX } from '@tabler/icons-react'
 import type { OptimizerEngine } from '@zenless-optimizer/zzz/db'
 import { maxBuildsToShowList } from '@zenless-optimizer/zzz/db'
+import type { TheoreticalFilterIssue } from '@zenless-optimizer/zzz/solver'
 import type { MouseEvent } from 'react'
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -21,6 +22,7 @@ export const OptimizerControlsSection = memo(function OptimizerControlsSection({
   hasTarget,
   statDisplay,
   useTheoreticalMax,
+  theoreticalFilterIssue,
   engine,
   resultLimit,
   onEngineChange,
@@ -36,6 +38,7 @@ export const OptimizerControlsSection = memo(function OptimizerControlsSection({
   hasTarget: boolean
   statDisplay: StatDisplay
   useTheoreticalMax?: boolean
+  theoreticalFilterIssue?: TheoreticalFilterIssue | null
   engine?: OptimizerEngine
   resultLimit?: number
   onEngineChange?: (engine: OptimizerEngine) => void
@@ -48,7 +51,8 @@ export const OptimizerControlsSection = memo(function OptimizerControlsSection({
   const { t } = useTranslation('page_optimize')
   const missingTarget = !hasTarget
   const noBuilds = !total && !useTheoreticalMax
-  const startDisabled = missingTarget || noBuilds
+  const theoreticalBlocked = !!useTheoreticalMax && !!theoreticalFilterIssue
+  const startDisabled = missingTarget || noBuilds || theoreticalBlocked
 
   return (
     <Flex direction={isFullSize ? 'column' : 'row'} gap={isFullSize ? 5 : 20}>
@@ -121,6 +125,19 @@ export const OptimizerControlsSection = memo(function OptimizerControlsSection({
                     'sidebar.startDisabled.noBuilds',
                     'No discs or W-Engines to optimize — add discs and select a W-Engine.'
                   )}
+                </Text>
+              )}
+              {theoreticalBlocked && (
+                <Text size="xs" c="orange" style={{ lineHeight: 1.3 }}>
+                  {theoreticalFilterIssue === 'needs4p'
+                    ? t(
+                        'sidebar.startDisabled.theoretical4p',
+                        'Theoretical Max Discs needs exactly one 4-piece set in Disc Set Filter.'
+                      )
+                    : t(
+                        'sidebar.startDisabled.theoretical2p',
+                        'Theoretical Max Discs needs at least one 2-piece set in Disc Set Filter.'
+                      )}
                 </Text>
               )}
             </Flex>

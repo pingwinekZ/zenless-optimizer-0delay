@@ -23,6 +23,7 @@ import type { TheoryPipelineOutput } from '@zenless-optimizer/zzz/solver'
 import {
   createSolverConfig,
   runTheoryPipelineInWorker,
+  theoreticalMaxFilterIssue,
 } from '@zenless-optimizer/zzz/solver'
 import {
   type Dispatch,
@@ -176,6 +177,25 @@ export function useSolverRun(inputs: SolverRunInputs) {
       let activeDiscMap: Record<string, ICachedDisc> = {}
 
       if (useTheoreticalMax) {
+        // The recipe generator needs exactly one 4p set and at least one 2p
+        // set (each recipe bakes them in). Running without them would generate
+        // an empty pool and surface as a silent "0 results" run, so stop here
+        // and say what is missing. The UI also disables Start in this state.
+        const filterIssue = theoreticalMaxFilterIssue(
+          optConfig.setFilter2,
+          optConfig.setFilter4
+        )
+        if (filterIssue) {
+          console.error(
+            '[TheoreticalMax] Cannot generate recipes:',
+            filterIssue === 'needs4p'
+              ? 'select exactly one 4-piece set in Disc Set Filter'
+              : 'select at least one 2-piece set in Disc Set Filter'
+          )
+          setOptimizing(false)
+          setOptimizationInProgress(false)
+          return
+        }
         // Debug override: set localStorage['zz_debug_substat_targets'] to
         // a JSON object like {"atk_":23,"ap":16} to force specific substat
         // roll counts for verification. Clear it (delete the key) to restore
@@ -213,10 +233,12 @@ export function useSolverRun(inputs: SolverRunInputs) {
           setProgress,
           []
         )
-        // When the GPU engine is selected, skip CPU prune entirely: the GPU
-        // can evaluate all permutations and reject candidates in the shader,
-        // making CPU-side dominance filtering pure overhead. The full recipe
-        // pool is passed directly to the GPU, which sweeps it trivially fast.
+        // The generated recipe pool is aggregated stat distributions, not the
+        // per-disc cross product, so it is small enough for the GPU to sweep
+        // directly — and pruning it is the slow part (tens of seconds on a
+        // wide configuration). Keep the GPU path unpruned; the real-disc path
+        // (below, `prune: !useTheoreticalMax`) still prunes because its raw
+        // pool can be trillions of combinations.
         const skipPrune = engine === 'gpu'
         const handle = runTheoryPipelineInWorker(
           {
@@ -267,7 +289,7 @@ export function useSolverRun(inputs: SolverRunInputs) {
           '|',
           pipeline.pruned
             ? `kept ${pipeline.recipeCandidates.length} of ${pipeline.totalRecipes}`
-            : `pool ${pipeline.totalRecipes} (skip prune, GPU path)`,
+            : `pool ${pipeline.totalRecipes} (prune skipped)`,
           '| combinations',
           pipeline.beforeCount,
           '->',
@@ -292,10 +314,8 @@ export function useSolverRun(inputs: SolverRunInputs) {
         activeDiscMap = {}
 
         // Update sidebar with recipe counts. 'Perms' reports the space the
-        // solver is about to sweep — the pool that survived prune (identical
-        // to the generated pool on the GPU path, which skips prune). Reporting
-        // the pruned pool keeps 'Searched' from appearing to under- or
-        // overshoot it.
+        // solver is about to sweep: the pruned pool on the CPU path, the full
+        // generated pool on the GPU path (which skips the slow prune).
         setPermutations(pipeline.afterCount)
         setPermutationDetails(
           buildTheoryPermutationDetails(pipeline.totalRecipes)
@@ -339,7 +359,15 @@ export function useSolverRun(inputs: SolverRunInputs) {
 
       const optimizer =
         engine === 'gpu'
-          ? new WebGpuSolver(config, getGpuTuningParams())
+          ? new WebGpuSolver(config, {
+              ...getGpuTuningParams(),
+              // The theoretical-max GPU path hands over the full generated
+              // recipe pool (the pipeline skipped its prune, which is the slow
+              // part), so pruning here would re-introduce that stall on the
+              // main thread. Real-disc runs are raw cross products and must be
+              // pruned — that is what keeps them sub-second.
+              prune: !useTheoreticalMax,
+            })
           : new Solver(config)
 
       cancelled.then(() => optimizer.terminate('user cancelled'))

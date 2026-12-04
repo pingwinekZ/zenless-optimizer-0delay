@@ -1,11 +1,10 @@
 import type { Progress } from '@zenless-optimizer/game-opt/solver'
 import {
   type BuildResult,
-  buildCount,
   Solver,
   type SolverConfig,
 } from '@zenless-optimizer/game-opt/solver'
-import type { Candidate, NumTagFree } from '@zenless-optimizer/pando/engine'
+import { type PreparedInput, prepareInput } from './prepareInput'
 import { type OptimizationConfig, optimize } from './webgpuOptimizer'
 
 /**
@@ -27,7 +26,30 @@ export interface WebGpuSolverOptions {
   chunkMs?: number
   /** force/disable the TDR rate calibration (default: auto on Windows) */
   calibrate?: boolean
+  /**
+   * Prune the candidate space before dispatching (default true). The GPU
+   * evaluates every permutation it is handed, so pruning is what keeps a wide
+   * raw pool (trillions of combinations) from becoming a multi-minute sweep:
+   * the CPU solver prunes the same pool down by orders of magnitude first.
+   * Set false only when the caller knows the pool is already small enough to
+   * sweep directly — either it pruned with the same graph (the theoretical-max
+   * CPU path, which prunes in a worker) or the pool is a generated recipe set
+   * rather than a per-disc cross product (the theoretical-max GPU path, where
+   * the prune itself is the slow part). Pruned nodes/candidates are
+   * incompatible with the originals, so never mix them.
+   */
+  prune?: boolean
 }
+
+/**
+ * Above this many builds, `WebGpuSolver` refuses an inline CPU fallback when it
+ * was told not to prune. The fallback (`new Solver(cfg)`) prunes the whole pool
+ * synchronously on the calling thread and then structured-clones it to every
+ * worker; on a wide theoretical-max pool that freezes the page for minutes.
+ * Real-disc runs always prune inside `prepareInput` and are unaffected — their
+ * candidate pools are small by the time they reach this check.
+ */
+const MAX_INLINE_CPU_FALLBACK = 200_000
 
 /**
  * GPU-accelerated substitute for `Solver` with an identical interface and
@@ -45,20 +67,17 @@ export class WebGpuSolver<ID extends string | number> {
     private options: WebGpuSolverOptions = {}
   ) {
     const { setProgress } = cfg
-    const beforeCount = buildCount(cfg.candidates)
 
-    // Skip CPU prune: the GPU can evaluate all permutations and reject
-    // candidates directly in the shader, so CPU-side dominance filtering is
-    // pure overhead — especially for wide theoretical-max configs where the
-    // prune can take seconds to tens of seconds while the GPU would sweep the
-    // unpruned space trivially fast. The GPU shader uses the original `nodes`
-    // and `minimum` (not the prune-simplified versions), and `encodeCandidates`
-    // works on the raw candidate objects.
+    // Prune before dispatching (default): the GPU sweeps every permutation it
+    // is given, so the pruned pool — not the raw one — is what makes the GPU
+    // faster than the CPU solver. See `prepareInput`.
+    const prepared = prepareInput(cfg, options.prune ?? true)
+
     const progress: Progress = {
       computed: 0,
       failed: 0,
-      skipped: 0, // No candidates skipped by CPU prune
-      remaining: beforeCount,
+      skipped: prepared.beforeCount - prepared.afterCount,
+      remaining: prepared.afterCount,
     }
     if (progress.remaining > Number.MAX_SAFE_INTEGER)
       throw new Error('too many combinations')
@@ -73,25 +92,18 @@ export class WebGpuSolver<ID extends string | number> {
       }
     })
 
-    // Pass original nodes/candidates — no prune simplification
-    void this.run(
-      cfg,
-      { nodes: cfg.nodes, minimum: cfg.minimum, candidates: cfg.candidates },
-      progress,
-      finalize
-    )
+    void this.run(cfg, prepared, progress, finalize)
   }
 
   private async run(
     cfg: SolverConfig<ID>,
-    pruned: {
-      nodes: NumTagFree[]
-      minimum: number[]
-      candidates: Candidate<ID>[][]
-    },
+    pruned: PreparedInput<ID>,
     progress: Progress,
     finalize: (result: BuildResult<ID>[]) => void
   ) {
+    // `prune` is a solver-level decision, not an `optimize()` knob — strip it
+    // so the rest of the options pass through untouched.
+    const { prune: _prune, ...tuning } = this.options
     const params: OptimizationConfig<ID> = {
       candidates: pruned.candidates,
       nodes: pruned.nodes,
@@ -103,7 +115,7 @@ export class WebGpuSolver<ID extends string | number> {
         cfg.setProgress({ ...progress })
       },
       isAborted: () => this.aborted,
-      ...this.options,
+      ...tuning,
     }
     try {
       const result = await optimize(params)
@@ -114,6 +126,21 @@ export class WebGpuSolver<ID extends string | number> {
         '[WebGpuSolver] WebGPU optimization failed, falling back to CPU:',
         e
       )
+      // The caller asked us not to prune because the pool is GPU-sized, so a
+      // CPU fallback would prune it (and clone it to every worker) on the main
+      // thread — minutes of frozen UI on a wide theoretical-max pool. Fail
+      // loudly instead; the CPU engine already prunes such pools in a worker.
+      if (
+        this.options.prune === false &&
+        pruned.afterCount > MAX_INLINE_CPU_FALLBACK
+      ) {
+        this.terminate(
+          new Error(
+            `WebGPU solve failed and the pool of ${pruned.afterCount.toLocaleString('en-US')} builds is too large to prune on the main thread. Switch the engine to CPU (it prunes in a worker) and retry. Cause: ${e}`
+          )
+        )
+        return
+      }
       // CPU fallback runs its own prune internally, so pass the original config
       const cpu = new Solver(cfg)
       cpu.results.then(finalize, (reason) => this.terminate(reason))

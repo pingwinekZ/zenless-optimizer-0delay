@@ -19,6 +19,7 @@ import {
   getCharacterEffectiveMainStats,
   getCharacterEffectiveStats,
 } from '@zenless-optimizer/zzz/util'
+import { theoreticalMaxFilterIssue } from './theoreticalFilters'
 
 const THEORETICAL_RARITY = 'S' as const
 const THEORETICAL_LEVEL = 15
@@ -77,8 +78,9 @@ export interface TheoreticalDiscStats {
  * substats. Only tens of entries, so it is cheap to move between threads — and
  * together with a `recipeIndex` it is enough to rebuild any recipe's metadata.
  *
- * `set4`/`set2` are undefined only when the corresponding filter was empty,
- * in which case no recipe is generated at all.
+ * `set4` is always defined: a recipe space requires exactly one 4-piece set
+ * (see `theoreticalMaxFilterIssue`), and `set2` is the first `setFilter2`
+ * entry, which is never empty for a generated pool.
  */
 export interface TheoreticalDiscContext {
   recipeCount: number
@@ -209,8 +211,11 @@ export function generateTheoreticalDiscs(
     options?.minEffectivePerCombo ?? DEFAULT_MIN_EFFECTIVE_PER_COMBO
   const applyDominanceFilter = options?.applyDominanceFilter ?? true
 
-  const setKeys = [...new Set([...setFilter4, ...setFilter2])]
-  if (setKeys.length === 0) {
+  // A recipe bakes in one 4p set and one 2p set, so the generator needs
+  // exactly one 4p set and at least one 2p set. Without them the pool would be
+  // empty (or, for a 2p-only filter, would silently omit the 4p bonus), so
+  // callers are expected to validate with `theoreticalMaxFilterIssue` first.
+  if (theoreticalMaxFilterIssue(setFilter2, setFilter4)) {
     return emptyResult()
   }
 

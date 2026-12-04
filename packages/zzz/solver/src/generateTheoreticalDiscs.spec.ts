@@ -182,4 +182,27 @@ describe('generateTheoreticalDiscs', () => {
       expect(meta!.set2).toBe(expected)
     }
   })
+
+  it('returns an empty pool when the set filters cannot describe a recipe', () => {
+    // No sets at all — the old silent "0 results" case.
+    expect(generateTheoreticalDiscs('Zhao', [], []).stats.recipeCount).toBe(0)
+    // 4p only: there is no 2p set to fill the remaining two slots.
+    expect(
+      generateTheoreticalDiscs('Zhao', [], ['BunnyInWonderland']).stats
+        .recipeCount
+    ).toBe(0)
+    // 2p only: every recipe needs a 4p set to carry the main bonus.
+    expect(
+      generateTheoreticalDiscs('Zhao', ['MoonlightLullaby'], []).stats
+        .recipeCount
+    ).toBe(0)
+    // Multiple 4p sets are not representable by the compact descriptor.
+    expect(
+      generateTheoreticalDiscs(
+        'Zhao',
+        ['MoonlightLullaby'],
+        ['BunnyInWonderland', 'WoodpeckerElectro']
+      ).stats.recipeCount
+    ).toBe(0)
+  })
 })

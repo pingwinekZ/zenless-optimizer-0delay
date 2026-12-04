@@ -4,6 +4,7 @@ import {
   IconPlayerStop,
   IconRefresh,
 } from '@tabler/icons-react'
+import type { TheoreticalFilterIssue } from '@zenless-optimizer/zzz/solver'
 import type { MouseEvent } from 'react'
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -17,6 +18,7 @@ export const ResponsiveBottomBar = memo(function ResponsiveBottomBar({
   optimizing,
   total,
   useTheoreticalMax,
+  theoreticalFilterIssue,
   onOptimize,
   onCancel,
   onReset,
@@ -24,6 +26,7 @@ export const ResponsiveBottomBar = memo(function ResponsiveBottomBar({
   optimizing: boolean
   total: number
   useTheoreticalMax?: boolean
+  theoreticalFilterIssue?: TheoreticalFilterIssue | null
   onOptimize: (event: MouseEvent) => void
   onCancel: () => void
   onReset: () => void
@@ -56,7 +59,10 @@ export const ResponsiveBottomBar = memo(function ResponsiveBottomBar({
           leftSection={<IconBoltFilled size={14} />}
           loading={optimizing}
           onClick={onOptimize}
-          disabled={!total && !useTheoreticalMax}
+          disabled={
+            (!total && !useTheoreticalMax) ||
+            (!!useTheoreticalMax && !!theoreticalFilterIssue)
+          }
         >
           {optimizing
             ? t('sidebar.optimizing', 'Optimizing...')

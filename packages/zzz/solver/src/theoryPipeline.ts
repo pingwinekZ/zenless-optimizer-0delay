@@ -53,9 +53,10 @@ export interface TheoryPipelineInput {
   topN: number
   /**
    * Skip CPU prune entirely: generate the full pool and return it as-is.
-   * Use this when the caller (e.g. the WebGPU engine) can evaluate all
-   * permutations on the GPU and reject candidates in the shader, making
-   * CPU-side dominance filtering pure overhead.
+   * Use this when the caller (e.g. the WebGPU engine) can sweep the full
+   * generated pool directly — pruning a wide recipe space costs tens of
+   * seconds, while the GPU evaluates the unpruned pool in well under a second
+   * and rejects infeasible candidates in the shader.
    */
   skipPrune?: boolean
 }
@@ -79,7 +80,7 @@ export interface TheoryPipelineOutput {
   /** Total combinations before / after pruning, for progress reporting. */
   beforeCount: number
   afterCount: number
-  /** True if prune was skipped (GPU path). */
+  /** True if prune ran and reduced the pool (`false` when skipped). */
   pruned: boolean
 }
 
@@ -115,10 +116,16 @@ export function runTheoryPipeline(
     ...input.after,
   ]
   const beforeCount = buildCount(candidates)
+  console.debug(
+    `[TheoryPipeline] generated ${result.recipes.length} recipes (${beforeCount} combinations); ${
+      input.skipPrune ? 'skipping prune (GPU sweeps the full pool)' : 'pruning'
+    }`
+  )
 
-  // When skipPrune is set, return the full recipe pool — the caller (GPU)
-  // evaluates every permutation directly and rejects candidates in the shader,
-  // making CPU-side dominance filtering pure overhead.
+  // When skipPrune is set, return the full recipe pool. Pruning a wide recipe
+  // space is the expensive stage (tens of seconds), while a GPU sweep of the
+  // unpruned pool finishes in well under a second; the shader rejects
+  // infeasible candidates anyway.
   if (input.skipPrune) {
     onStage?.('done')
     return {

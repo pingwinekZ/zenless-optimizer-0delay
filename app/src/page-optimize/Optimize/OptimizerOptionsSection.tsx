@@ -95,9 +95,9 @@ export function OptimizerOptionsSection({
       {useTheoreticalMax && (
         <>
           <Text size="xs" c="orange" style={{ lineHeight: 1.3 }}>
-            Select exactly 1 four-piece and 1 two-piece set in Disc Set Filter.
-            Real discs are ignored — perfect S-rank +15 discs are generated from
-            the character's effective stats.
+            Select exactly 1 four-piece and at least 1 two-piece set in Disc Set
+            Filter. Real discs are ignored — perfect S-rank +15 discs are
+            generated from the character's effective stats.
           </Text>
           {/* Recipe-space heuristics. The defaults reproduce the historical
               recipe set exactly; loosening them only adds recipes (a slower,

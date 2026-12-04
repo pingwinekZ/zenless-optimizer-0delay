@@ -2,6 +2,7 @@ import { Box, Stack } from '@mantine/core'
 import { DeferCreate } from '@zenless-optimizer/common/ui'
 import type { CharacterKey } from '@zenless-optimizer/zzz/consts'
 import type { GeneratedBuild, OptimizerEngine } from '@zenless-optimizer/zzz/db'
+import type { TheoreticalFilterIssue } from '@zenless-optimizer/zzz/solver'
 import type { MouseEvent } from 'react'
 import { BuildsSection } from '../BuildManagement'
 import { ResponsiveBottomBar } from '../layout'
@@ -23,6 +24,7 @@ export function OptimizerSidebarPanel({
   hasTarget,
   statDisplay,
   useTheoreticalMax,
+  theoreticalFilterIssue,
   engine,
   resultLimit,
   selectedBuild,
@@ -44,6 +46,7 @@ export function OptimizerSidebarPanel({
   hasTarget: boolean
   statDisplay: StatDisplay
   useTheoreticalMax: boolean
+  theoreticalFilterIssue?: TheoreticalFilterIssue | null
   engine: OptimizerEngine
   resultLimit: number
   selectedBuild: GeneratedBuild | undefined
@@ -90,6 +93,7 @@ export function OptimizerSidebarPanel({
                   hasTarget={hasTarget}
                   statDisplay={statDisplay}
                   useTheoreticalMax={useTheoreticalMax}
+                  theoreticalFilterIssue={theoreticalFilterIssue}
                   engine={engine}
                   resultLimit={resultLimit}
                   onEngineChange={onEngineChange}
@@ -123,6 +127,7 @@ export function OptimizerSidebarPanel({
           optimizing={optimizing}
           total={totalPermutations}
           useTheoreticalMax={useTheoreticalMax}
+          theoreticalFilterIssue={theoreticalFilterIssue}
           onOptimize={onOptimize}
           onCancel={onCancel}
           onReset={onReset}
