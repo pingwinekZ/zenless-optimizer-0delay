@@ -51,6 +51,17 @@ describe('test @zenless-optimizer/common/util/compress', function () {
         compressToB64Gzip(json).length
       )
     })
+    it('compresses deterministically (no timestamp in the gzip header)', () => {
+      // fflate defaults the gzip mtime to `Date.now()`, so without an explicit
+      // `mtime: 0` the same JSON compressed in different seconds differs (and
+      // payload-equality checks flake). Bytes 4-7 of a gzip header are MTIME.
+      const mtime = (bytes: string) =>
+        [4, 5, 6, 7].map((i) => bytes.charCodeAt(i))
+      expect(mtime(compressToGzipString(json).slice(2))).toEqual([0, 0, 0, 0])
+      expect(mtime(atob(compressToB64Gzip(json)))).toEqual([0, 0, 0, 0])
+      expect(compressToGzipString(json)).toBe(compressToGzipString(json))
+      expect(compressToB64Gzip(json)).toBe(compressToB64Gzip(json))
+    })
     it('throws on malformed input', () => {
       expect(() => decompressGzipString('g:!!!not-gzip!!!')).toThrow()
     })

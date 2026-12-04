@@ -13,9 +13,15 @@ function b64ToU8(b64: string): Uint8Array {
   return bytes
 }
 
-/** gzip-compress a JSON string and encode as base64 for localStorage */
+/**
+ * gzip-compress a JSON string and encode as base64 for localStorage.
+ *
+ * `mtime: 0` keeps the output deterministic: fflate otherwise stamps the
+ * current second into the gzip header, so the same JSON compressed twice can
+ * differ (and tests that compare payloads across a second boundary flake).
+ */
 export function compressToB64Gzip(json: string): string {
-  return u8ToB64(gzipSync(strToU8(json)))
+  return u8ToB64(gzipSync(strToU8(json), { mtime: 0 }))
 }
 
 /** decode a base64 gzip string (produced by {@link compressToB64Gzip}) back to JSON */
@@ -37,7 +43,10 @@ export const gzipStringPrefix = 'g:'
  * compressed byte), prefixed with {@link gzipStringPrefix}.
  */
 export function compressToGzipString(json: string): string {
-  return gzipStringPrefix + strFromU8(gzipSync(strToU8(json)), true)
+  // Deterministic output, see `compressToB64Gzip`.
+  return (
+    gzipStringPrefix + strFromU8(gzipSync(strToU8(json), { mtime: 0 }), true)
+  )
 }
 
 /** Whether `str` was produced by {@link compressToGzipString} */

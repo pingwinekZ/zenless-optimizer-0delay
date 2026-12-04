@@ -97,14 +97,10 @@ describe('SlotStorage', () => {
 
   it('does not clobber a slot that was never opened for writing', () => {
     const target = createMockStorage()
-    target.setItem(
-      SLOT_KEY,
-      compressToGzipString(JSON.stringify(makeEntries(1)))
-    )
+    const payload = compressToGzipString(JSON.stringify(makeEntries(1)))
+    target.setItem(SLOT_KEY, payload)
     SlotStorage.open(SLOT_KEY, target, 'zzz')
-    expect(target.getItem(SLOT_KEY)).toBe(
-      compressToGzipString(JSON.stringify(makeEntries(1)))
-    )
+    expect(target.getItem(SLOT_KEY)).toBe(payload)
   })
 
   it('exposes a compatible DBStorage surface', () => {
