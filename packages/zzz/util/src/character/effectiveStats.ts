@@ -701,10 +701,11 @@ const characterPlans: Record<CharacterKey, CharacterPlan> = {
     substatWeights: { hp_: 1.5, hp: 1.2, crit_: 1.0, crit_dmg_: 1.0 },
     mainStats: { 4: ['hp_'], 5: ['hp_'], 6: ['enerRegen_'] },
   },
+  // HP% and flat HP stop mattering at 26000 initial HP.
   Robin: {
     effectiveStats: ['hp_', 'hp', 'crit_', 'crit_dmg_'],
-    substatWeights: { hp_: 1.5, hp: 1.2, crit_: 1.0, crit_dmg_: 1.0 },
-    mainStats: { 4: ['hp_'], 5: ['hp_'], 6: ['enerRegen_', 'hp_'] },
+    substatWeights: { hp_: 1.5, hp: 1.3, crit_: 1.0, crit_dmg_: 1.0 },
+    mainStats: { 4: ['hp_'], 5: ['hp_'], 6: ['impact_', 'hp_'] },
   },
 
   // ═══ Rupture characters ═══
@@ -875,38 +876,43 @@ const characterPlans: Record<CharacterKey, CharacterPlan> = {
     },
   },
   Sigrid: DPS,
+  // CRIT Rate stops mattering at 100% CRIT Rate in combat.
   Severian: {
     effectiveStats: ['crit_', 'crit_dmg_', 'atk_', 'pen', 'atk'],
     substatWeights: {
       crit_: 1.5,
-      crit_dmg_: 1.5,
+      crit_dmg_: 1.4,
       atk_: 1.2,
       pen: 1.0,
-      atk: 1.0,
+      atk: 0.8,
     },
     mainStats: {
-      4: ['crit_', 'crit_dmg_'],
-      5: ['wind_dmg_', 'atk_', 'pen_'],
+      4: ['crit_'],
+      5: ['pen_'],
       6: ['atk_'],
     },
   },
   Phoenix: {
     effectiveStats: ['anomProf', 'atk_', 'pen', 'atk'],
     substatWeights: { anomProf: 1.5, atk_: 1.2, pen: 1.0, atk: 1.0 },
-    mainStats: { 4: ['anomProf'], 5: ['fire_dmg_', 'pen_'], 6: ['anomMas_'] },
+    mainStats: {
+      4: ['anomProf'],
+      5: ['fire_dmg_', 'pen_', 'atk_'],
+      6: ['anomMas_'],
+    },
   },
   Sunbringer: {
-    effectiveStats: ['crit_', 'crit_dmg_', 'def_', 'pen', 'def'],
+    effectiveStats: ['crit_', 'def_', 'crit_dmg_', 'pen', 'def'],
     substatWeights: {
       crit_: 1.5,
-      crit_dmg_: 1.4,
-      def_: 1.3,
+      def_: 1.4,
+      crit_dmg_: 1.3,
       pen: 1.0,
       def: 0.8,
     },
     mainStats: {
-      4: ['crit_', 'crit_dmg_'],
-      5: ['pen_', 'fire_dmg_'],
+      4: ['crit_'],
+      5: ['fire_dmg_'],
       6: ['def_'],
     },
   },
