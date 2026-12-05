@@ -506,4 +506,287 @@ describe('parseBuffDescription', () => {
       }),
     ])
   })
+
+  it('parses "<Attribute> DMG RES" as a typed RES ignore (Rending Gale)', () => {
+    const desc =
+      "· <color=#FFFFFF>Attack</color> specialty Agents' <color=#A6C5FD>Wind DMG</color> increases by 30% and CRIT DMG increases by 40%.\n· After an Agent uses <color=#FFFFFF>EX Special Attack</color>, attacks ignore 20% of the enemy's <color=#A6C5FD>Wind DMG RES</color> on hit for 15s; repeated triggers reset the duration."
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats.filter((s) => s.tag.q === 'resIgn_')).toEqual([
+      expect.objectContaining({
+        tag: { q: 'resIgn_', qt: 'combat', attribute: 'wind' },
+        value: 20,
+        conditional: true,
+      }),
+    ])
+    // The ignored RES must not also be read as a plain damage buff.
+    expect(bonusStats.filter((s) => s.tag.q === 'dmg_')).toEqual([
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', attribute: 'wind' },
+        value: 30,
+      }),
+    ])
+  })
+
+  it('scopes each entry of a shared "<Attribute> DMG RES" list (Thunderfire Starburn)', () => {
+    const desc =
+      "· <color=#FFFFFF>Armorer</color> specialty Agents' DEF increases by 15%, and Sharp DMG increases by 15%.\n· When an Agent's attack hits an enemy, it ignores 10% of the enemy's <color=#FF5521>Fire DMG RES</color> and <color=#2EB6FF>Electric DMG RES</color>."
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats.filter((s) => s.tag.q === 'resIgn_')).toEqual([
+      expect.objectContaining({
+        tag: { q: 'resIgn_', qt: 'combat', attribute: 'fire' },
+        value: 10,
+        conditional: true,
+      }),
+      expect.objectContaining({
+        tag: { q: 'resIgn_', qt: 'combat', attribute: 'electric' },
+        value: 10,
+        conditional: true,
+      }),
+    ])
+    expect(bonusStats.filter((s) => s.tag.q === 'dmg_')).toEqual([])
+  })
+
+  it('keeps an All-Attribute ignore untyped next to a typed one (Straight Breach)', () => {
+    const desc =
+      "· Agent DEF increases by 20%, and Sharp DMG increases by 10%.\n· When an <color=#FFFFFF>Armorer</color> specialty Agent hits an enemy, the attack ignores 15% of the enemy's All-Attribute DMG RES and 15% of their <color=#FF5521>Fire DMG RES</color>. After <color=#FFFFFF>Defensive Assist</color> hits an enemy, it also builds up 5% Daze on the target."
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats).toEqual([
+      expect.objectContaining({
+        tag: { q: 'def_', qt: 'combat' },
+        value: 20,
+      }),
+      expect.objectContaining({
+        tag: { q: 'sharp_dmg_', qt: 'combat' },
+        value: 10,
+      }),
+      expect.objectContaining({
+        tag: { q: 'resIgn_', qt: 'combat' },
+        value: 15,
+        conditional: true,
+        specialty: 'armorer',
+      }),
+      expect.objectContaining({
+        tag: { q: 'resIgn_', qt: 'combat', attribute: 'fire' },
+        value: 15,
+        conditional: true,
+        specialty: 'armorer',
+      }),
+    ])
+  })
+
+  it('does not scope a whole-squad RES ignore to the trigger specialty (Peak)', () => {
+    const desc =
+      "· When a <color=#FFFFFF>Defense</color> specialty Agent is in the squad, the whole squad's DEF <color=#2BAD00>increases by 10%</color>, and attacks ignore <color=#2BAD00>10%</color> of enemy <color=#FF5521>Fire DMG RES</color> on hit. This effect cannot stack.\n· After an <color=#FFFFFF>Armorer</color> specialty Agent triggers a critical hit, they restore <color=#2BAD00>300 Decibels</color>, and their Sharp DMG <color=#2BAD00>increases by 10%</color> for 15s. Repeated triggers reset the duration. The Decibel recovery effect can trigger once every 15s."
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats.filter((s) => s.tag.q === 'resIgn_')).toEqual([
+      expect.objectContaining({
+        tag: { q: 'resIgn_', qt: 'combat', attribute: 'fire' },
+        value: 10,
+        conditional: true,
+      }),
+    ])
+    expect(bonusStats.filter((s) => s.tag.q === 'resIgn_')[0].specialty).toBe(
+      undefined
+    )
+    expect(
+      bonusStats.find((s) => s.tag.q === 'def_')?.specialty
+    ).toBeUndefined()
+    // "their Sharp DMG" belongs to the Armorer agent that triggered it.
+    expect(bonusStats.filter((s) => s.tag.q === 'sharp_dmg_')).toEqual([
+      expect.objectContaining({
+        tag: { q: 'sharp_dmg_', qt: 'combat' },
+        value: 10,
+        conditional: true,
+        specialty: 'armorer',
+      }),
+    ])
+  })
+
+  it('applies the "N stacks max" cap and drops "takes N% less DMG" (Fractured Core)', () => {
+    const desc =
+      "· Using Defensive Assist to break the Boss's enhanced part or stunning its split clones grants 1 stack of Fractured Core. Each stack increases the Boss's <color=#2BAD00>Stun DMG Multiplier by 10%</color> and grants the whole squad <color=#2BAD00>15% bonus Sharp DMG</color>. 2 stacks max.\nThe Boss takes <color=#2BAD00>40% less Anomaly DMG</color>."
+    const { bonusStats, enemyStats } = parseBuffDescription(desc)
+    // The "2 stacks max" cap is stated in a later sentence, and the enemy
+    // taking less damage is not a player buff.
+    expect(bonusStats).toEqual([
+      expect.objectContaining({
+        tag: { q: 'sharp_dmg_', qt: 'combat' },
+        value: 30,
+      }),
+    ])
+    expect(enemyStats).toEqual([
+      expect.objectContaining({ tag: { q: 'stun_' }, value: 20 }),
+    ])
+
+    // A cap inside the effect's own sentence is applied as well.
+    expect(
+      parseBuffDescription(
+        "· Each stack increases the Boss's Stun DMG Multiplier by 10%, 2 stacks max."
+      ).enemyStats
+    ).toEqual([expect.objectContaining({ tag: { q: 'stun_' }, value: 20 })])
+  })
+
+  it('drops "DMG taken by <part>" instead of reading it as a DMG buff (Blight Mark)', () => {
+    const desc =
+      "· When an Agent inflicts an <color=#FFFFFF>Attribute Anomaly</color> on an enemy, the target enemy gains 1 stack of <color=#FFFFFF>Blight Mark</color> of the corresponding attribute for 10s. <color=#FFFFFF>Blight Mark</color> can stack up to 3 times, and repeated triggers of the same attribute's <color=#FFFFFF>Blight Mark</color> reset the duration.\n· For each stack of <color=#FFFFFF>Blight Mark</color> an enemy has, Attribute Anomaly DMG they take <color=#2BAD00> increases by 10%</color>, and DMG taken by <Term:2000001>Corruptive Barrier</Term> <color=#2BAD00> increases by 25%</color>.\n· When an enemy's Gash is removed upon <color=#FFFFFF>Maim</color> finalization, Sharp DMG dealt by the whole squad <color=#2BAD00> increases by 40%</color>, and DMG taken by <Term:2000001>Corruptive Barrier</Term> <color=#2BAD00> increases by 25%</color>, stacking up to 2 times and lasting 60s. Repeated triggers reset the duration.\n· When <color=#FFFFFF>Impaired</color> or <color=#FFFFFF>Shutdown</color> is inflicted on an enemy, the whole squad's Anomaly Proficiency <color=#2BAD00>increases by 40</color> and Laceration DMG <color=#2BAD00> increases by 15%</color> for 15s. Repeated triggers reset the duration."
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats).toEqual([
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', damageType1: 'anomaly' },
+        value: 30,
+      }),
+      expect.objectContaining({
+        tag: { q: 'sharp_dmg_', qt: 'combat' },
+        value: 80,
+        conditional: true,
+      }),
+      expect.objectContaining({
+        tag: { q: 'anomProf', qt: 'combat' },
+        value: 40,
+        conditional: true,
+      }),
+      expect.objectContaining({
+        tag: { q: 'laceration_dmg_', qt: 'combat' },
+        value: 15,
+        conditional: true,
+      }),
+    ])
+  })
+
+  it('parses decimal values (Temper)', () => {
+    const desc =
+      "· <color=#FFFFFF>Armorer</color> specialty Agents' DEF <color=#2BAD00>increases by 7.5%</color>, and their <color=#FF5521>Fire DMG</color> <color=#2BAD00>increases by 35%</color>.\n· When an Agent triggers a critical hit, Laceration DMG <color=#2BAD00>increases by 10%</color> for 5s. Repeated triggers reset the duration."
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats.find((s) => s.tag.q === 'def_')).toMatchObject({
+      value: 7.5,
+      specialty: 'armorer',
+    })
+    expect(bonusStats.find((s) => s.tag.q === 'dmg_')).toMatchObject({
+      tag: { q: 'dmg_', qt: 'combat', attribute: 'fire' },
+      value: 35,
+      specialty: 'armorer',
+    })
+  })
+
+  it('parses "N% <Attribute> DMG" with its Attribute (Pierce)', () => {
+    const desc =
+      '· <color=#FFFFFF>Armorer</color> specialty Agents gain <color=#2BAD00>20%</color> <color=#FF5521>Fire DMG</color> and <color=#2BAD00>20%</color> Sharp DMG. After an attack hits an enemy, it increases their Stun DMG Multiplier by <color=#2BAD00>15%</color> for 10s. Repeated triggers reset the duration, and this effect cannot stack.\n· When an Agent triggers <color=#FFFFFF>Maim</color>, they restore <color=#2BAD00>300 Decibels</color>. This effect can trigger once every 10s.'
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(
+      bonusStats.filter((s) => s.tag.q === 'dmg_' || s.tag.q === 'sharp_dmg_')
+    ).toEqual([
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', attribute: 'fire' },
+        value: 20,
+        specialty: 'armorer',
+      }),
+      expect.objectContaining({
+        tag: { q: 'sharp_dmg_', qt: 'combat' },
+        value: 20,
+        specialty: 'armorer',
+      }),
+    ])
+  })
+
+  it('parses "reduces by" enemy stat shreds (Ionize)', () => {
+    const desc =
+      "· <color=#FFFFFF>Anomaly</color> specialty Agents deal <color=#2BAD00>10% more</color> Attribute Anomaly DMG and <color=#2BAD00>30% more</color> <color=#FFFFFF>Disorder</color> DMG.\n· When an Agent inflicts <color=#2EB6FF>Electric Anomaly</color> on an enemy, the enemy's DEF <color=#2BAD00>reduces by 25%</color> and All-Attribute DMG RES <color=#2BAD00>reduces by 10%</color> for 15s. Repeated triggers reset the duration."
+    const { enemyStats } = parseBuffDescription(desc)
+    expect(enemyStats).toEqual([
+      expect.objectContaining({ tag: { q: 'defRed_' }, value: 25 }),
+      expect.objectContaining({ tag: { q: 'resRed_' }, value: 10 }),
+    ])
+  })
+
+  it('keeps every Attribute of a shared list after an earlier increase (Encircle)', () => {
+    const desc =
+      "· <color=#FFFFFF>Anomaly</color> specialty Agents' ATK <color=#2BAD00>increases by 15%</color>, and their <color=#98EFF0>Ice DMG</color> as well as <color=#FE437E>Ether DMG</color> <color=#2BAD00>increase by 30%</color>.\n· <color=#FFFFFF>Anomaly</color> specialty Agents' <color=#FFFFFF>Disorder</color> DMG <color=#2BAD00>increases by 35%</color>, and their <color=#FFFFFF>Abloom</color> DMG <color=#2BAD00>increases by 20%</color>."
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats.find((s) => s.tag.q === 'atk_')).toMatchObject({
+      value: 15,
+      specialty: 'anomaly',
+    })
+    expect(bonusStats.filter((s) => s.tag.q === 'dmg_')).toEqual([
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', attribute: 'ice' },
+        value: 30,
+        specialty: 'anomaly',
+      }),
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', attribute: 'ether' },
+        value: 30,
+        specialty: 'anomaly',
+      }),
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', damageType1: 'disorder' },
+        value: 35,
+        specialty: 'anomaly',
+      }),
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', damageType1: 'abloom' },
+        value: 20,
+        specialty: 'anomaly',
+      }),
+    ])
+  })
+
+  it('parses per-stack "<Type> DMG taken by N%" with decimals (Girtablullu)', () => {
+    const desc =
+      "· Whenever an Agent inflicts an Anomaly on the Boss, they apply 1 stack of Shadow to it. Each stack of Shadow increases the Boss's <color=#2BAD00>Anomaly DMG taken by 7.5%</color> and additionally increases its Vortex DMG taken <color=#2BAD00>by 5%</color> for <color=#2BAD00>10s</color>. Shadow can stack up to <color=#2BAD00>3 times</color>. The duration of each stack is calculated separately."
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats).toEqual([
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', damageType1: 'anomaly' },
+        value: 22.5,
+      }),
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', damageType1: 'vortex' },
+        value: 15,
+      }),
+    ])
+  })
+
+  it('keeps the specialty for clauses before a whole-squad clause (Fiery Purgatory)', () => {
+    const desc =
+      '· Agent <color=#FF5521>Fire DMG</color> increases by 30%.\n· After an <color=#FFFFFF>Armorer</color> specialty Agent uses <color=#FFFFFF>EX Special Attack</color>, their DEF increases by 10%, Sharp DMG increases by 20%, and Daze dealt by the whole squad increases by 20% for 15s. Repeated triggers reset the duration.'
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats.find((s) => s.tag.q === 'def_')).toMatchObject({
+      value: 10,
+      conditional: true,
+      specialty: 'armorer',
+    })
+    expect(bonusStats.find((s) => s.tag.q === 'sharp_dmg_')).toMatchObject({
+      value: 20,
+      conditional: true,
+      specialty: 'armorer',
+    })
+    // "Daze dealt by the whole squad" is not the Armorer agent's own buff.
+    expect(bonusStats.find((s) => s.tag.q === 'dazeInc_')?.specialty).toBe(
+      undefined
+    )
+  })
+
+  it('keeps Basic Attack DMG typed after an ignore clause (Gale-Riding Breakthrough)', () => {
+    const desc =
+      "· <color=#FFFFFF>Attack</color> specialty Agents' <color=#A6C5FD>Wind DMG</color> increases by 30%, and their ATK increases by 10%.\n· After an Agent uses <color=#FFFFFF>EX Special Attack</color>, attacks ignore 20% of the enemy's <color=#A6C5FD>Wind DMG RES</color> on hit, and <color=#FFFFFF>Basic Attack</color> DMG increases by 40%, lasting 15s. Repeated triggers reset the duration."
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats.filter((s) => s.tag.q === 'resIgn_')).toEqual([
+      expect.objectContaining({
+        tag: { q: 'resIgn_', qt: 'combat', attribute: 'wind' },
+        value: 20,
+      }),
+    ])
+    expect(bonusStats.filter((s) => s.tag.q === 'dmg_')).toEqual([
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', attribute: 'wind' },
+        value: 30,
+        specialty: 'attack',
+      }),
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', damageType1: 'basic' },
+        value: 40,
+        conditional: true,
+      }),
+    ])
+  })
 })
