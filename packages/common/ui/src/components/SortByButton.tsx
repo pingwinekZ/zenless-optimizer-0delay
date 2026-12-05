@@ -26,7 +26,7 @@ export function SortByButton<Key extends string>({
         <DropdownButton
           title={
             <Trans t={t} i18nKey={`sortMap.${value}`}>
-              {{ value: t(`sortMap.${value}`) }}
+              {{ value: t(`sortMap.${value}` as any) }}
             </Trans>
           }
         >
@@ -36,7 +36,7 @@ export function SortByButton<Key extends string>({
               disabled={value === key}
               onClick={() => onChange(key)}
             >
-              {t(`sortMap.${key}`)}
+              {t(`sortMap.${key}` as any)}
             </Menu.Item>
           ))}
         </DropdownButton>
