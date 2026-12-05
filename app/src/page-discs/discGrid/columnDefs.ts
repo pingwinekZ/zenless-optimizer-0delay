@@ -18,6 +18,11 @@ import {
 } from './cellRenderers'
 
 const VALUE_KEYS = ['scoreCurrent', 'scoreMaxPotential'] as const
+
+// A substat holds at most 6 rolls, so the tint scale is absolute rather than
+// normalized per column: one roll is always the darkest shade.
+const SUBSTAT_ROLL_MIN = 1
+const SUBSTAT_ROLL_MAX = 6
 type ValueKey = (typeof VALUE_KEYS)[number]
 
 export function buildDiscAggregations(rowData: ScoredDisc[]) {
@@ -123,6 +128,15 @@ export function buildSubstatColDefs(t: TFunction): ColDef<ScoredDisc>[] {
         return sub.upgrades
       },
       valueFormatter: formatSubstat,
+      cellStyle: (p) => {
+        const v = p.value
+        if (typeof v !== 'number') return undefined
+        return Gradient.getDiscCellStyle(
+          v,
+          SUBSTAT_ROLL_MIN,
+          SUBSTAT_ROLL_MAX
+        ) as any
+      },
       flex: 1,
       minWidth: 50,
     }
