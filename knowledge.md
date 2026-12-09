@@ -4,17 +4,18 @@ Zenless Zone Zero (ZZZ) optimizer web app — fork/frankenstein of [hsr-optimize
 
 ## Stack
 
-- React 19 + TypeScript (strict), **Nx 23** monorepo, **Vite 8** build
+- React 19 + TypeScript (strict), **Nx 24** monorepo, **Vite 8** build
 - UI: **Mantine v9** (`@mantine/*`, postcss-preset-mantine), Tabler icons, ag-grid, recharts
 - State: Zustand v5; validation: zod; i18n: i18next (browser language detection)
-- Extras: tesseract.js (disc scanner OCR), WebGPU solver (`app/src/page-webgpu`, `app/webgpu-harness.html`), Cypress e2e, Playwright WebGPU e2e
+- Extras: tesseract.js (disc scanner OCR), WebGPU solver (`packages/game-opt/solver-webgpu`) with the `app/webgpu-harness.html` parity harness and the `app/tests/playwright/webgpu-e2e.ts` script. Cypress is installed but has no test project.
 - Package manager: **bun** (`bun.lock`). Never use npm/yarn.
 
 ## Layout
 
 - `app/` — frontend app, Nx project `zzz-frontend` (Vite + React + Mantine)
-- `app/src/<module>/` — ZZZ-specific code: `db`, `formula`, `solver`, `stats`, `pages/*`, `dm`, `schema`, `util`, `disc-scanner`, etc.
-- `app/src/dm/NanokaData` — **git submodule** (datamine data)
+- `app/src/` — shell and pages: `app/` (router, layout, nav), `page-characters/`, `page-discs/`, `page-optimize/`, `goonCorner/`
+- `packages/zzz/` — ZZZ domain libs: `db`, `formula`, `formula-ui`, `solver`, `stats`, `consts`, `schema`, `assets`, `dm`, `ui`, `page-*`
+- `packages/zzz/dm/src/NanokaData` — **git submodule** (datamine data)
 - `packages/common/` — shared utilities (database, UI, pipeline, localization, Nx plugin)
 - `packages/game-opt/` — optimizer logic (engine, formula, solver, sheet-ui)
 - `packages/pando/engine/` — Pando calculation engine
@@ -23,7 +24,7 @@ Zenless Zone Zero (ZZZ) optimizer web app — fork/frankenstein of [hsr-optimize
 ## Commands (run via bun / npx nx)
 
 ```bash
-bun run mini-ci                    # Local CI: biome format+organize-imports (write) → nx affected eslint:lint → nx affected typecheck,test
+bun run mini-ci                    # Local CI: biome format+organize-imports (write) → nx affected eslint:lint → test → typecheck
 bun nx serve zzz-frontend          # Dev server on :4200
 bun nx build zzz-frontend          # Build frontend
 bun run test                       # nx run-many -t test (all)
@@ -43,8 +44,8 @@ Single package: `npx nx test <project>`, `npx nx typecheck <project>`, `npx nx e
 - **Formatter: Biome** — single quotes, `asNeeded` semicolons, trailing commas es5, 2-space indent, LF, 80-char width. Biome **linter is disabled**.
 - **Linter: ESLint** — `@nx/typescript`, `unused-imports` (unused imports are errors), `@nx/enforce-module-boundaries`.
 - **TypeScript strict** with `exactOptionalPropertyTypes`, `noImplicitReturns`, `noPropertyAccessFromIndexSignature`.
-- **Tests**: Jest by default; Vitest where a `vitest.config.ts` exists (`pando/engine`, `zzz-frontend`). Files are `*.spec.ts` / `*.test.ts`.
-- Doc sites: `packages/pando/engine/doc/`, `packages/pando/doc/`, `packages/game-opt/doc/overview.md`, `app/src/formula/doc/` (api.md, glue.md, tags.md).
+- **Tests**: `bun test` only. Specs may `import { describe, expect, it } from 'vitest'` because `bun test` aliases `vitest` to `bun:test`, and only inside the runner. Files are `*.spec.ts` / `*.test.ts`.
+- Docs: `doc/architecture.md`, `doc/character-sheet-description-guide.md`, `docs/updating-for-a-new-zzz-version.md`, `docs/dev/`, `packages/pando/engine/doc/`, `packages/pando/doc/`, `packages/game-opt/doc/overview.md`.
 - Full agent-conventions doc (subagents, skills, routing rules) lives in `AGENTS.md`.
 
 ## Gotchas

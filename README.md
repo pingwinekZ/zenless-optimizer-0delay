@@ -59,8 +59,8 @@ bun run update-dm                  # git submodule update --remote
 - `packages/pando/engine/doc/` — Pando engine architecture (tags, nodes, propagation, optimization)
 - `packages/pando/doc/` — Pando calculation model (name-scoped buffs, damage survey)
 - `packages/game-opt/doc/overview.md` — game-opt layer (typed authoring API, solver)
-- `docs/dev/character-wengine-implementation-guide.md` — adding characters/W-Engines
-- `docs/dev/formula-ui-character-sheet-guide.md` — formula UI sheets
+- `doc/` — ZZZ domain docs (`architecture.md`, `character-sheet-description-guide.md`)
+- `docs/` — dev guides (`dev/character-wengine-implementation-guide.md`, `dev/formula-ui-character-sheet-guide.md`, `dev/buff-conditional-naming-guide.md`) and `updating-for-a-new-zzz-version.md`
 - `gpusolver.md` — WebGPU solver design notes
 
 ## License

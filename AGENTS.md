@@ -142,7 +142,8 @@ Key docs scattered across libs (READMEs in each lib directory give quick intros)
 - `packages/pando/engine/doc/` — Pando engine architecture (tags, nodes, usage, propagation, optimization, customization)
 - `packages/pando/doc/` — Pando calculation model (name-scoped buffs, damage survey)
 - `packages/game-opt/doc/overview.md` — game-opt layer (typed authoring API, solver)
-- `app/src/formula/doc/` — ZZZ formula authoring (api.md, glue.md, tags.md)
+- `doc/` — ZZZ domain docs (`architecture.md`, `character-sheet-description-guide.md`)
+- `docs/` — dev guides (`dev/character-wengine-implementation-guide.md`, `dev/formula-ui-character-sheet-guide.md`, `dev/buff-conditional-naming-guide.md`) and `updating-for-a-new-zzz-version.md`
 
 ## Gotchas
 

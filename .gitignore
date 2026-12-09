@@ -42,6 +42,9 @@ Thumbs.db
 .fribbels-hsr-optimizer
 hsr-optimizer
 
+# local scratch: personal exports and notes (not part of the project)
+local/
+
 # local desktop app data (never commit SQLite databases)
 .freebuff/
 *.db
