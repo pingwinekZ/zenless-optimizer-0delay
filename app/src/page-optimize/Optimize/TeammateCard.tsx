@@ -9,12 +9,7 @@ import {
   Text,
 } from '@mantine/core'
 import { useBoolState } from '@zenless-optimizer/common/react-util'
-import { ImgIcon } from '@zenless-optimizer/common/ui'
-import {
-  characterAsset,
-  discDefIcon,
-  wengineAsset,
-} from '@zenless-optimizer/zzz/assets'
+import { characterAsset, wengineAsset } from '@zenless-optimizer/zzz/assets'
 import type {
   CharacterKey,
   DiscSetKey,
@@ -35,7 +30,6 @@ import { getCharStat } from '@zenless-optimizer/zzz/stats'
 import {
   CharacterName,
   CharacterSingleSelectionModal,
-  DiscSetName,
   WengineName,
   WengineSelectionModal,
 } from '@zenless-optimizer/zzz/ui'
@@ -112,7 +106,6 @@ export function TeammateCard({
   // Get teammate's equipped discs and compute active set bonuses
   const teammateDiscs = useDiscs(teammate?.equippedDiscs)
   const activeSets = useDiscSets(teammateDiscs)
-  const hasDiscInfo = Object.keys(activeSets).length > 0
   const hasDiscConditionals = useMemo(() => {
     // A 4p set implies the 2p effect is also active, so include both blocks
     // when scanning for conditionals. Only the matching block's conditionals
@@ -258,30 +251,6 @@ export function TeammateCard({
                   minHeight: 0,
                 }}
               >
-                {/* Equipped disc sets display */}
-                <Flex direction="column" w="100%" gap={4} mb={6}>
-                  {hasDiscInfo ? (
-                    Object.entries(activeSets).map(([setKey, count]) => (
-                      <Flex key={setKey} align="center" gap={4}>
-                        <ImgIcon src={discDefIcon(setKey)} size={1.5} />
-                        <Text
-                          size="xs"
-                          lineClamp={1}
-                          style={{ flex: 1, lineHeight: '18px' }}
-                        >
-                          <DiscSetName setKey={setKey as any} />
-                        </Text>
-                        <Text size="xs" c="dimmed" style={{ flexShrink: 0 }}>
-                          {count}p
-                        </Text>
-                      </Flex>
-                    ))
-                  ) : (
-                    <Text size="xs" c="dimmed" ta="center">
-                      No disc sets
-                    </Text>
-                  )}
-                </Flex>
                 {hasDiscConditionals ? (
                   <DiscConditionalsDisplay
                     activeSets={activeSets}

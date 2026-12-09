@@ -14,7 +14,6 @@ import {
 } from '@zenless-optimizer/zzz/formula-ui/char/sheetUtil'
 import { getCharStat } from '@zenless-optimizer/zzz/stats'
 import { useMemo } from 'react'
-import { useTranslation } from 'react-i18next'
 import { HeaderText } from '../layout'
 import {
   CharacterConditionalRow,
@@ -47,7 +46,6 @@ export function CharacterConditionalsDisplay({
   teammateKey?: CharacterKey
 }) {
   const mainChar = useCharacterContext()!
-  const { t } = useTranslation('charNames_gen')
   const { database } = useDatabaseContext()
   const team = useTeam(mainChar.key)
   const effectiveMindscape = mindscapeOverride ?? mainChar.mindscape
@@ -245,6 +243,7 @@ export function CharacterConditionalsDisplay({
     )
     return (
       <Flex direction="column" gap={5}>
+        <HeaderText>Character Conditionals</HeaderText>
         {fluxedElementRow}
         <Text size="xs" c="dimmed">
           No conditionals
@@ -256,6 +255,7 @@ export function CharacterConditionalsDisplay({
   if (sectionGroups.length === 0) {
     return (
       <Flex direction="column" gap={5}>
+        <HeaderText>Character Conditionals</HeaderText>
         {fluxedElementRow}
         <Text size="xs" c="dimmed">
           No conditionals
@@ -268,7 +268,7 @@ export function CharacterConditionalsDisplay({
     <EffectiveMindscapeContext.Provider value={effectiveMindscape}>
       <AbilityGateContext.Provider value={abilityGateActive}>
         <Flex direction="column" gap={5}>
-          <HeaderText>{t(characterKey)} Conditionals</HeaderText>
+          <HeaderText>Character Conditionals</HeaderText>
           {fluxedElementRow}
           {sectionGroups.map((group) => (
             <Box key={group.sectionKey}>

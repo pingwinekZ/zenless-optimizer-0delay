@@ -119,6 +119,13 @@ export function ActionBreakdown({
                       >
                         {Math.floor(entry.value).toLocaleString()}
                       </Text>
+                      <Text
+                        size="xs"
+                        c="dimmed"
+                        style={{ textAlign: 'right', width: 50 }}
+                      >
+                        {percentOfTotal(entry.value, totalDmg)}
+                      </Text>
                     </Group>
                   </Box>
                 )
@@ -232,6 +239,12 @@ export function ActionBreakdown({
       </Box>
     </CardThemed>
   )
+}
+
+/** Share of the rotation's total damage, matching the Total row's column. */
+function percentOfTotal(value: number, total: number): string {
+  if (!(total > 0)) return '—'
+  return `${((value / total) * 100).toFixed(1)}%`
 }
 
 function FormulaLabel({ tag }: { tag: Tag }) {

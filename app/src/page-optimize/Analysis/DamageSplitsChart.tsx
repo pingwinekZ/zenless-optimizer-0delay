@@ -151,6 +151,9 @@ export function DamageSplitsChart({
         <Tooltip
           cursor={{ fill: 'rgba(255, 255, 255, 0.04)' }}
           content={<ChartTooltip />}
+          // Without this the wrapper slides from its last position to the
+          // cursor over 400ms, which reads as the popup drifting in from the left.
+          isAnimationActive={false}
         />
         <Bar dataKey="value" maxBarSize={BAR_HEIGHT} isAnimationActive={false}>
           {data.map((datum) => (

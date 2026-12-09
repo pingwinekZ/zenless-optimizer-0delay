@@ -81,7 +81,8 @@ export function DamageTagPieChart({
                 <Cell key={slice.damageType} fill={slice.fill} />
               ))}
             </Pie>
-            <Tooltip content={<ChartTooltip />} />
+            {/* No slide-in: the popup should sit under the cursor at once. */}
+            <Tooltip content={<ChartTooltip />} isAnimationActive={false} />
           </PieChart>
         </ResponsiveContainer>
         <Flex direction="column" gap={4}>

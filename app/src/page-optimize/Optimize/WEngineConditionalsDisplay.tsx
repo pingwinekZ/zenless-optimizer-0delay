@@ -13,6 +13,7 @@ import { conditionals, own } from '@zenless-optimizer/zzz/formula'
 import { useZzzCalcContext } from '@zenless-optimizer/zzz/formula-ui'
 import { getCharStat } from '@zenless-optimizer/zzz/stats'
 import { useContext, useMemo } from 'react'
+import { HeaderText } from '../layout'
 import {
   WengineConditionalRow,
   WenginePassiveFieldRow,
@@ -85,6 +86,7 @@ export function WEngineConditionalsDisplay({
   if (!wengineKey) {
     return (
       <Flex direction="column" gap={5}>
+        <HeaderText>W-Engine Conditionals</HeaderText>
         <Text size="sm" c="dimmed">
           No W-Engine equipped.
         </Text>
@@ -103,6 +105,7 @@ export function WEngineConditionalsDisplay({
   if (condEntries.length === 0 && !hasPassives)
     return (
       <Flex direction="column" gap={5}>
+        <HeaderText>W-Engine Conditionals</HeaderText>
         <Text size="sm" c="dimmed">
           No conditionals for this W-Engine.
         </Text>
@@ -111,6 +114,7 @@ export function WEngineConditionalsDisplay({
 
   return (
     <Flex direction="column" gap={5}>
+      <HeaderText>W-Engine Conditionals</HeaderText>
       {/* Render passive (always-active) team-wide buffs */}
       {showPassives && hasPassives && (
         <Flex direction="column" gap={4}>
