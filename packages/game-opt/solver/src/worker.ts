@@ -145,7 +145,10 @@ function compile(
   const constraints = minimum.map((m, i) => !!i && `${m}>${nodeNames[i]}`) // exclude opt threshold
   const ids = cs.map((c) => `${c}['id']`)
 
-  const lenCheck = `if(${cleanThreshold}<out.length){
+  // Trim only when `out` holds more than `topN` results, so that
+  // `out[topN - 1]` always exists. `2 * topN` keeps the trimming amortized.
+  const trimAt = Math.max(cleanThreshold, 2 * topN)
+  const lenCheck = `if(${trimAt}<out.length){
   out.sort((a,b)=>b.value-a.value).splice(${topN})
   m=out[${topN - 1}].value
 }`

@@ -36,12 +36,6 @@ export class Solver<ID extends string | number> {
   constructor(cfg: SolverConfig<ID>) {
     const { progress } = this
     const { topN, numWorkers, setProgress } = cfg
-    const workers = [...Array(numWorkers)].map(
-      () =>
-        new Worker(new URL('./workerHandle.ts', import.meta.url), {
-          type: 'module',
-        })
-    )
 
     const beforeCount = buildCount(cfg.candidates)
     const pruned = prune(cfg.nodes, cfg.candidates, 'q', cfg.minimum, topN)
@@ -59,7 +53,6 @@ export class Solver<ID extends string | number> {
     )
     progress.remaining = afterCount
     progress.skipped = beforeCount - afterCount
-    progress.skipped = buildCount(cfg.candidates) - progress.remaining
     if (progress.remaining > Number.MAX_SAFE_INTEGER)
       // We use `remaining` to detect completion. Its accurate
       // bookkeeping is essential to ensure this actually halts.
@@ -67,7 +60,6 @@ export class Solver<ID extends string | number> {
 
     this.topN = topN
     this.optThreshold = minimum[0]
-    this.info = new Map(workers.map((w) => [w, { builds: [] }]))
     const ids = candidates.map((cnds) => cnds.map((c) => c.id))
     this.state = { ty: 'work', works: [{ ids, count: progress.remaining }] }
     this.report = () => setProgress({ ...progress })
@@ -75,18 +67,36 @@ export class Solver<ID extends string | number> {
       this.finalize = (result) => (this.report(), res(result))
       this.terminate = rej
     })
-    const terminate = () => workers.forEach((w) => w.terminate())
-    this.results.then(terminate, terminate)
 
-    for (const worker of workers) {
-      worker.onmessage = ({ data }) => {
-        try {
-          this.onWorkerMsg(data, worker)
-        } catch (e) {
-          this.terminate(e)
+    // Spawn the pool only now: `prune` and the size check above can throw, and
+    // a throw after spawning would leave live workers with no reference to
+    // terminate them. `new Worker` and `postMessage` can throw too, so spawning
+    // and initialization share one guarded block.
+    const workers: Worker[] = []
+    const killWorkers = () => workers.forEach((w) => w.terminate())
+    try {
+      for (let i = 0; i < numWorkers; i++)
+        workers.push(
+          new Worker(new URL('./workerHandle.ts', import.meta.url), {
+            type: 'module',
+          })
+        )
+      this.info = new Map(workers.map((w) => [w, { builds: [] }]))
+      this.results.then(killWorkers, killWorkers)
+
+      for (const worker of workers) {
+        worker.onmessage = ({ data }) => {
+          try {
+            this.onWorkerMsg(data, worker)
+          } catch (e) {
+            this.terminate(e)
+          }
         }
+        postMsg(worker, { ty: 'init', nodes, minimum, candidates, topN })
       }
-      postMsg(worker, { ty: 'init', nodes, minimum, candidates, topN })
+    } catch (e) {
+      killWorkers()
+      throw e
     }
   }
 

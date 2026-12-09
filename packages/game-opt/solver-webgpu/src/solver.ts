@@ -61,6 +61,12 @@ export class WebGpuSolver<ID extends string | number> {
   results: Promise<BuildResult<ID>[]>
   terminate: (reason: unknown) => void = () => {}
   private aborted = false
+  /**
+   * The CPU solver created when the GPU path fails. Kept so `terminate()` can
+   * stop it: cancelling a run that already fell back would otherwise leave its
+   * workers sweeping the whole pool while the UI shows an idle optimizer.
+   */
+  private cpuFallback?: Solver<ID>
 
   constructor(
     cfg: SolverConfig<ID>,
@@ -85,9 +91,17 @@ export class WebGpuSolver<ID extends string | number> {
     let finalize: (result: BuildResult<ID>[]) => void = () => {}
     const report = () => setProgress({ ...progress })
     this.results = new Promise((res, rej) => {
-      finalize = (result) => (report(), res(result))
+      finalize = (result) => {
+        // A cancelled run can still reach here through the CPU fallback's
+        // late resolution; never report or resolve once we are done.
+        if (this.aborted) return
+        report()
+        res(result)
+      }
       this.terminate = (reason) => {
+        if (this.aborted) return
         this.aborted = true
+        this.cpuFallback?.terminate(reason)
         rej(reason)
       }
     })
@@ -118,8 +132,7 @@ export class WebGpuSolver<ID extends string | number> {
       ...tuning,
     }
     try {
-      const result = await optimize(params)
-      finalize(result)
+      finalize(await optimize(params))
     } catch (e) {
       if (this.aborted) return
       console.warn(
@@ -141,9 +154,27 @@ export class WebGpuSolver<ID extends string | number> {
         )
         return
       }
-      // CPU fallback runs its own prune internally, so pass the original config
-      const cpu = new Solver(cfg)
+      this.startCpuFallback(cfg, finalize)
+    }
+  }
+
+  /**
+   * Hand the run to the CPU solver. Constructing it can throw (it spawns
+   * workers and prunes synchronously), and that throw would leave `results`
+   * pending forever with the UI stuck on "optimizing" — so settle with the
+   * error instead of escaping `run`.
+   */
+  private startCpuFallback(
+    cfg: SolverConfig<ID>,
+    finalize: (result: BuildResult<ID>[]) => void
+  ) {
+    try {
+      // The CPU solver prunes internally, so it takes the original config.
+      const cpu = new Solver<ID>(cfg)
+      this.cpuFallback = cpu
       cpu.results.then(finalize, (reason) => this.terminate(reason))
+    } catch (e) {
+      this.terminate(e)
     }
   }
 }

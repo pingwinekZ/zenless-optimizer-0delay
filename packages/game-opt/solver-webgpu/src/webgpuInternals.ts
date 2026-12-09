@@ -289,7 +289,15 @@ export interface WgpuPipeline {
   validOffset: number
 }
 
-const pipelineCache = new Map<string, GPUComputePipeline>()
+/**
+ * Compiled pipelines, keyed by device and then by WGSL source. A pipeline
+ * belongs to the device that compiled it: after a device loss
+ * `getWebgpuDevice` hands out a new device, and a pipeline from the old one
+ * would fail bind group validation and silently drop the run to the CPU
+ * fallback. The WeakMap makes that impossible and frees every pipeline when
+ * its device goes away.
+ */
+const pipelineCache = new WeakMap<GPUDevice, Map<string, GPUComputePipeline>>()
 
 /**
  * Create the compute pipeline and all GPU buffers.
@@ -307,14 +315,17 @@ export function createPipeline(
   compactLimit: number,
   f16 = false
 ): WgpuPipeline {
-  let pipeline = pipelineCache.get(wgsl)
+  const devicePipelines =
+    pipelineCache.get(device) ?? new Map<string, GPUComputePipeline>()
+  pipelineCache.set(device, devicePipelines)
+  let pipeline = devicePipelines.get(wgsl)
   if (!pipeline) {
     const module = device.createShaderModule({ code: wgsl })
     pipeline = device.createComputePipeline({
       layout: 'auto',
       compute: { module, entryPoint: 'main' },
     })
-    pipelineCache.set(wgsl, pipeline)
+    devicePipelines.set(wgsl, pipeline)
   }
 
   const buffers: WgpuBuffers = {
