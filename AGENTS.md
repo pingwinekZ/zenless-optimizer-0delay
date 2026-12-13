@@ -28,7 +28,7 @@ Package manager: **bun**. Use `bun`, not `npm` or `yarn`. Lockfile is `bun.lock`
 bun run mini-ci
 ```
 
-Runs: format+organize imports (biome, write mode) → `nx affected -t typecheck` → `nx affected -t eslint:lint --max-warnings=0` → `CI=true nx affected -t test`.
+Runs: format+organize imports (biome, write mode) → `nx affected -t eslint:lint --max-warnings=0` → `CI=true nx affected -t test` → `nx affected -t typecheck`.
 
 ### CI Pipeline (`.github/workflows/ci.yml`)
 

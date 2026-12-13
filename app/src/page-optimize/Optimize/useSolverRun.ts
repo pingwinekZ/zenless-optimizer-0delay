@@ -357,22 +357,26 @@ export function useSolverRun(inputs: SolverRunInputs) {
         return
       }
 
-      const optimizer =
-        engine === 'gpu'
-          ? new WebGpuSolver(config, {
-              ...getGpuTuningParams(),
-              // The theoretical-max GPU path hands over the full generated
-              // recipe pool (the pipeline skipped its prune, which is the slow
-              // part), so pruning here would re-introduce that stall on the
-              // main thread. Real-disc runs are raw cross products and must be
-              // pruned — that is what keeps them sub-second.
-              prune: !useTheoreticalMax,
-            })
-          : new Solver(config)
-
-      cancelled.then(() => optimizer.terminate('user cancelled'))
       let results: BuildResult<string>[]
       try {
+        // Construction can throw synchronously — `prune`/`prepareInput`, the
+        // combination-size guard, or a worker that fails to spawn — so it has
+        // to live inside this try/finally. Otherwise the throw escapes
+        // `onOptimize` and the page stays stuck on "optimizing".
+        const optimizer =
+          engine === 'gpu'
+            ? new WebGpuSolver(config, {
+                ...getGpuTuningParams(),
+                // The theoretical-max GPU path hands over the full generated
+                // recipe pool (the pipeline skipped its prune, which is the slow
+                // part), so pruning here would re-introduce that stall on the
+                // main thread. Real-disc runs are raw cross products and must be
+                // pruned — that is what keeps them sub-second.
+                prune: !useTheoreticalMax,
+              })
+            : new Solver(config)
+
+        cancelled.then(() => optimizer.terminate('user cancelled'))
         results = await optimizer.results
       } catch (e) {
         console.error('TheoreticalMax: Optimizer failed:', e)
