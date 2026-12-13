@@ -232,14 +232,39 @@ function specialtyForClause(
   sentence: string,
   clauseIndex: number,
   effectiveSpecialty: SpecialityKey | undefined,
-  sentSpecialty: SpecialityKey | undefined
+  sentSpecialty: SpecialityKey | undefined,
+  clauseEnd: number = clauseIndex
 ): SpecialityKey | undefined {
   if (!effectiveSpecialty) return undefined
+  // "the whole squad's ..." names the buff's target, so a specialty stated
+  // earlier (or inherited from an earlier sentence) is the trigger, not who
+  // benefits. Clauses before the qualifier keep their specialty. `clauseEnd`
+  // lets a clause whose qualifier sits between the stat and its verb
+  // ("Attribute Anomaly DMG dealt by the whole squad increases by 20%") count
+  // as inside the qualifier.
+  const squadIdx = sentence.search(/whole\s+(?:squad|team)/i)
+  if (squadIdx !== -1 && squadIdx < clauseEnd) return undefined
   if (!sentSpecialty) return effectiveSpecialty
   const specIdx = sentence.search(/specialty/i)
   return specIdx !== -1 && specIdx < clauseIndex
     ? effectiveSpecialty
     : undefined
+}
+
+/**
+ * Replacement text for a clause removed by a pre-pass. When the removed span
+ * carries a "whole squad" qualifier, keep it in place so clauses that follow
+ * still read as squad-wide ("... the whole squad's Anomaly Proficiency
+ * increases by 30 and Attribute Anomaly DMG increases by 10%").
+ */
+function removedClauseReplacement(
+  sentence: string,
+  start: number,
+  end: number
+): string {
+  return /whole\s+(?:squad|team)/i.test(sentence.substring(start, end))
+    ? ' the whole squad '
+    : ''
 }
 
 /**
@@ -283,7 +308,8 @@ function extractTypedIgnore(
     sentence,
     ignoreStart,
     specialty,
-    sentSpecialty
+    sentSpecialty,
+    ignoreStart + match[0].length
   )
   const beforeIgnore = sentence.substring(0, ignoreStart)
   const dmgTypes = extractDamageTypes(beforeIgnore)
@@ -371,6 +397,11 @@ function extractTypedIgnore(
     // Remove the ignore clause(s) from the sentence to avoid double-processing
     return (
       sentence.substring(0, ignoreStart) +
+      removedClauseReplacement(
+        sentence,
+        ignoreStart,
+        ignoreStart + fullRemovedLen
+      ) +
       sentence.substring(ignoreStart + fullRemovedLen)
     )
   }
@@ -396,8 +427,11 @@ function extractAttrIgnore(
   specialty: SpecialityKey | undefined,
   sentSpecialty: SpecialityKey | undefined
 ): string {
+  // The possessor and "of" are optional: the data also writes "ignore 20% of
+  // DMG RES", "ignore 7% All-Attribute DMG RES", and "ignore 10% of Physical
+  // DMG RES and 15% of DEF".
   const re =
-    /ignor(?:e[sd]?|ing)\s+(\d+(?:\.\d+)?)(?:%\/(\d+(?:\.\d+)?))?%\s+of\s+(?:the\s+)?(?:enem(?:y|ies)|target|their)'?s?\s+(?:all[- ]?(?:DMG|attribute)\s+)?(?:(\w+)\s+)?(?:(?:Attribute|DMG)\s+)*(RES|DEF)\b/i
+    /ignor(?:e[sd]?|ing)\s+(\d+(?:\.\d+)?)(?:%\/(\d+(?:\.\d+)?))?%\s+(?:of\s+)?(?:(?:the\s+)?(?:enem(?:y|ies)|target|their)'?s?\s+)?(?:all[- ]?(?:DMG|attribute)\s+)?(?:(\w+)\s+)?(?:(?:Attribute|DMG)\s+)*(RES|DEF)\b/i
   const match = sentence.match(re)
   if (!match) return sentence
 
@@ -412,27 +446,35 @@ function extractAttrIgnore(
   const statType: BonusStatTag['q'] =
     match[4].toUpperCase() === 'RES' ? 'resIgn_' : 'defIgn_'
   const primaryAttr = match[3] ? matchAttribute(match[3]) : undefined
-  // A "whole squad" qualifier before this clause makes it squad-wide, so a
-  // specialty named earlier is the trigger, not who benefits.
-  const squadIdx = sentence.search(/whole\s+(?:squad|team)/i)
-  const ignoreSpecialty =
-    squadIdx !== -1 && squadIdx < start
-      ? undefined
-      : specialtyForClause(sentence, start, specialty, sentSpecialty)
+  // A "whole squad" qualifier inside this clause (before the ignored stat)
+  // makes it squad-wide, so a specialty named earlier is the trigger, not who
+  // benefits.
+  const ignoreSpecialty = specialtyForClause(
+    sentence,
+    start,
+    specialty,
+    sentSpecialty,
+    start + match[0].length
+  )
 
   const emit = (
     attr: AttributeKey | undefined,
     value: number,
-    stat: BonusStatTag['q']
+    stat: BonusStatTag['q'],
+    isConditional = conditional
   ) =>
     bonusStats.push({
       tag: { q: stat, qt: 'combat', ...(attr && { attribute: attr }) },
       value,
-      ...(conditional && { conditional: true }),
+      ...(isConditional && { conditional: true }),
       ...(ignoreSpecialty && { specialty: ignoreSpecialty }),
     })
 
-  for (const value of values) emit(primaryAttr, value, statType)
+  // A split "5%/15%" value encodes a condition (e.g. number of Agents with a
+  // specialty), so it is conditional even without a "When/After" trigger.
+  const splitValues = !!match[2]
+  for (const value of values)
+    emit(primaryAttr, value, statType, conditional || splitValues)
 
   // Trailing entries that share the clause: "... All-Attribute DMG RES and
   // 15% of their Fire DMG RES" or "... Fire DMG RES and Electric DMG RES".
@@ -443,8 +485,11 @@ function extractAttrIgnore(
       /^\s*,?\s*and\s+(?:(\d+(?:\.\d+)?)(?:%\/(\d+(?:\.\d+)?))?%\s+of\s+(?:the\s+)?(?:enem(?:y|ies)|target|their)?'?s?\s*)?(?:all[- ]?(?:DMG|attribute)\s+)?(?:(\w+)\s+)?(?:(?:Attribute|DMG)\s+)*(RES|DEF)\b/i
     const extra = tail.match(extraRe)
     if (!extra) break
+    // An unattributed tail ("and 10% of their All-DMG RES", "and 15% of
+    // DEF") still names a stat: RES/DEF matched, so the Attribute is simply
+    // absent. Emitting it as untyped keeps it out of the generic keyword
+    // fallback, which would otherwise read the ignore as a DMG/DEF buff.
     const extraAttr = extra[3] ? matchAttribute(extra[3]) : undefined
-    if (!extraAttr) break
     const extraStat: BonusStatTag['q'] =
       extra[4].toUpperCase() === 'RES' ? 'resIgn_' : 'defIgn_'
     // A repeated clause may omit the value and reuse the clause's own.
@@ -453,12 +498,18 @@ function extractAttrIgnore(
         ? [Number(extra[1]), Number(extra[2])]
         : [Number(extra[1])]
       : values
-    for (const value of extraValues) emit(extraAttr, value, extraStat)
+    const extraSplit = !!extra[2]
+    for (const value of extraValues)
+      emit(extraAttr, value, extraStat, conditional || extraSplit)
     removedLen += extra[0].length
     tail = tail.substring(extra[0].length)
   }
 
-  return sentence.substring(0, start) + sentence.substring(start + removedLen)
+  return (
+    sentence.substring(0, start) +
+    removedClauseReplacement(sentence, start, start + removedLen) +
+    sentence.substring(start + removedLen)
+  )
 }
 
 /**
@@ -528,7 +579,8 @@ function extractAttrDmgList(
       out,
       incIdx,
       specialty,
-      sentSpecialty
+      sentSpecialty,
+      incIdx + match[0].length
     )
     for (const attr of attrs) {
       bonusStats.push({
@@ -539,7 +591,9 @@ function extractAttrDmgList(
       })
     }
     out = (
-      out.slice(0, windowStart) + out.slice(incIdx + match[0].length)
+      out.slice(0, windowStart) +
+      removedClauseReplacement(out, windowStart, incIdx + match[0].length) +
+      out.slice(incIdx + match[0].length)
     ).trim()
   }
 
@@ -564,17 +618,19 @@ function extractTypedDmgIncrease(
 ): string {
   // Match "<DMG type list> deal(s) N% (increased|more) DMG"
   const dealMatch = sentence.match(
-    /(\w[\w\s,]*?)\s+deal(?:s|ing)?\s+(\d+)%\s+(?:increased|more)\s+DMG/i
+    /(\w[\w\s,]*?)\s+deal(?:s|ing)?\s+(\d+(?:\.\d+)?)%\s+(?:increased|more)\s+DMG/i
   )
   if (dealMatch) {
     const dmgListPart = dealMatch[1]
     const value = Number(dealMatch[2])
     const dmgTypes = extractDamageTypes(dmgListPart)
+    const dealStart = sentence.indexOf(dealMatch[0])
     const dealSpecialty = specialtyForClause(
       sentence,
-      sentence.indexOf(dealMatch[0]),
+      dealStart,
       specialty,
-      sentSpecialty
+      sentSpecialty,
+      dealStart + dealMatch[0].length
     )
 
     if (dmgTypes.length > 0) {
@@ -590,7 +646,12 @@ function extractTypedDmgIncrease(
           ...(dealSpecialty && { specialty: dealSpecialty }),
         })
       }
-      return sentence.replace(dealMatch[0], '').trim()
+      const dealEnd = dealStart + dealMatch[0].length
+      return (
+        sentence.substring(0, dealStart) +
+        removedClauseReplacement(sentence, dealStart, dealEnd) +
+        sentence.substring(dealEnd)
+      ).trim()
     }
   }
 
@@ -607,7 +668,8 @@ function extractTypedDmgIncrease(
       sentence,
       dmgIdx,
       specialty,
-      sentSpecialty
+      sentSpecialty,
+      dmgIdx + fullMatch.length
     )
     const beforeDmg = sentence.substring(0, dmgIdx).trim()
     // Split values ("10%/60%") use the higher, per-condition value
@@ -655,6 +717,7 @@ function extractTypedDmgIncrease(
       }
       return (
         sentence.substring(0, dmgIdx) +
+        removedClauseReplacement(sentence, dmgIdx, dmgIdx + fullMatch.length) +
         sentence.substring(dmgIdx + fullMatch.length)
       ).trim()
     }
@@ -669,6 +732,7 @@ function extractTypedDmgIncrease(
       })
       return (
         sentence.substring(0, dmgIdx) +
+        removedClauseReplacement(sentence, dmgIdx, dmgIdx + fullMatch.length) +
         sentence.substring(dmgIdx + fullMatch.length)
       ).trim()
     }
@@ -715,6 +779,14 @@ function extractHitScopedStat(
     return sentence
 
   const value = match[4] ? Number(match[4]) : Number(match[3])
+  const hitStart = match.index ?? 0
+  const scopedSpecialty = specialtyForClause(
+    sentence,
+    hitStart,
+    specialty,
+    undefined,
+    hitStart + match[0].length
+  )
   for (const dmgType of dmgTypes) {
     bonusStats.push({
       tag: {
@@ -724,7 +796,7 @@ function extractHitScopedStat(
       },
       value,
       ...(conditional && { conditional: true }),
-      ...(specialty && { specialty }),
+      ...(scopedSpecialty && { specialty: scopedSpecialty }),
     })
   }
   return ''
@@ -753,15 +825,28 @@ function extractAnomalyProficiency(
   let out = sentence
   let match: RegExpExecArray | null
   while ((match = apRe.exec(out)) !== null) {
+    const apSpecialty = specialtyForClause(
+      out,
+      match.index,
+      specialty,
+      undefined,
+      match.index + match[0].length
+    )
     bonusStats.push({
       tag: { q: 'anomProf', qt: 'combat' },
       // Split values ("20/60") use the higher, per-condition value.
       value: Number(match[2] ?? match[4] ?? match[1] ?? match[3]),
       ...(conditional && { conditional: true }),
-      ...(specialty && { specialty }),
+      ...(apSpecialty && { specialty: apSpecialty }),
     })
     out = (
-      out.slice(0, match.index) + out.slice(match.index + match[0].length)
+      out.slice(0, match.index) +
+      removedClauseReplacement(
+        out,
+        match.index,
+        match.index + match[0].length
+      ) +
+      out.slice(match.index + match[0].length)
     ).trim()
     apRe.lastIndex = 0
   }
@@ -818,6 +903,13 @@ function extractAttributeScopedStat(
       continue
 
     const value = Number(match[4] ?? match[3])
+    const attrSpecialty = specialtyForClause(
+      sentence,
+      match.index ?? 0,
+      specialty,
+      undefined,
+      (match.index ?? 0) + match[0].length
+    )
     for (const attr of attrs)
       bonusStats.push({
         tag: {
@@ -827,10 +919,16 @@ function extractAttributeScopedStat(
         },
         value,
         ...(conditional && { conditional: true }),
-        ...(specialty && { specialty }),
+        ...(attrSpecialty && { specialty: attrSpecialty }),
       })
     out = (
-      out.slice(0, match.index) + out.slice(match.index! + match[0].length)
+      out.slice(0, match.index) +
+      removedClauseReplacement(
+        out,
+        match.index ?? 0,
+        (match.index ?? 0) + match[0].length
+      ) +
+      out.slice(match.index! + match[0].length)
     ).trim()
   }
 
@@ -1071,10 +1169,6 @@ export function parseBuffDescription(desc: string): BuffConfig {
         // Attack specialty"). Clauses that precede a qualifier stated in this
         // sentence stay unqualified.
         // "the whole squad's ..." names the buff's target, so a specialty
-        // stated earlier in the sentence is its trigger, not who benefits
-        // ("Agents with the Anomaly specialty that ... increase the whole
-        // squad's ATK by 10%").
-        // "the whole squad's ..." names the buff's target, so a specialty
         // stated earlier is its trigger, not who benefits. The qualifier
         // carries to the clauses that follow it, not to those before it.
         const squadWide = squadScopePassed
@@ -1088,7 +1182,7 @@ export function parseBuffDescription(desc: string): BuffConfig {
         // Handle split percentage values like "5%/15%" in ignore clauses
         // (conditional buffs with different values based on e.g. number of Anomaly agents)
         const splitIgnoreMatch = seg.match(
-          /ignor(?:e[sd]?|ing)\s+(\d+)%\/(\d+)%\s+of\s+(?:the\s+)?(?:enem(?:y|ies)|target|their)'?s?\s+(?:all[- ]?(?:DMG|attribute)\s+)?(?:(\w+)\s+)?(?:(?:Attribute|DMG)\s+)*RES/i
+          /ignor(?:e[sd]?|ing)\s+(\d+(?:\.\d+)?)%\/(\d+(?:\.\d+)?)%\s+of\s+(?:the\s+)?(?:enem(?:y|ies)|target|their)'?s?\s+(?:all[- ]?(?:DMG|attribute)\s+)?(?:(\w+)\s+)?(?:(?:Attribute|DMG)\s+)*RES/i
         )
         if (splitIgnoreMatch) {
           for (const value of [
@@ -1107,7 +1201,7 @@ export function parseBuffDescription(desc: string): BuffConfig {
 
         // --- Defense/RES ignore (must check before generic stat patterns) ---
         const defIgnMatch = seg.match(
-          /ignor(?:e|ing)\s+(\d+)%\s+of\s+(?:the\s+)?(?:enem(?:y|ies)|target|their)'?s?\s+(?:all[- ]?(?:DMG|attribute)\s+)?DEF/i
+          /ignor(?:e|ing)\s+(\d+(?:\.\d+)?)%\s+of\s+(?:the\s+)?(?:enem(?:y|ies)|target|their)'?s?\s+(?:all[- ]?(?:DMG|attribute)\s+)?DEF/i
         )
         if (defIgnMatch) {
           bonusStats.push({
@@ -1140,7 +1234,7 @@ export function parseBuffDescription(desc: string): BuffConfig {
 
         // Also handle "ignore N% of the target's All-DMG RES"
         const resIgnMatch2 = seg.match(
-          /ignor(?:e|ing)\s+(\d+)%\s+of\s+(?:the\s+)?(?:target'?s?\s+)All[- ]DMG\s+RES/i
+          /ignor(?:e|ing)\s+(\d+(?:\.\d+)?)%\s+of\s+(?:the\s+)?(?:target'?s?\s+)All[- ]DMG\s+RES/i
         )
         if (resIgnMatch2) {
           bonusStats.push({
@@ -1157,7 +1251,7 @@ export function parseBuffDescription(desc: string): BuffConfig {
         // clause falls through to the generic keyword match, which reads the
         // ignored DEF as a DEF buff. ---
         const possessiveIgnMatch = seg.match(
-          /ignor(?:e[sd]?|ing)\s+(\d+)%\s+of\s+(?:\w+\s+){0,3}?\w+'s\s+(?:(?:All[- ]?(?:DMG|attribute))\s+)?(?:(\w+)\s+)?(?:(?:Attribute|DMG)\s+)*(RES|DEF)\b/i
+          /ignor(?:e[sd]?|ing)\s+(\d+(?:\.\d+)?)%\s+of\s+(?:\w+\s+){0,3}?\w+'s\s+(?:(?:All[- ]?(?:DMG|attribute))\s+)?(?:(\w+)\s+)?(?:(?:Attribute|DMG)\s+)*(RES|DEF)\b/i
         )
         if (possessiveIgnMatch) {
           const isRes = possessiveIgnMatch[3].toUpperCase() === 'RES'
@@ -1179,7 +1273,7 @@ export function parseBuffDescription(desc: string): BuffConfig {
 
         // --- Check for "ignore N% of enemy [Attribute] RES" ---
         const attrResIgnMatch = seg.match(
-          /ignor(?:e[sd]?|ing)\s+(\d+)%\s+of\s+(?:the\s+)?(?:enem(?:y|ies)|target|their)'?s?\s+(\w+)\s+(?:(?:Attribute|DMG)\s+)*RES/i
+          /ignor(?:e[sd]?|ing)\s+(\d+(?:\.\d+)?)%\s+of\s+(?:the\s+)?(?:enem(?:y|ies)|target|their)'?s?\s+(\w+)\s+(?:(?:Attribute|DMG)\s+)*RES/i
         )
         if (attrResIgnMatch) {
           const attr = matchAttribute(attrResIgnMatch[2])
@@ -1199,7 +1293,7 @@ export function parseBuffDescription(desc: string): BuffConfig {
 
         // --- Passive voice: "N% of the enemy's All-Attribute RES is ignored" ---
         const passiveResIgnMatch = seg.match(
-          /(\d+)%\s+of\s+(?:the\s+)?(?:enem(?:y|ies)|target|their)'?s?\s+(?:All[- ]Attribute\s+)?RES\s+is\s+ignored/i
+          /(\d+(?:\.\d+)?)%\s+of\s+(?:the\s+)?(?:enem(?:y|ies)|target|their)'?s?\s+(?:All[- ]Attribute\s+)?RES\s+is\s+ignored/i
         )
         if (passiveResIgnMatch) {
           bonusStats.push({
@@ -1266,7 +1360,7 @@ export function parseBuffDescription(desc: string): BuffConfig {
 
         // --- "drops by N%" (enemy RES reduction) ---
         const dropMatch = seg.match(
-          /(?:enem(?:y|ies)'?s?|their)\s+(\w+)\s+RES\s+drops?\s+by\s+(\d+)%/i
+          /(?:enem(?:y|ies)'?s?|their)\s+(\w+)\s+RES\s+drops?\s+by\s+(\d+(?:\.\d+)?)%/i
         )
         if (dropMatch) {
           const attr = matchAttribute(dropMatch[1])
@@ -1283,7 +1377,7 @@ export function parseBuffDescription(desc: string): BuffConfig {
 
         // --- "drops by N%" for DEF (e.g. "enemy DEF drops by 10%") ---
         const defDropMatch = seg.match(
-          /(?:enem(?:y|ies)'?s?|their)\s+DEF\s+drops?\s+by\s+(\d+)%/i
+          /(?:enem(?:y|ies)'?s?|their)\s+DEF\s+drops?\s+by\s+(\d+(?:\.\d+)?)%/i
         )
         if (defDropMatch) {
           enemyStats.push({
@@ -1298,7 +1392,7 @@ export function parseBuffDescription(desc: string): BuffConfig {
         // --- "<possessor>'s <Attribute> RES reduces by N%"
         // (e.g. "the enemy's Wind RES reduces by 15%") ---
         const resReducesMatch = seg.match(
-          /(?:the\s+)?(?:enem(?:y|ies)|target|boss)(?:'s)?\s+(\w+)\s+RES\s+(?:is\s+)?reduc(?:e[sd]?|ing)\s+by\s+(\d+)%/i
+          /(?:the\s+)?(?:enem(?:y|ies)|target|boss)(?:'s)?\s+(\w+)\s+RES\s+(?:is\s+)?reduc(?:e[sd]?|ing)\s+by\s+(\d+(?:\.\d+)?)%/i
         )
         if (resReducesMatch) {
           const attr = matchAttribute(resReducesMatch[1])
@@ -1315,7 +1409,7 @@ export function parseBuffDescription(desc: string): BuffConfig {
 
         // --- "is reduced by N%" (enemy stat reduction) ---
         const reducedMatch = seg.match(
-          /(?:enem(?:y|ies)'?s?|their)\s+(.+?)\s+is\s+(?:\w+\s+)*reduced\s+by\s+(\d+)%/i
+          /(?:enem(?:y|ies)'?s?|their)\s+(.+?)\s+is\s+(?:\w+\s+)*reduced\s+by\s+(\d+(?:\.\d+)?)%/i
         )
         if (reducedMatch) {
           const enemyStatName = reducedMatch[1]
@@ -1361,7 +1455,7 @@ export function parseBuffDescription(desc: string): BuffConfig {
         // e.g. "their DEF is reduced by 15%, and All-Attribute RES is reduced by 15%"
         // -> second segment "All-Attribute RES is reduced by 15%" has no prefix.
         const bareReducedMatch = seg.match(
-          /^\s*(?:and\s+)?(.+?)\s+is\s+(?:\w+\s+)*reduced\s+by\s+(\d+)%/i
+          /^\s*(?:and\s+)?(.+?)\s+is\s+(?:\w+\s+)*reduced\s+by\s+(\d+(?:\.\d+)?)%/i
         )
         if (bareReducedMatch && /RES|DEF/i.test(bareReducedMatch[1])) {
           const enemyStatName = bareReducedMatch[1]

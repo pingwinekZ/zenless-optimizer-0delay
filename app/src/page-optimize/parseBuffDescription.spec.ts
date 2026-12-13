@@ -789,4 +789,143 @@ describe('parseBuffDescription', () => {
       }),
     ])
   })
+
+  it('does not scope a whole-squad buff split across clauses (Blazing Descent)', () => {
+    const desc =
+      '· When an Anomaly specialty Agent deals Attribute Anomaly DMG and triggers a critical hit, Attribute Anomaly DMG dealt by the whole squad increases by 20%, and Fire Attribute Anomaly DMG increases by 10% for 15s; repeated triggers reset the duration.'
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats.filter((s) => s.tag.q === 'dmg_')).toEqual([
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', damageType1: 'anomaly' },
+        value: 20,
+        conditional: true,
+      }),
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', damageType1: 'anomaly' },
+        value: 10,
+        conditional: true,
+      }),
+    ])
+    // The whole-squad qualifier makes this the squad's buff, not the Anomaly
+    // trigger Agent's.
+    for (const s of bonusStats) expect(s.specialty).toBeUndefined()
+  })
+
+  it('keeps a whole-squad qualifier when the clause that carries it is consumed (Shutdown)', () => {
+    const desc =
+      "When an Agent lands Shutdown on an enemy, the enemy's All-Attribute DMG RES decreases by 10%, Agents with Attack specialty gain 20% bonus ATK, 25% bonus PEN Ratio, and their Ice and Ether CRIT DMG increases by 60%. \nUpon triggering a special stagger, the whole squad's Anomaly Proficiency increases by 40 pts and their Anomaly DMG increases by 30%."
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(
+      bonusStats.filter((s) => s.tag.q === 'anomProf' || s.tag.q === 'dmg_')
+    ).toEqual([
+      expect.objectContaining({
+        tag: { q: 'anomProf', qt: 'combat' },
+        value: 40,
+        conditional: true,
+      }),
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', damageType1: 'anomaly' },
+        value: 30,
+        conditional: true,
+      }),
+    ])
+    for (const s of bonusStats)
+      if (s.tag.q === 'anomProf' || s.tag.q === 'dmg_')
+        expect(s.specialty).toBeUndefined()
+  })
+
+  it('reads an unattributed ignore tail as a DEF ignore (Focus Energy)', () => {
+    const desc =
+      '· When in Ether Veil, Agent attacks that hit enemies ignore 10% of Physical DMG RES and 15% of DEF.'
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats).toEqual([
+      expect.objectContaining({
+        tag: { q: 'resIgn_', qt: 'combat', attribute: 'physical' },
+        value: 10,
+        conditional: true,
+      }),
+      expect.objectContaining({
+        tag: { q: 'defIgn_', qt: 'combat' },
+        value: 15,
+        conditional: true,
+      }),
+    ])
+  })
+
+  it('reads an unattributed All-DMG RES tail as a RES ignore', () => {
+    const desc =
+      "· When an Agent hits an enemy, they ignore 15% of the enemy's Fire DMG RES and 10% of their All-DMG RES."
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats).toEqual([
+      expect.objectContaining({
+        tag: { q: 'resIgn_', qt: 'combat', attribute: 'fire' },
+        value: 15,
+        conditional: true,
+      }),
+      expect.objectContaining({
+        tag: { q: 'resIgn_', qt: 'combat' },
+        value: 10,
+        conditional: true,
+      }),
+    ])
+  })
+
+  it('reads a possessorless "ignore N% of DMG RES" as a RES ignore (Sonata)', () => {
+    const desc = '· Agent attacks ignore 20% of DMG RES.'
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats).toEqual([
+      expect.objectContaining({
+        tag: { q: 'resIgn_', qt: 'combat' },
+        value: 20,
+      }),
+    ])
+  })
+
+  it('reads a possessorless All-Attribute ignore and scales its stacks (Sever Pulse)', () => {
+    const desc =
+      "· Agent Ultimate DMG increases by 30%, and when Agents Stun enemies, their Stun DMG Multiplier increases by 50%.\n· After Agents with the Stun specialty use EX Special Attack, when any squad member's attacks hit enemies, ignore 7% All-Attribute DMG RES for 30s, stacking up to 3 times, and the duration of each stack is calculated separately."
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats.filter((s) => s.tag.q === 'resIgn_')).toEqual([
+      expect.objectContaining({
+        tag: { q: 'resIgn_', qt: 'combat' },
+        value: 21,
+        conditional: true,
+      }),
+    ])
+    expect(bonusStats.filter((s) => s.tag.q === 'dmg_')).toEqual([
+      expect.objectContaining({
+        tag: { q: 'dmg_', qt: 'combat', damageType1: 'ult' },
+        value: 30,
+      }),
+    ])
+    expect(bonusStats.filter((s) => s.tag.q === 'def_')).toEqual([])
+  })
+
+  it('keeps both split values of a possessorless ignore (Shiyu squad-count)', () => {
+    const desc =
+      '· When there are 1/2 Agents with Attack specialty in the squad, Agents ignore 5%/15% of All-DMG RES when hitting enemies.'
+    const { bonusStats } = parseBuffDescription(desc)
+    expect(bonusStats.filter((s) => s.tag.q === 'resIgn_')).toEqual([
+      expect.objectContaining({
+        tag: { q: 'resIgn_', qt: 'combat' },
+        value: 5,
+        conditional: true,
+      }),
+      expect.objectContaining({
+        tag: { q: 'resIgn_', qt: 'combat' },
+        value: 15,
+        conditional: true,
+      }),
+    ])
+    expect(bonusStats.filter((s) => s.tag.q === 'dmg_')).toEqual([])
+  })
+
+  it('accepts a decimal enemy RES reduction', () => {
+    const { enemyStats } = parseBuffDescription(
+      '· All-Attribute DMG RES is reduced by 7.5%.'
+    )
+    expect(enemyStats).toEqual([
+      expect.objectContaining({ tag: { q: 'resRed_' }, value: 7.5 }),
+    ])
+  })
 })
