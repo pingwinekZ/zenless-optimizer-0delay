@@ -36,6 +36,7 @@ import { useOptModeStore } from '../stores/useOptModeStore'
 import { nextSelectedBuild } from './buildSelection'
 import { ExpandedDataPanel } from './ExpandedDataPanel'
 import { useEngineSelection } from './engineSelection'
+import { MinMaxDialog } from './MinMaxDialog'
 import { OptimizerForm } from './OptimizerForm'
 import { OptimizerGrid } from './OptimizerGrid'
 import { OptimizerSidebarPanel } from './OptimizerSidebarPanel'
@@ -416,6 +417,7 @@ function OptimizeWrapper() {
 
   const { t } = useTranslation('page_optimize')
   const { isMobileLayout } = useResponsive()
+  const [minMaxOpen, setMinMaxOpen] = useState(false)
 
   if (generatedBuildList && generatedBuildList.builds.length > 0) {
     console.log(
@@ -457,6 +459,15 @@ function OptimizeWrapper() {
             setUseTheoreticalMax={setUseTheoreticalMax}
             usePotentialBest={usePotentialBest}
             setUsePotentialBest={setUsePotentialBest}
+            onOpenMinMax={() => setMinMaxOpen(true)}
+            minMaxDisabled={useTheoreticalMax || !target || optimizing}
+            minMaxDisabledReason={
+              useTheoreticalMax
+                ? t('minMax.blocked.theoretical')
+                : !target
+                  ? t('minMax.blocked.noTarget')
+                  : t('minMax.blocked.optimizing')
+            }
           />
 
           {/* Results Grid — kept mounted while stats recompute (overlay
@@ -552,6 +563,17 @@ function OptimizeWrapper() {
 
       {/* Disc editor modal (global, opened by clicking disc cards) */}
       <DiscEditorModal />
+      <MinMaxDialog
+        opened={minMaxOpen}
+        onClose={() => setMinMaxOpen(false)}
+        characterKey={characterKey}
+        character={character}
+        team={team}
+        target={target}
+        optConfig={optConfig}
+        hasTarget={!!target}
+        useTheoreticalMax={useTheoreticalMax}
+      />
     </DeferCreateProvider>
   )
 }

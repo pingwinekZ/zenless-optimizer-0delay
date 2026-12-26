@@ -1,4 +1,5 @@
 import {
+  capturedMaterialsSchema,
   characterSchema,
   discSchema,
   wengineBaseSchema,
@@ -18,6 +19,7 @@ export const zoodFormatSchema = z.object({
   // wengines are now catalog entries; exported data uses character-level wengineKey/wenginePhase
   characters: z.array(characterSchema).optional(),
   discs: z.array(discSchema.extend({ id: z.string() })).optional(),
+  materials: capturedMaterialsSchema.optional(),
 })
 
 export type ZOODFormat = z.infer<typeof zoodFormatSchema>

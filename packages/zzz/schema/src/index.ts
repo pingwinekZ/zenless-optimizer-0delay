@@ -1,4 +1,5 @@
 export * from './character'
 export * from './disc'
+export * from './materials'
 export * from './savedBuild'
 export * from './wengine'

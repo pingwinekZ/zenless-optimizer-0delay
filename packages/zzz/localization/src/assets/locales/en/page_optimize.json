@@ -132,6 +132,194 @@
     "pinBuild": "Pin build",
     "unpinBuild": "Unpin build"
   },
+  "minMax": {
+    "title": "Character Min-Max",
+    "open": "Min-Max optimizer",
+    "description": "Plan and automatically execute the best affordable disc upgrades and final equips for this character using live-import snapshots to confirm each result. The real optimizer selects the Potentially Best Discs to advance.",
+    "blocked": {
+      "theoretical": "Min-Max is unavailable while Theoretical Max Discs is enabled. Turn it off to use real discs.",
+      "noTarget": "Select an optimization target before starting Min-Max.",
+      "liveNotConnected": "Enable live import and wait for the packet capture to connect.",
+      "liveNoSnapshot": "Waiting for the first live-import snapshot.",
+      "liveNoUids": "The live snapshot has no disc UIDs. Update the packet capture to export disc UIDs before using Min-Max.",
+      "noCalc": "The calculator is not ready yet. Wait a moment and try again.",
+      "managerNotReady": "ZZZManager is not ready. Start the game, enable the manager, and wait until it reports ready.",
+      "optimizing": "Wait for the current optimizer run to finish before opening Min-Max.",
+      "confirmBudget": "Confirm the material budget before starting."
+    },
+    "frozen": {
+      "title": "Frozen run setup",
+      "character": "Character",
+      "wengine": "W-Engine",
+      "team": "Team",
+      "target": "Damage target",
+      "none": "None",
+      "setFilters": "Disc set filters",
+      "slotFilters": "Slot main-stat filters",
+      "statFilters": "Stat filters",
+      "allowOther": "Discs from other characters",
+      "fastUpgrade": "Fast +12 upgrades",
+      "on": "Allowed",
+      "off": "Excluded",
+      "levelFilterIgnored": "Optimizer level filters are ignored so low-level owned discs can still be upgraded."
+    },
+    "requirements": {
+      "title": "Live capture & ZZZManager"
+    },
+    "live": {
+      "connectedWithUids": "Live capture connected (UIDs present)",
+      "connectedNoUids": "Live capture connected (no UIDs)",
+      "waitingSnapshot": "Waiting for live snapshot",
+      "connecting": "Connecting to live capture...",
+      "disabled": "Live capture disabled",
+      "snapshotInfo": "Snapshot #{{revision}} · {{discs}} discs",
+      "enable": "Enable live capture",
+      "noUidsDetail": "Every disc in the snapshot must carry a numeric game UID.",
+      "error": "Live capture error: {{message}}"
+    },
+    "manager": {
+      "port": "Manager port",
+      "refresh": "Check",
+      "checking": "Checking ZZZManager...",
+      "offline": "ZZZManager offline on port {{port}}",
+      "blocked": "Add this site's origin to ZZZManager allowed origins",
+      "notReady": "ZZZManager is not ready",
+      "paused": "ZZZManager is paused",
+      "noGame": "Game not detected",
+      "busy": "ZZZManager is busy",
+      "ready": "ZZZManager ready"
+    },
+    "balances": {
+      "title": "Material balances"
+    },
+    "materials": {
+      "discExp": "Drive Disc EXP",
+      "credits": "Dennies",
+      "hiFiMasterCopies": "Hi-Fi Master Copies",
+      "capturedMax": "Captured max: {{amount}}",
+      "capHint": "Defaults and maximums come from the live capture. Lower any amount to limit what Min-Max may spend.",
+      "discExpEquivalent": "{{exp}} EXP = {{discs}} S-rank discs from +0 to +15 ({{fullCost}} EXP each)",
+      "capturedSummary": "Captured: {{summary}}",
+      "capturedDennies": "{{amount}} Dennies",
+      "capturedPlating": "{{molded}} Molded / {{crystallized}} Crystallized / {{ether}} Ether Plating Agents = {{exp}} Drive Disc EXP",
+      "capturedHifi": "{{amount}} Hi-Fi Master Copies",
+      "notReported": "Live capture has not reported material balances; enter the amounts you want to allow."
+    },
+    "options": {
+      "allowOtherCharacters": "Allow discs equipped by other characters",
+      "fastUpgradeTo12": "Faster but less efficient - Upgrade Discs to +12 instantly, skipping per-stage upgrade and analysis",
+      "tuningEnabled": "Allow Advanced Tuning (create new discs)",
+      "allowOtherHint": "Off by default. When off, only owned unequipped discs and this character's equipped discs are considered.",
+      "fastUpgradeHint": "Jumps selected discs below +12 directly to +12 in one action. Analysis still runs for +12 to +15.",
+      "tuningHint": "Only creates random discs; no main-stat or substat selectors are used.",
+      "weakSlotTargeting": "Target a substantially weaker slot when tuning",
+      "weakSlotHint": "When one slot is substantially weaker than the others, tuning targets that slot at a higher Hi-Fi cost (6 copies instead of 3)."
+    },
+    "plan": {
+      "previewTitle": "Optimistic plan preview",
+      "currentTitle": "Current plan",
+      "ceiling": "Potential {{base}} -> {{ceiling}}",
+      "tableVersion": "Cost table {{version}}",
+      "optimisticNotice": "Plan values are best-case ceilings assuming every enhancement roll hits the best substat. The run re-plans from revealed substats after every confirmed action.",
+      "waitingLive": "Waiting for a UID-bearing live-import snapshot to build a preview.",
+      "newTune": "New tuned disc",
+      "targetLevel": "Level +{{from}} -> +{{to}}",
+      "empty": "No feasible upgrade or equip option matches the current filters and balances.",
+      "totalCost": "Planned cost"
+    },
+    "confirm": {
+      "label": "I confirm these material balances and that ZZZManager will modify my discs",
+      "hint": "The budget is confirmed once. Every action is executed one at a time and confirmed against live capture before the next action."
+    },
+    "buttons": {
+      "close": "Close",
+      "start": "Start Min-Max run",
+      "stop": "Stop",
+      "backToSetup": "Back to setup"
+    },
+    "run": {
+      "running": "Running Min-Max...",
+      "stopping": "Stopping after the current action...",
+      "currentAction": "Current action",
+      "unexpectedError": "Min-Max stopped unexpectedly: {{message}}",
+      "remainingBalances": "Remaining balances",
+      "spentBalances": "Spent"
+    },
+    "stop": {
+      "done": {
+        "label": "Min-Max complete",
+        "detail": "No further improvement is available with the current discs."
+      },
+      "budgetExhausted": {
+        "label": "Budget reached",
+        "detail": "No affordable improvement remains with the entered material balances."
+      },
+      "userStop": {
+        "label": "Stopped by user",
+        "detail": "The run was stopped. Confirmed actions were kept and their costs deducted."
+      },
+      "liveUnusable": {
+        "label": "Live capture unavailable",
+        "detail": "The live-import connection or UID-bearing snapshot became unusable, so automation stopped."
+      },
+      "unconfirmed": {
+        "label": "Action not confirmed",
+        "detail": "No newer live-import snapshot confirmed the last action. Check the game state and balances before continuing."
+      },
+      "ambiguousTune": {
+        "label": "Tuning result ambiguous",
+        "detail": "The live snapshot contained more than one new disc matching the tuned set and partition, so automation stopped."
+      },
+      "optimizerError": {
+        "label": "Optimizer failed",
+        "detail": "The optimizer could not evaluate the current discs, so automation stopped."
+      },
+      "managerError": {
+        "label": "ZZZManager error",
+        "detail": "ZZZManager did not complete the instruction."
+      },
+      "actionFailed": {
+        "label": "Action failed",
+        "detail": "ZZZManager reported that the instruction did not succeed."
+      },
+      "stateMismatch": {
+        "label": "State mismatch",
+        "detail": "The live snapshot no longer matched the planned action, so automation stopped."
+      },
+      "budgetMismatch": {
+        "label": "Budget mismatch",
+        "detail": "The confirmed action cost exceeded the remaining material balance, so automation stopped."
+      }
+    },
+    "log": {
+      "title": "Action log",
+      "empty": "No actions executed yet.",
+      "status": {
+        "confirmed": "Confirmed",
+        "failed": "Failed",
+        "unconfirmed": "Unconfirmed"
+      }
+    },
+    "action": {
+      "tuneRandom": "Tune a random {{set}} disc",
+      "tuneSlot": "Tune a {{set}} disc targeting slot {{slot}}",
+      "equip": "Equip {{set}} slot {{slot}} (uid {{uid}}) from +{{level}}",
+      "upgrade": "Upgrade {{set}} slot {{slot}} (uid {{uid}}) to +{{level}}"
+    },
+    "cost": {
+      "free": "Free"
+    }
+  },
+  "equipInGame": {
+    "button": "Equip in game",
+    "incomplete": "This result has no disc in every slot, so there is nothing to equip.",
+    "warning": "ZZZManager equips only the discs in this build that are not already equipped by this character. It finds the character in the agent bar and filters and scrolls each slot list automatically; you do not need to reorder the roster or keep discs on the first page. Keep the game running while the job runs.",
+    "someEquipped": "Some of these discs are equipped on another character; they will be moved.",
+    "allEquipped": "Every disc in this build is already equipped by this character.",
+    "skippedAlreadyEquipped": "{{count}} disc(s) already equipped by this character are skipped.",
+    "unequipped": "Unequipped",
+    "targetIs": "Equip on:"
+  },
   "builds": {
     "noResults": "No builds to display. Run the optimizer to generate results.",
     "showingOf": "Showing {{count}} of {{total}} builds — scroll for more",

@@ -1,4 +1,4 @@
-import { Box, Text } from '@mantine/core'
+import { Box, Group, Text } from '@mantine/core'
 import type { CharacterKey } from '@zenless-optimizer/zzz/consts'
 import type {
   BuildRecipe,
@@ -7,6 +7,7 @@ import type {
 } from '@zenless-optimizer/zzz/db'
 import type { EnrichedBuild } from '@zenless-optimizer/zzz/solver/buildStatsUtils'
 import { useTranslation } from 'react-i18next'
+import { EquipInGameButton } from './EquipInGameButton'
 import {
   SelectedBuildDiscs,
   TheoreticalBuildSummary,
@@ -68,10 +69,16 @@ export function SelectedBuildPanel({
         />
       ) : (
         <>
-          <Text size="sm" fw={500} mb="xs">
-            {t('grid.selectedBuild', 'Selected Build')} —{' '}
-            {Math.floor(displayValue).toLocaleString()}
-          </Text>
+          <Group justify="space-between" align="center" wrap="nowrap" mb="xs">
+            <Text size="sm" fw={500}>
+              {t('grid.selectedBuild', 'Selected Build')} —{' '}
+              {Math.floor(displayValue).toLocaleString()}
+            </Text>
+            <EquipInGameButton
+              discIds={selectedBuild.discIds}
+              characterKey={characterKey}
+            />
+          </Group>
           <SelectedBuildDiscs
             discIds={selectedBuild.discIds}
             characterKey={characterKey}

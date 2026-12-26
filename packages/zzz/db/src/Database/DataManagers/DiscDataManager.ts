@@ -1,5 +1,5 @@
 import { notEmpty } from '@zenless-optimizer/common/util'
-import type { IDisc } from '@zenless-optimizer/zzz/zood'
+import type { IDisc, ISubstat } from '@zenless-optimizer/zzz/zood'
 import { validateDisc } from '@zenless-optimizer/zzz/zood'
 import type {
   ICachedDisc,
@@ -71,6 +71,7 @@ export class DiscDataManager extends DataManager<
       location,
       lock,
       trash,
+      uid,
     } = disc
     return {
       setKey,
@@ -85,6 +86,7 @@ export class DiscDataManager extends DataManager<
       location,
       lock,
       trash,
+      ...(uid !== undefined ? { uid } : {}),
     }
   }
 
@@ -142,6 +144,15 @@ export class DiscDataManager extends DataManager<
     // stored disc per imported disc made imports of a full inventory
     // quadratic - tens of seconds for a few thousand discs.
     const matchBuckets = discMatchBuckets(this.values)
+    // Game uid is the stable identity for live-import snapshots: an upgrade or
+    // equip changes the content and location of the same disc, so uid-matched
+    // discs must replace their stored row directly and must never be merged
+    // with another uid via the content-duplicate heuristic.
+    const uidIndex = new Map<number, ICachedDisc>()
+    for (const disc of this.values) {
+      if (disc.uid !== undefined && !uidIndex.has(disc.uid))
+        uidIndex.set(disc.uid, disc)
+    }
     discs.forEach((r): void => {
       const disc = this.validate(r)
       if (!disc) {
@@ -152,7 +163,25 @@ export class DiscDataManager extends DataManager<
       let importDisc = disc
       let importId: string | undefined = (r as ICachedDisc).id
       let foundDupOrUpgrade = false
-      if (!result.ignoreDups) {
+      let reuseLocalId = false
+      const uidMatch =
+        disc.uid !== undefined ? uidIndex.get(disc.uid) : undefined
+      if (uidMatch && idsToRemove.has(uidMatch.id)) {
+        foundDupOrUpgrade = true
+        if (sameDiscContent(disc, uidMatch)) result.discs.unchanged.push(disc)
+        else result.discs.upgraded.push(disc)
+        idsToRemove.delete(uidMatch.id)
+        uidIndex.delete(disc.uid!)
+        // Keep the stored row and its local id so equipped slots and saved
+        // builds keep pointing at it; overwrite in place instead of
+        // removing/re-inserting.
+        importId = uidMatch.id
+        reuseLocalId = true
+        importDisc = {
+          ...disc,
+          location: hasEquipment ? disc.location : uidMatch.location,
+        }
+      } else if (!result.ignoreDups && disc.uid === undefined) {
         const { duplicated, upgraded } = findDupCandidates(
           disc,
           discCandidates(disc, matchBuckets, idsToRemove, (id) => this.get(id))
@@ -190,7 +219,7 @@ export class DiscDataManager extends DataManager<
         }
       }
       if (importId) {
-        if (this.get(importId)) {
+        if (!reuseLocalId && this.get(importId)) {
           // `importid` already in use, get a new id
           const newId = this.generateKey(takenIds)
           takenIds.add(newId)
@@ -206,6 +235,8 @@ export class DiscDataManager extends DataManager<
                 const bucket = matchBuckets.get(discMatchKey(rekeyed))
                 bucket?.delete(importId)
                 bucket?.add(newId)
+                if (rekeyed.uid !== undefined)
+                  uidIndex.set(rekeyed.uid, rekeyed)
               }
             }
           }
@@ -215,6 +246,8 @@ export class DiscDataManager extends DataManager<
         takenIds.add(importId)
       }
       this.set(importId, importDisc, !foundDupOrUpgrade)
+      const stored = this.get(importId)
+      if (stored?.uid !== undefined) uidIndex.set(stored.uid, stored)
     })
     const idtoRemoveArr = Array.from(idsToRemove)
     if (result.keepNotInImport || result.ignoreDups)
@@ -235,6 +268,28 @@ function discMatchKey(
   disc: Pick<IDisc, 'setKey' | 'rarity' | 'slotKey' | 'mainStatKey'>
 ): string {
   return `${disc.setKey}|${disc.rarity}|${disc.slotKey}|${disc.mainStatKey}`
+}
+
+/** Whether two disc records describe the same game state (ignoring local id). */
+function sameDiscContent(a: Partial<IDisc>, b: Partial<IDisc>): boolean {
+  if (
+    a.setKey !== b.setKey ||
+    a.rarity !== b.rarity ||
+    a.slotKey !== b.slotKey ||
+    a.mainStatKey !== b.mainStatKey ||
+    a.level !== b.level ||
+    a.location !== b.location ||
+    a.lock !== b.lock ||
+    a.trash !== b.trash ||
+    a.uid !== b.uid
+  )
+    return false
+  const normalize = (substats: readonly ISubstat[] | undefined) =>
+    (substats ?? [])
+      .map((s) => `${s.key}:${s.upgrades}`)
+      .sort()
+      .join('|')
+  return normalize(a.substats) === normalize(b.substats)
 }
 
 /** Index stored discs by {@link discMatchKey} to keep duplicate checks off the full inventory */

@@ -6,7 +6,7 @@ import {
 } from '@zenless-optimizer/common/database'
 import type { IZenlessObjectDescription, IZZZDatabase } from '../Interfaces'
 import { zzzSource } from '../Interfaces'
-import { DBMetaEntry, DisplayDiscEntry } from './DataEntries/'
+import { DBMetaEntry, DiscTriageEntry, DisplayDiscEntry } from './DataEntries/'
 import { DisplayCharacterEntry } from './DataEntries/DisplayCharacterEntry'
 import { DisplayWengineEntry } from './DataEntries/DisplayWengineEntry'
 import {
@@ -53,6 +53,8 @@ export const legacyStorageEntryKeys = [
   'zzz_display_disc',
   'zzz_display_character',
   'zzz_display_wengine',
+  // Newer single-key DataEntry; listed so slot migration removes it too.
+  'zzz_triage',
   // The per-entry storage kept the schema version next to the entries; a slot
   // carries its own version, so this key only belongs to the legacy layout.
   'zzz_db_ver',
@@ -91,6 +93,7 @@ export class ZzzDatabase extends Database {
   theoReferences: TheoReferenceDataManager
   dbMeta: DBMetaEntry
   displayDisc: DisplayDiscEntry
+  discTriage: DiscTriageEntry
   displayCharacter: DisplayCharacterEntry
   displayWengine: DisplayWengineEntry
   generatedBuildList: GeneratedBuildListDataManager
@@ -131,6 +134,7 @@ export class ZzzDatabase extends Database {
     // Handle DataEntries
     this.dbMeta = new DBMetaEntry(this)
     this.displayDisc = new DisplayDiscEntry(this)
+    this.discTriage = new DiscTriageEntry(this)
     this.displayCharacter = new DisplayCharacterEntry(this)
     this.displayWengine = new DisplayWengineEntry(this)
 
@@ -173,6 +177,7 @@ export class ZzzDatabase extends Database {
     return [
       this.dbMeta,
       this.displayDisc,
+      this.discTriage,
       this.displayCharacter,
       this.displayWengine,
     ] as const

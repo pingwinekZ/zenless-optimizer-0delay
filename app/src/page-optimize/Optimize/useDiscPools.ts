@@ -1,27 +1,19 @@
 import { useDataManagerValues } from '@zenless-optimizer/common/database-ui'
 import { buildCount } from '@zenless-optimizer/game-opt/solver'
-import type {
-  CharacterKey,
-  DiscSlotKey,
-  WengineKey,
-} from '@zenless-optimizer/zzz/consts'
-import type {
-  ICachedDisc,
-  OptConfig,
-  ZzzDatabase,
-} from '@zenless-optimizer/zzz/db'
+import type { CharacterKey, WengineKey } from '@zenless-optimizer/zzz/consts'
+import type { OptConfig, ZzzDatabase } from '@zenless-optimizer/zzz/db'
 import { useEffect, useMemo } from 'react'
-import { boostDiscToPotential } from '../../page-discs/scoring/potentialDiscs'
 import {
   getMergedEffectiveStats,
   getMergedSubstatWeights,
 } from '../../page-discs/scoring/statWeightUtils'
 import {
   buildPermutationDetails,
+  type DiscPoolOptions,
   filterDiscsBySets,
-  filterDiscsBySlot,
   filterWengineKeys,
 } from './discFiltering'
+import { buildOptimizerDiscPools } from './optimizerPools'
 
 /** Inputs for the disc-pool hook — values owned by `OptimizeWrapper`. */
 export type DiscPoolInputs = {
@@ -66,19 +58,18 @@ export function useDiscPools(inputs: DiscPoolInputs) {
     [database.displayCharacter]
   )
 
-  const discsBySlot = useMemo(
-    () =>
-      filterDiscsBySlot(discs, {
-        levelLow: optConfig.levelLow,
-        levelHigh: optConfig.levelHigh,
-        useEquipped: optConfig.useEquipped,
-        useCharacterPriority: optConfig.useCharacterPriority,
-        slot4: optConfig.slot4,
-        slot5: optConfig.slot5,
-        slot6: optConfig.slot6,
-        characterKey,
-        customSortOrder,
-      }),
+  const filterOptions = useMemo<DiscPoolOptions>(
+    () => ({
+      levelLow: optConfig.levelLow,
+      levelHigh: optConfig.levelHigh,
+      useEquipped: optConfig.useEquipped,
+      useCharacterPriority: optConfig.useCharacterPriority,
+      slot4: optConfig.slot4,
+      slot5: optConfig.slot5,
+      slot6: optConfig.slot6,
+      characterKey,
+      customSortOrder,
+    }),
     [
       optConfig.slot4,
       optConfig.slot5,
@@ -87,39 +78,37 @@ export function useDiscPools(inputs: DiscPoolInputs) {
       optConfig.levelHigh,
       optConfig.useEquipped,
       optConfig.useCharacterPriority,
-      discs,
       characterKey,
       customSortOrder,
     ]
   )
 
+  const scoring = useMemo(
+    () =>
+      usePotentialBest
+        ? {
+            effectiveStats: getMergedEffectiveStats(characterKey, database),
+            weights: getMergedSubstatWeights(characterKey, database),
+          }
+        : { effectiveStats: [], weights: {} },
+    [usePotentialBest, characterKey, database]
+  )
+
   // Potentially-best view: same pools, but each disc is boosted to max
   // potential for this character (max-level main stat + remaining rolls into
   // the character's best substats). IDs are preserved so solver results still
-  // reference the real discs. Filtering above uses real levels.
-  const { boostedDiscsBySlot, potentialDiscMap } = useMemo(() => {
-    const empty = {
-      boostedDiscsBySlot: discsBySlot,
-      potentialDiscMap: {} as Record<string, ICachedDisc>,
-    }
-    if (!usePotentialBest) return empty
-    const effectiveStats = getMergedEffectiveStats(characterKey, database)
-    const weights = getMergedSubstatWeights(characterKey, database)
-    const map: Record<string, ICachedDisc> = {}
-    const boosted = Object.fromEntries(
-      (Object.entries(discsBySlot) as [DiscSlotKey, ICachedDisc[]][]).map(
-        ([slot, slotDiscs]) => [
-          slot,
-          slotDiscs.map((d) => {
-            const b = boostDiscToPotential(d, effectiveStats, weights)
-            if (b !== d) map[d.id] = b
-            return b
-          }),
-        ]
-      )
-    ) as Record<DiscSlotKey, ICachedDisc[]>
-    return { boostedDiscsBySlot: boosted, potentialDiscMap: map }
-  }, [discsBySlot, usePotentialBest, characterKey, database])
+  // reference the real discs. Filtering uses real levels.
+  const { discsBySlot: boostedDiscsBySlot, potentialDiscMap } = useMemo(
+    () =>
+      buildOptimizerDiscPools({
+        discs,
+        filter: filterOptions,
+        effectiveStats: scoring.effectiveStats,
+        weights: scoring.weights,
+        usePotentialBest,
+      }),
+    [discs, filterOptions, scoring, usePotentialBest]
+  )
 
   const filteredWengineKeys = useMemo(
     () =>

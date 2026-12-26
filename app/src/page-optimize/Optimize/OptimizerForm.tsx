@@ -1,5 +1,5 @@
 import { Button, Flex } from '@mantine/core'
-import { IconSettings } from '@tabler/icons-react'
+import { IconSettings, IconSparkles } from '@tabler/icons-react'
 import type {
   CharacterKey,
   DiscSlotKey,
@@ -13,6 +13,7 @@ import type {
 } from '@zenless-optimizer/zzz/db'
 import type { MutableRefObject } from 'react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { CharacterPreviewPanel } from '../CharacterPreviewPanel'
 import { CharacterSelectorDisplay } from '../CharacterSelectorDisplay'
 import { ComboCard } from '../combo'
@@ -52,6 +53,9 @@ export function OptimizerForm({
   setUseTheoreticalMax,
   usePotentialBest,
   setUsePotentialBest,
+  onOpenMinMax,
+  minMaxDisabled,
+  minMaxDisabledReason,
 }: {
   characterKey: CharacterKey
   character: ICachedCharacter
@@ -65,8 +69,12 @@ export function OptimizerForm({
   setUseTheoreticalMax: (v: boolean) => void
   usePotentialBest: boolean
   setUsePotentialBest: (v: boolean) => void
+  onOpenMinMax?: () => void
+  minMaxDisabled?: boolean
+  minMaxDisabledReason?: string
 }) {
   const [activeDrawer, setActiveDrawer] = useState<string | null>(null)
+  const { t } = useTranslation('page_optimize')
   const showCharPassives = useShowPassivesStore((s) => s.showCharPassives)
   const showWenginePassives = useShowPassivesStore((s) => s.showWenginePassives)
   const setShowCharPassives = useShowPassivesStore((s) => s.setShowCharPassives)
@@ -126,6 +134,15 @@ export function OptimizerForm({
               onClick={() => setActiveDrawer('buffs')}
             >
               Extra Combat Buffs
+            </Button>
+            <Button
+              variant="light"
+              leftSection={<IconSparkles size={16} />}
+              disabled={minMaxDisabled || !onOpenMinMax}
+              title={minMaxDisabled ? minMaxDisabledReason : undefined}
+              onClick={onOpenMinMax}
+            >
+              {t('minMax.open')}
             </Button>
           </Flex>
         </FormCard>

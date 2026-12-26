@@ -12,3 +12,115 @@
   box-shadow: var(--shadow-card-flat);
   border: 1px solid var(--border-subtle);
 }
+
+.triageGrid {
+  display: grid;
+  grid-template-columns:
+    20px 32px minmax(150px, 1.6fr) minmax(96px, 1fr) 104px
+    minmax(120px, 1.2fr) 128px 28px;
+  grid-template-areas: "check icon info characters score verdict override expand";
+  align-items: center;
+  column-gap: 8px;
+  min-width: 0;
+}
+
+.triageListHeader {
+  padding: 4px 10px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cellCheck {
+  grid-area: check;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cellIcon {
+  grid-area: icon;
+  display: flex;
+  align-items: center;
+}
+
+.cellInfo {
+  grid-area: info;
+  min-width: 0;
+}
+
+.cellCharacters {
+  grid-area: characters;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: var(--mantine-font-size-xs);
+}
+
+.cellScore {
+  grid-area: score;
+  min-width: 0;
+}
+
+.cellVerdict {
+  grid-area: verdict;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.cellOverride {
+  grid-area: override;
+  min-width: 0;
+}
+
+.cellExpand {
+  grid-area: expand;
+  display: flex;
+  justify-content: center;
+}
+
+.presetCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--layer-2);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.presetCard:hover {
+  border-color: var(--mantine-color-gray-5);
+}
+
+.presetCardActive,
+.presetCardActive:hover {
+  border-color: var(--mantine-color-teal-5);
+  background: var(--mantine-color-teal-light);
+}
+
+@media (max-width: 860px) {
+  .triageListHeader {
+    display: none;
+  }
+
+  .triageGrid {
+    grid-template-columns: 20px 32px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "check icon info expand"
+      ". . characters score"
+      ". . verdict override";
+    row-gap: 4px;
+  }
+
+  .cellOverride {
+    justify-self: end;
+  }
+}

@@ -42,6 +42,13 @@ export const discSchema = z.object({
   location: zodEnumWithDefault(allLocationKeys, ''),
   lock: zodBoolean(),
   trash: zodBoolean(),
+  /**
+   * Game-side disc uid carried by live-import / packet-capture snapshots.
+   * Optional so manually created and older imported discs keep working; when
+   * present it is the stable identity used to correlate a disc across
+   * snapshots and Min-Max actions (local `id` is only a cache key).
+   */
+  uid: z.number().int().min(0).optional(),
 })
 
 export type ISubstat = z.infer<typeof substatSchema>

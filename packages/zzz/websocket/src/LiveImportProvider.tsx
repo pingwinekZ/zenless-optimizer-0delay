@@ -1,6 +1,10 @@
 import { SandboxStorage } from '@zenless-optimizer/common/database'
 import { ZzzDatabase } from '@zenless-optimizer/zzz/db'
 import { useDatabaseContext } from '@zenless-optimizer/zzz/db-ui'
+import {
+  mergeCapturedMaterials,
+  parseCapturedMaterials,
+} from '@zenless-optimizer/zzz/schema'
 import type { ReactNode } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -8,7 +12,15 @@ import {
   LiveImportContext,
   type LiveImportSnapshot,
   type LiveImportStatus,
+  zoodHasDiscUids,
 } from './useLiveImport'
+
+type Waiter = {
+  afterRevision: number
+  resolve: (snapshot: LiveImportSnapshot) => void
+  reject: (error: Error) => void
+  timer: number
+}
 
 // Owns the live-import WebSocket connection.
 //
@@ -24,6 +36,7 @@ export function LiveImportProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<LiveImportStatus>('disabled')
   const [lastImport, setLastImport] = useState<LiveImportSnapshot>()
   const [lastImportAt, setLastImportAt] = useState<number>()
+  const [lastError, setLastError] = useState<string>()
 
   const databaseRef = useRef(database)
   databaseRef.current = database
@@ -31,6 +44,29 @@ export function LiveImportProvider({ children }: { children: ReactNode }) {
   databasesRef.current = databases
   const setDatabaseRef = useRef(setDatabase)
   setDatabaseRef.current = setDatabase
+  const revisionRef = useRef(0)
+  const lastImportRef = useRef<LiveImportSnapshot | undefined>(undefined)
+  const waitersRef = useRef<Waiter[]>([])
+
+  const settleWaiters = useCallback((snapshot: LiveImportSnapshot) => {
+    const remaining: Waiter[] = []
+    for (const waiter of waitersRef.current) {
+      if (snapshot.revision > waiter.afterRevision) {
+        window.clearTimeout(waiter.timer)
+        waiter.resolve(snapshot)
+      } else remaining.push(waiter)
+    }
+    waitersRef.current = remaining
+  }, [])
+
+  const rejectWaiters = useCallback((message: string) => {
+    const waiters = waitersRef.current
+    waitersRef.current = []
+    for (const waiter of waiters) {
+      window.clearTimeout(waiter.timer)
+      waiter.reject(new Error(message))
+    }
+  }, [])
 
   useEffect(() => {
     localStorage.setItem('zzz_liveImport', enabled ? '1' : '0')
@@ -60,6 +96,7 @@ export function LiveImportProvider({ children }: { children: ReactNode }) {
       ws.onclose = () => {
         if (disposed) return
         setStatus('connecting')
+        rejectWaiters('Live import connection closed')
         retryTimer = window.setTimeout(connect, 2000)
       }
       ws.onmessage = (ev) => {
@@ -70,9 +107,15 @@ export function LiveImportProvider({ children }: { children: ReactNode }) {
           const zood = JSON.parse(ev.data as string)
           if (
             typeof zood !== 'object' ||
+            zood === null ||
             (zood.format !== 'ZOD' && zood.format !== 'ZOOD')
           )
             return
+          const hasUids = zoodHasDiscUids(zood)
+          const playerUid =
+            typeof (zood as { playerUid?: unknown }).playerUid === 'number'
+              ? (zood as { playerUid: number }).playerUid
+              : undefined
           const copyStorage = new SandboxStorage(undefined, 'zzz')
           copyStorage.copyFrom(current.storage)
           const importedDatabase = new ZzzDatabase(
@@ -85,12 +128,32 @@ export function LiveImportProvider({ children }: { children: ReactNode }) {
           // Blocked when the snapshot would empty the database (e.g. a failed
           // capture), which leaves the last good inventory in place.
           importedDatabase.persistSlot()
-          setLastImport({
+          const revision = ++revisionRef.current
+          const parsedMaterials = parseCapturedMaterials(
+            (zood as { materials?: unknown }).materials
+          )
+          const mergedMaterials = mergeCapturedMaterials(
+            lastImportRef.current?.materials,
+            parsedMaterials
+          )
+          const hasMaterials = Object.keys(mergedMaterials).length > 0
+          const snapshot: LiveImportSnapshot = {
             result,
             dbTotal: importedDatabase.discs.values.length,
-          })
+            revision,
+            hasUids,
+            ...(playerUid !== undefined ? { playerUid } : {}),
+            ...(hasMaterials ? { materials: mergedMaterials } : {}),
+            discs: [...importedDatabase.discs.values],
+          }
+          lastImportRef.current = snapshot
+          setLastImport(snapshot)
           setLastImportAt(Date.now())
+          setLastError(undefined)
+          settleWaiters(snapshot)
         } catch (e) {
+          const message = e instanceof Error ? e.message : String(e)
+          setLastError(message)
           console.error('Failed to process live import message', e)
         }
       }
@@ -101,11 +164,36 @@ export function LiveImportProvider({ children }: { children: ReactNode }) {
       disposed = true
       if (retryTimer) window.clearTimeout(retryTimer)
       ws?.close()
+      rejectWaiters('Live import stopped')
     }
-  }, [enabled])
+  }, [enabled, settleWaiters, rejectWaiters])
 
   const setEnabledPersisted = useCallback(
     (value: boolean) => setEnabled(value),
+    []
+  )
+
+  const waitForSnapshot = useCallback(
+    (afterRevision: number, timeoutMs = 30_000) =>
+      new Promise<LiveImportSnapshot>((resolve, reject) => {
+        // Resolve immediately when a newer snapshot already arrived between the
+        // caller reading the baseline revision and registering a waiter.
+        const latest = lastImportRef.current
+        if (latest && latest.revision > afterRevision) {
+          resolve(latest)
+          return
+        }
+        const waiter: Waiter = {
+          afterRevision,
+          resolve,
+          reject,
+          timer: window.setTimeout(() => {
+            waitersRef.current = waitersRef.current.filter((w) => w !== waiter)
+            reject(new Error('Timed out waiting for a newer live snapshot'))
+          }, timeoutMs),
+        }
+        waitersRef.current.push(waiter)
+      }),
     []
   )
 
@@ -116,8 +204,18 @@ export function LiveImportProvider({ children }: { children: ReactNode }) {
       status,
       lastImport,
       lastImportAt,
+      lastError,
+      waitForSnapshot,
     }),
-    [enabled, setEnabledPersisted, status, lastImport, lastImportAt]
+    [
+      enabled,
+      setEnabledPersisted,
+      status,
+      lastImport,
+      lastImportAt,
+      lastError,
+      waitForSnapshot,
+    ]
   )
 
   return (

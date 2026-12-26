@@ -60,6 +60,68 @@ const importableDisc = (
 const zood = (discs: unknown[]) =>
   ({ format: 'ZOD', source: 'test', version: 1, discs }) as any
 
+describe('DiscDataManager uid-aware import', () => {
+  let database: ZzzDatabase
+
+  beforeEach(() => {
+    database = new ZzzDatabase(1, createTestDBStorage('zzz'))
+  })
+
+  it('keeps same-content discs with different game uids distinct', () => {
+    const disc = importableDisc(allDiscSetKeys[0], '1')
+    const result = database.importZOOD(
+      zood([
+        { ...disc, uid: 100 },
+        { ...disc, uid: 200 },
+      ]),
+      false,
+      false
+    )
+
+    expect(result.discs.new.length).toBe(2)
+    expect(database.discs.values).toHaveLength(2)
+    expect(database.discs.values.map((d) => d.uid).sort()).toEqual([100, 200])
+  })
+
+  it('matches upgrades by game uid and preserves the stored local id', () => {
+    const disc = importableDisc(allDiscSetKeys[0], '1', 12)
+    database.importZOOD(zood([{ ...disc, uid: 300 }]), false, false)
+    const storedId = database.discs.values[0].id
+    expect(database.discs.values[0].uid).toBe(300)
+
+    const upgraded = {
+      ...disc,
+      uid: 300,
+      level: 15,
+      substats: [
+        { key: 'atk_' as const, upgrades: 3 },
+        ...knownGoodSubstats.slice(1),
+      ],
+    }
+    const result = database.importZOOD(zood([upgraded]), false, false)
+
+    expect(result.discs.upgraded.length).toBe(1)
+    expect(result.discs.new.length).toBe(0)
+    expect(database.discs.values).toHaveLength(1)
+    expect(database.discs.values[0]).toMatchObject({
+      id: storedId,
+      uid: 300,
+      level: 15,
+    })
+    expect(database.discs.deCache(database.discs.values[0]).uid).toBe(300)
+  })
+
+  it('reports unchanged uid-matched discs without changing their id', () => {
+    const disc = { ...importableDisc(allDiscSetKeys[0], '1', 12), uid: 400 }
+    database.importZOOD(zood([disc]), false, false)
+    const storedId = database.discs.values[0].id
+    const result = database.importZOOD(zood([disc]), false, false)
+
+    expect(result.discs.unchanged.length).toBe(1)
+    expect(database.discs.values[0].id).toBe(storedId)
+  })
+})
+
 describe('DiscDataManager import deduplication', () => {
   let database: ZzzDatabase
 

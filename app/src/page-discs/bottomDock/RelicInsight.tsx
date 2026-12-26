@@ -1,32 +1,16 @@
 import { Box, Group, SegmentedControl, Text } from '@mantine/core'
 import { BootstrapTooltip } from '@zenless-optimizer/common/ui'
 import { getUnitStr } from '@zenless-optimizer/common/util'
-import type { DiscSubStatKey } from '@zenless-optimizer/zzz/consts'
-import { allCharacterKeys } from '@zenless-optimizer/zzz/consts'
-import type { ZzzDatabase } from '@zenless-optimizer/zzz/db'
 import { useDatabaseContext } from '@zenless-optimizer/zzz/db-ui'
 import { CharacterName, CharIconCircle } from '@zenless-optimizer/zzz/ui'
 import type { IDisc } from '@zenless-optimizer/zzz/zood'
 import { memo, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { computeCurrentScore } from '../scoring/currentScore'
-import { computeMaxPotential } from '../scoring/potentialScore'
+import type { CharacterInsight } from '../scoring/characterInsights'
+import { computeCharacterInsights } from '../scoring/characterInsights'
 import { formatScorePct } from '../scoring/scoreFormatting'
-import {
-  getMergedEffectiveStats,
-  getMergedSubstatWeights,
-} from '../scoring/statWeightUtils'
 
 type Mode = 'buckets' | 'top10'
-
-type CharacterInsight = {
-  characterKey: (typeof allCharacterKeys)[number]
-  currentScore: number
-  maxPotential: number
-  effectiveStats: DiscSubStatKey[]
-  missingStats: DiscSubStatKey[]
-  hasStats: DiscSubStatKey[]
-}
 
 const BUCKET_RANGES = [
   { min: 0.8, max: 1.01, label: '80-100%', color: '#2ecc71' },
@@ -35,39 +19,6 @@ const BUCKET_RANGES = [
   { min: 0.2, max: 0.4, label: '20-40%', color: '#e67e22' },
   { min: 0, max: 0.2, label: '0-20%', color: '#e74c3c' },
 ] as const
-
-function computeInsights(
-  disc: IDisc,
-  database?: ZzzDatabase
-): CharacterInsight[] {
-  return allCharacterKeys.map((ck) => {
-    const effectiveStats = getMergedEffectiveStats(ck, database)
-    const weights = getMergedSubstatWeights(ck, database)
-    const current = computeCurrentScore(disc, effectiveStats, weights)
-    const maxPot = computeMaxPotential(disc, effectiveStats, weights)
-
-    const activeSubstatKeys = new Set(
-      disc.substats
-        .filter((s) => s.key && s.upgrades > 0)
-        .map((s) => s.key) as string[]
-    )
-    const hasStats = effectiveStats.filter((s) =>
-      activeSubstatKeys.has(s as string)
-    )
-    const missingStats = effectiveStats.filter(
-      (s) => !activeSubstatKeys.has(s as string)
-    )
-
-    return {
-      characterKey: ck,
-      currentScore: current,
-      maxPotential: maxPot,
-      effectiveStats,
-      missingStats,
-      hasStats,
-    }
-  })
-}
 
 function rangeScoreBar({
   current,
@@ -295,7 +246,7 @@ export const RelicInsight = memo(function RelicInsight({
 
   const insights = useMemo(() => {
     if (!disc) return []
-    return computeInsights(disc, database)
+    return computeCharacterInsights(disc, database)
   }, [disc, database])
 
   if (!disc) {

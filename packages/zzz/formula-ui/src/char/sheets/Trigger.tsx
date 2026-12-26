@@ -1,10 +1,14 @@
 import { ColorText } from '@zenless-optimizer/common/ui'
+import { CalcContext } from '@zenless-optimizer/game-opt/formula-ui'
+import { read } from '@zenless-optimizer/pando/engine'
 import type { CharacterKey } from '@zenless-optimizer/zzz/consts'
-import { Trigger } from '@zenless-optimizer/zzz/formula'
+import { Trigger, team } from '@zenless-optimizer/zzz/formula'
 import { GameDesc, GameDescSlice } from '@zenless-optimizer/zzz/i18n'
+import { useContext, useMemo } from 'react'
 import { trans } from '../../util'
 import {
   AbilityBodyText,
+  AbilityGateContext,
   CoreGameDesc,
   createBaseSheet,
   fieldForBuff,
@@ -36,6 +40,34 @@ function CoreDescription() {
   )
 }
 
+function AbilityDescription() {
+  const calc = useContext(CalcContext)
+  const gate = useMemo(() => {
+    if (!calc) return true
+    const attackCount = calc.compute(
+      read(team.common.count.withSpecialty('attack').tag)
+    ).val as number
+    const electricCount = calc.compute(read(team.common.count.electric.tag))
+      .val as number
+    return attackCount + electricCount >= 2
+  }, [calc])
+  return (
+    <AbilityGateContext.Provider value={gate}>
+      <>
+        <GameDesc ns="char_Trigger_gen" key18="ability.desc.0" />
+        <AbilityBodyText characterKey={key}>
+          <GameDescSlice
+            ns="char_Trigger_gen"
+            key18="ability.desc.1"
+            from="When Trigger's CRIT Rate exceeds"
+            to="75%"
+          />
+        </AbilityBodyText>
+      </>
+    </AbilityGateContext.Provider>
+  )
+}
+
 const sheet = createBaseSheet(key, {
   core: [
     {
@@ -51,19 +83,7 @@ const sheet = createBaseSheet(key, {
   ability: [
     {
       type: 'fields',
-      description: (
-        <>
-          <GameDesc ns="char_Trigger_gen" key18="ability.desc.0" />
-          <AbilityBodyText characterKey={key}>
-            <GameDescSlice
-              ns="char_Trigger_gen"
-              key18="ability.desc.1"
-              from="When Trigger's CRIT Rate exceeds"
-              to="75%"
-            />
-          </AbilityBodyText>
-        </>
-      ),
+      description: <AbilityDescription />,
       header: { icon: null, text: ch('ability_header') },
       fields: [
         {

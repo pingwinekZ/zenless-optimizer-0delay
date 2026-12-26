@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { BottomDock } from './bottomDock/BottomDock'
 import DupModal from './DupModal'
 import { DiscGrid } from './discGrid/DiscGrid'
+import { DiscManagement } from './discManagement/DiscManagement'
 import classes from './pageDiscs.module.css'
 import { RecentDiscs } from './recentDiscs/RecentDiscs'
 import { TopBar } from './topBar/TopBar'
@@ -54,6 +55,7 @@ export default function PageDiscs() {
         </div>
       )}
       <DiscGrid />
+      <DiscManagement />
       <BottomDock onShowDup={onShowDup} />
       <Suspense fallback={null}>
         <DupModal show={showDup} onHide={onHideDup} setDiscToEdit={() => {}} />

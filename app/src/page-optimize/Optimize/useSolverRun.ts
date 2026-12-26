@@ -21,7 +21,6 @@ import type { useCharacterContext } from '@zenless-optimizer/zzz/db-ui'
 import type { useZzzCalcContext } from '@zenless-optimizer/zzz/formula-ui'
 import type { TheoryPipelineOutput } from '@zenless-optimizer/zzz/solver'
 import {
-  createSolverConfig,
   runTheoryPipelineInWorker,
   theoreticalMaxFilterIssue,
 } from '@zenless-optimizer/zzz/solver'
@@ -35,11 +34,11 @@ import {
   useState,
 } from 'react'
 import type { filterDiscsBySlot, filterWengineKeys } from './discFiltering'
+import { createOptimizerSolverConfig } from './optimizerSolver'
 import { getGpuTuningParams } from './optimizeUtils'
 import {
   collectReturnedRecipes,
   materializeReturnedDiscs,
-  resolveSolverFrames,
   toStoredBuilds,
 } from './solverResults'
 import {
@@ -159,7 +158,7 @@ export function useSolverRun(inputs: SolverRunInputs) {
       )
       // Combo frames carry per-hit tags, multipliers and (in advanced
       // mode) per-hit buff overrides. Each frame maps to calc preset${i}.
-      const frames = resolveSolverFrames(team, target)
+      // createOptimizerSolverConfig resolves these identically for Min-Max.
 
       // When theoretical max mode is on, generate build-level recipes (one
       // candidate = total stats across all 6 discs) instead of per-slot
@@ -218,21 +217,22 @@ export function useSolverRun(inputs: SolverRunInputs) {
         // *presence* of a recipe pool, which adds the crit-overcap
         // constraint), so it is built once up front with an empty placeholder
         // pool and the real pool is passed in afterwards.
-        const scaffold = createSolverConfig(
+        const scaffold = createOptimizerSolverConfig({
           characterKey,
           calc,
-          frames,
+          team,
+          target,
           statFilters,
-          optConfig.setFilter2,
-          optConfig.setFilter4,
-          filteredWengineKeys,
-          character.wenginePhase as PhaseKey,
+          setFilter2: optConfig.setFilter2,
+          setFilter4: optConfig.setFilter4,
+          wengineKeys: filteredWengineKeys,
+          wenginePhase: character.wenginePhase as PhaseKey,
           discsBySlot,
           numWorkers,
-          optConfig.maxBuildsToShow,
+          limit: optConfig.maxBuildsToShow,
           setProgress,
-          []
-        )
+          recipeCandidates: [],
+        })
         // The generated recipe pool is aggregated stat distributions, not the
         // per-disc cross product, so it is small enough for the GPU to sweep
         // directly — and pruning it is the slow part (tens of seconds on a
@@ -334,21 +334,22 @@ export function useSolverRun(inputs: SolverRunInputs) {
         filteredWengineKeys.length
       )
 
-      const config = createSolverConfig(
+      const config = createOptimizerSolverConfig({
         characterKey,
         calc,
-        frames,
+        team,
+        target,
         statFilters,
-        optConfig.setFilter2,
-        optConfig.setFilter4,
-        filteredWengineKeys,
-        character.wenginePhase as PhaseKey,
+        setFilter2: optConfig.setFilter2,
+        setFilter4: optConfig.setFilter4,
+        wengineKeys: filteredWengineKeys,
+        wenginePhase: character.wenginePhase as PhaseKey,
         discsBySlot, // unused in theoretical mode when recipeCandidates is provided
         numWorkers,
-        optConfig.maxBuildsToShow,
+        limit: optConfig.maxBuildsToShow,
         setProgress,
-        activeRecipes // when provided, solver uses these instead of per-slot discs
-      )
+        ...(activeRecipes ? { recipeCandidates: activeRecipes } : {}),
+      })
 
       if (event.altKey) {
         console.log(config)
