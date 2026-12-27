@@ -428,7 +428,11 @@ describe('parseBuffDescription', () => {
         specialty: 'armorer',
       }),
     ])
-    const specialDmg = bonusStats.filter((s) => s.tag.q === 'dmg_')
+    // Only the damage-type-qualified entries: the bullet's "Electric DMG"
+    // buff is a separate Attribute-scoped stat with no specialty.
+    const specialDmg = bonusStats.filter(
+      (s) => s.tag.q === 'dmg_' && s.tag.damageType1
+    )
     expect(specialDmg.map((s) => s.specialty).sort()).toEqual([
       'armorer',
       'armorer',
