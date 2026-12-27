@@ -37,7 +37,7 @@ import {
  * execution branch stay dormant so tuning can be re-enabled later without a
  * persisted-data migration.
  */
-export const MIN_MAX_ADVANCED_TUNING_ENABLED: boolean = false
+export const MIN_MAX_ADVANCED_TUNING_ENABLED = false
 
 export type MinMaxStopReason =
   | 'done'
