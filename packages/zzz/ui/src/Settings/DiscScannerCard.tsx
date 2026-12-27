@@ -1,13 +1,13 @@
 import { Box, Button, Divider, SimpleGrid, Text } from '@mantine/core'
-import { IconCapture, IconScan } from '@tabler/icons-react'
+import { IconApps, IconCapture } from '@tabler/icons-react'
 import { CardThemed } from '@zenless-optimizer/common/ui'
 import { useTranslation } from 'react-i18next'
 
 const links = [
   {
-    title: 'AdeptiScanner-ZZZ',
-    icon: <IconScan />,
-    url: 'https://nightly.link/pingwinekZ/AdeptiScanner-ZZZ/actions/runs/31162349083/AdeptiScanner_ZZZ.fe613a4.zip',
+    title: 'ZZZ Manager',
+    icon: <IconApps />,
+    url: 'https://github.com/pingwinekZ/ZZZ-Manager-0delay/releases/latest',
   },
   {
     title: 'zzz_packet_capture',
