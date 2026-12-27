@@ -152,9 +152,7 @@ export type UpgradeMinMaxAction = {
 }
 
 export type MinMaxAction =
-  | TuneMinMaxAction
-  | EquipMinMaxAction
-  | UpgradeMinMaxAction
+  TuneMinMaxAction | EquipMinMaxAction | UpgradeMinMaxAction
 
 export type MinMaxPlan = {
   costTableVersion: string

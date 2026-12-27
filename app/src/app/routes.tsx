@@ -1,10 +1,5 @@
 export type TabKey =
-  | 'home'
-  | 'discs'
-  | 'wengines'
-  | 'characters'
-  | 'optimize'
-  | 'settings'
+  'home' | 'discs' | 'wengines' | 'characters' | 'optimize' | 'settings'
 
 export const TAB_PATHS: Record<TabKey, string> = {
   home: '/',

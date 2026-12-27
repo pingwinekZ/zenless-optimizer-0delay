@@ -147,12 +147,7 @@ export type JobStatus =
 
 /** What the app is trying to do, so results can be written back consistently. */
 export type ManagerAction =
-  | 'lock'
-  | 'unlock'
-  | 'dismantle'
-  | 'equip'
-  | 'tune'
-  | 'upgrade'
+  'lock' | 'unlock' | 'dismantle' | 'equip' | 'tune' | 'upgrade'
 
 export type JobItem = {
   /** Our disc id, sent as `DiscDto.id` and echoed back by the manager. */
@@ -201,11 +196,7 @@ export type UpgradeCommand = {
 }
 
 export type ManagerCommand =
-  | LockCommand
-  | DismantleCommand
-  | EquipCommand
-  | TuneCommand
-  | UpgradeCommand
+  LockCommand | DismantleCommand | EquipCommand | TuneCommand | UpgradeCommand
 
 /** The action a single instruction performs, for result write-back. */
 export type InstructionAction = ManagerAction

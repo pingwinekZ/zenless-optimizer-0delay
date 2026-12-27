@@ -97,9 +97,7 @@ export type EnrichedBuild = {
  *   matching the solver summation in `createSolverConfig`.
  */
 export type BuildTargetInput =
-  | Tag
-  | Tag[]
-  | Array<{ tag: Tag; multiplier: number }>
+  Tag | Tag[] | Array<{ tag: Tag; multiplier: number }>
 
 /**
  * Compute enriched stats for a single build by creating a temporary

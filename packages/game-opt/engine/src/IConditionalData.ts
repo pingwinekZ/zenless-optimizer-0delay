@@ -6,13 +6,9 @@ export type IFormulaData<T> = {
 }
 
 export type IBaseConditionalData =
-  | IBaseBoolConditionalData
-  | IBaseListConditionalData
-  | IBaseNumConditionalData
+  IBaseBoolConditionalData | IBaseListConditionalData | IBaseNumConditionalData
 export type IConditionalData =
-  | IBoolConditionalData
-  | IListConditionalData
-  | INumConditionalData
+  IBoolConditionalData | IListConditionalData | INumConditionalData
 
 export type ConditionalMindscapeRequirement = {
   mindscapeRequirement?: number

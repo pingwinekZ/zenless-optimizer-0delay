@@ -12,11 +12,7 @@ const MAIN_UNIT_EFFECT_TYPES = new Set([
 ])
 
 type EffectType =
-  | 'teamBuff'
-  | 'notOwnBuff'
-  | 'enemyDeBuff'
-  | 'ownBuff'
-  | 'other'
+  'teamBuff' | 'notOwnBuff' | 'enemyDeBuff' | 'ownBuff' | 'other'
 
 function tagPartsKey(tag: Tag) {
   return [
