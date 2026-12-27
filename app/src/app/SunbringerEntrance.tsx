@@ -14,7 +14,14 @@ import {
 } from 'react'
 import { useNavigate } from 'react-router'
 import { useNavigateContext } from './NavigateContext'
-import { RELEASE_TIME } from './SunbringerCountdown'
+
+/**
+ * Sunbringer (v3.4) release moment, shifted an hour earlier for previewing the
+ * final hour: Dec 02, 2026, 03:00 AM in Warsaw (Europe/Warsaw is CET — UTC+1 on
+ * that date; EU summer time ends on the last Sunday of October 2026). The real
+ * release is 04:00.
+ */
+export const RELEASE_TIME = new Date('2026-12-02T03:00:00+01:00').getTime()
 
 /** One-time-per-browser flag; set the moment the entrance is shown. */
 const SEEN_KEY = 'sunbringer_entrance_seen'

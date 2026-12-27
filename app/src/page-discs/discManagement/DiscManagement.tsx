@@ -6,10 +6,13 @@ import {
   Button,
   Checkbox,
   Chip,
+  Drawer,
   Group,
+  MultiSelect,
   NativeSelect,
   NumberInput,
   Pagination,
+  Popover,
   ScrollArea,
   Select,
   Stack,
@@ -17,19 +20,37 @@ import {
   Text,
   TextInput,
 } from '@mantine/core'
+import { useMediaQuery } from '@mantine/hooks'
 import {
+  IconAdjustmentsHorizontal,
   IconArrowDown,
   IconArrowUp,
+  IconCheck,
+  IconFilter,
+  IconLayoutList,
+  IconLock,
+  IconLockOpen,
   IconSearch,
   IconSend,
+  IconShield,
+  IconTrash,
   IconX,
 } from '@tabler/icons-react'
 import {
   useDataEntryBase,
   useDataManagerValues,
 } from '@zenless-optimizer/common/database-ui'
-import type { CharacterKey } from '@zenless-optimizer/zzz/consts'
-import { allCharacterKeys } from '@zenless-optimizer/zzz/consts'
+import type {
+  CharacterKey,
+  DiscSetKey,
+  DiscSlotKey,
+} from '@zenless-optimizer/zzz/consts'
+import {
+  allCharacterKeys,
+  allDiscSetKeys,
+  allDiscSlotKeys,
+  discSetNames,
+} from '@zenless-optimizer/zzz/consts'
 import type {
   DiscTriageBuildTargets,
   IDiscTriage,
@@ -37,8 +58,10 @@ import type {
 } from '@zenless-optimizer/zzz/db'
 import { useDatabaseContext } from '@zenless-optimizer/zzz/db-ui'
 import { DiscSetName } from '@zenless-optimizer/zzz/ui'
-import { useCallback, useMemo, useState } from 'react'
+import type { KeyboardEvent } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router'
 import { applyInstructionOutcomes } from '../../discManager/applyOutcomes'
 import { commandJobCount } from '../../discManager/commands'
 import { SendJobModal } from '../../discManager/SendJobModal'
@@ -46,12 +69,24 @@ import type { InstructionOutcome } from '../../discManager/types'
 import { useManagerConnection } from '../../discManager/useManagerConnection'
 import classes from '../pageDiscs.module.css'
 import { createBuildTriageScorers } from '../scoring/buildScoring'
+import type { QualityTier } from '../scoring/discQuality'
+import { qualityTiers } from '../scoring/discQuality'
 import { formatScorePct } from '../scoring/scoreFormatting'
 import { BuildScoringSelector } from './BuildScoringSelector'
+import {
+  bucketCatColor,
+  catBadgeStyle,
+  catChipStyle,
+  catHex,
+  qualityTierCatColor,
+} from './catppuccin'
+import { FlexPatternsModal } from './FlexPatternsModal'
+import { TriageDetail } from './TriageDetail'
 import { TriageGuide } from './TriageGuide'
 import { TriageRow } from './TriageRow'
 import type { TriagePreviewCounts } from './TriageSettingsPanel'
 import { TriageSettingsPanel } from './TriageSettingsPanel'
+import { TriageStatisticsPanel } from './TriageStatisticsPanel'
 import { buildTriageCommands, countTriageInstructions } from './triage/commands'
 import type { TriageBucket, TriageDecision } from './triage/engine'
 import {
@@ -61,12 +96,12 @@ import {
   triageBuckets,
 } from './triage/engine'
 
-const tabColor: Record<TriageBucket, string> = {
-  lock: 'teal',
-  unlock: 'blue',
-  discard: 'red',
-  keep: 'gray',
-  protected: 'orange',
+const tabIcons: Record<TriageBucket, typeof IconLock> = {
+  lock: IconLock,
+  unlock: IconLockOpen,
+  discard: IconTrash,
+  keep: IconCheck,
+  protected: IconShield,
 }
 
 const PAGE_SIZES = [25, 50, 100] as const
@@ -81,6 +116,8 @@ const sortKeys: readonly SortKey[] = [
   'set',
   'slot',
 ]
+
+const selectableBuckets: readonly TriageBucket[] = ['lock', 'unlock', 'discard']
 
 /** Paginated review list for the send modal: same reason as the tab pages. */
 function TriageReviewList({ items }: { items: readonly TriageDecision[] }) {
@@ -100,9 +137,9 @@ function TriageReviewList({ items }: { items: readonly TriageDecision[] }) {
           <Group key={decision.id} gap={6} wrap="nowrap">
             <Badge
               size="xs"
-              color={tabColor[decision.bucket]}
               variant="light"
               w={78}
+              style={catBadgeStyle(bucketCatColor[decision.bucket])}
             >
               {t(`Buckets.${decision.bucket}`)}
             </Badge>
@@ -139,7 +176,7 @@ function ManagerStatusBadge({ port }: { port: number }) {
   const { health, reachability, checking } = useManagerConnection(port, true)
   if (checking && reachability === 'unknown')
     return (
-      <Badge size="xs" color="gray" variant="light">
+      <Badge size="xs" variant="light" style={catBadgeStyle('overlay1')}>
         {t('Connection.Checking')}
       </Badge>
     )
@@ -147,8 +184,8 @@ function ManagerStatusBadge({ port }: { port: number }) {
     return (
       <Badge
         size="xs"
-        color="red"
         variant="light"
+        style={catBadgeStyle('red')}
         title={t('Connection.Offline', { port })}
       >
         {t('Connection.OfflineShort')}
@@ -158,8 +195,8 @@ function ManagerStatusBadge({ port }: { port: number }) {
     return (
       <Badge
         size="xs"
-        color="orange"
         variant="light"
+        style={catBadgeStyle('peach')}
         title={t('Connection.Blocked', { origin: window.location.origin })}
       >
         {t('Connection.BlockedShort')}
@@ -168,24 +205,24 @@ function ManagerStatusBadge({ port }: { port: number }) {
   if (!health) return null
   if (!health.enabled)
     return (
-      <Badge size="xs" color="orange" variant="light">
+      <Badge size="xs" variant="light" style={catBadgeStyle('yellow')}>
         {t('Connection.Paused')}
       </Badge>
     )
   if (!health.gameAlive)
     return (
-      <Badge size="xs" color="yellow" variant="light">
+      <Badge size="xs" variant="light" style={catBadgeStyle('yellow')}>
         {t('Connection.NoGame')}
       </Badge>
     )
   if (health.busy)
     return (
-      <Badge size="xs" color="blue" variant="light">
+      <Badge size="xs" variant="light" style={catBadgeStyle('blue')}>
         {t('Connection.Busy')}
       </Badge>
     )
   return (
-    <Badge size="xs" color="teal" variant="light">
+    <Badge size="xs" variant="light" style={catBadgeStyle('green')}>
       {t('Connection.Connected')}
     </Badge>
   )
@@ -200,11 +237,36 @@ function ManagerStatusBadge({ port }: { port: number }) {
  */
 export function DiscManagement() {
   const { t } = useTranslation('discTab', { keyPrefix: 'DiscManagement' })
+  const location = useLocation()
+  const [accordionValue, setAccordionValue] = useState<string[]>([
+    'discManagement',
+  ])
+
+  useEffect(() => {
+    if (location.hash !== '#disc-management') return
+    setAccordionValue((current) =>
+      current.includes('discManagement')
+        ? current
+        : [...current, 'discManagement']
+    )
+    const frame = window.requestAnimationFrame(() => {
+      document
+        .getElementById('disc-management')
+        ?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [location.hash, location.key])
+
   return (
-    <div className={classes.accordionWrapper}>
+    <div
+      id="disc-management"
+      className={classes.accordionWrapper}
+      style={{ scrollMarginTop: 12 }}
+    >
       <Accordion
         multiple
-        defaultValue={[]}
+        value={accordionValue}
+        onChange={(value) => setAccordionValue(value)}
         keepMounted={false}
         chevronPosition="right"
         variant="default"
@@ -253,6 +315,9 @@ function DiscManagementPanel() {
   const [deselectedIds, setDeselectedIds] = useState<ReadonlySet<string>>(
     () => new Set()
   )
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [detailOpen, setDetailOpen] = useState(false)
+  const isMobile = useMediaQuery('(max-width: 900px)')
 
   // List view controls.
   const [search, setSearch] = useState('')
@@ -264,6 +329,15 @@ function DiscManagementPanel() {
   const [trashedOnly, setTrashedOnly] = useState(false)
   const [sortKey, setSortKey] = useState<SortKey>('potential')
   const [sortDir, setSortDir] = useState<SortDir>('desc')
+  const [hiddenTiers, setHiddenTiers] = useState<ReadonlySet<QualityTier>>(
+    () => new Set()
+  )
+  const [setFilter, setSetFilter] = useState<ReadonlySet<DiscSetKey>>(
+    () => new Set()
+  )
+  const [slotFilter, setSlotFilter] = useState<ReadonlySet<DiscSlotKey>>(
+    () => new Set()
+  )
 
   const buildTargets = settings.buildTargets
   const buildTargetsKey = JSON.stringify(
@@ -289,6 +363,16 @@ function DiscManagementPanel() {
     [allDiscs, settings, database, buildScorers]
   )
   const groups = useMemo(() => groupByBucket(decisions), [decisions])
+  const tierCounts = useMemo(() => {
+    const counts: Record<QualityTier, number> = {
+      prime: 0,
+      solid: 0,
+      filler: 0,
+      fodder: 0,
+    }
+    for (const decision of decisions) counts[decision.qualityTier]++
+    return counts
+  }, [decisions])
   const counts = useMemo(() => countTriageInstructions(decisions), [decisions])
   const baselineCounts = useMemo<TriagePreviewCounts>(
     () => ({
@@ -327,14 +411,18 @@ function DiscManagementPanel() {
     typeof minPotential === 'number' && Number.isFinite(minPotential)
       ? Math.max(0, Math.min(100, minPotential))
       : 0
+  const activeFilterCount = [
+    goodFor.length > 0,
+    minPotentialValue > 0,
+    lockedOnly,
+    equippedOnly,
+    overriddenOnly,
+    trashedOnly,
+    setFilter.size > 0,
+    slotFilter.size > 0,
+  ].filter(Boolean).length
   const hasActiveFilters =
-    search.trim().length > 0 ||
-    goodFor.length > 0 ||
-    minPotentialValue > 0 ||
-    lockedOnly ||
-    equippedOnly ||
-    overriddenOnly ||
-    trashedOnly
+    search.trim().length > 0 || activeFilterCount > 0 || hiddenTiers.size > 0
 
   const filteredGroups = useMemo(() => {
     const query = search.trim().toLowerCase()
@@ -360,6 +448,11 @@ function DiscManagementPanel() {
       if (equippedOnly && !disc.location) return false
       if (overriddenOnly && !decision.override) return false
       if (trashedOnly && !disc.trash) return false
+      if (hiddenTiers.has(decision.qualityTier)) return false
+      if (setFilter.size > 0 && !setFilter.has(disc.setKey as DiscSetKey))
+        return false
+      if (slotFilter.size > 0 && !slotFilter.has(disc.slotKey as DiscSlotKey))
+        return false
       return true
     }
 
@@ -400,6 +493,9 @@ function DiscManagementPanel() {
     equippedOnly,
     overriddenOnly,
     trashedOnly,
+    hiddenTiers,
+    setFilter,
+    slotFilter,
     sortKey,
     sortDir,
   ])
@@ -408,6 +504,19 @@ function DiscManagementPanel() {
     () => triageBuckets.reduce((sum, b) => sum + filteredGroups[b].length, 0),
     [filteredGroups]
   )
+
+  const activeItems = filteredGroups[tab]
+  const activeTotalPages = Math.ceil(activeItems.length / pageSize)
+  const currentPage = Math.min(page, Math.max(1, activeTotalPages))
+  const activePageDecisions = activeItems.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  )
+  const selectedDecision =
+    activePageDecisions.find((d) => d.id === selectedId) ??
+    activePageDecisions[0] ??
+    null
+  const selectable = selectableBuckets.includes(tab)
 
   const toggleDeselected = useCallback((id: string) => {
     setDeselectedIds((current) => {
@@ -420,6 +529,47 @@ function DiscManagementPanel() {
 
   const handleFilterCharacter = useCallback((characterKey: CharacterKey) => {
     setGoodFor(characterKey)
+    setPage(1)
+    setDetailOpen(false)
+  }, [])
+
+  const handleSelectRow = useCallback(
+    (id: string) => {
+      setSelectedId(id)
+      if (isMobile) setDetailOpen(true)
+    },
+    [isMobile]
+  )
+
+  const handleListKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLDivElement>) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+      if (activePageDecisions.length === 0) return
+      event.preventDefault()
+      const currentIndex = selectedDecision
+        ? activePageDecisions.findIndex((d) => d.id === selectedDecision.id)
+        : -1
+      const nextIndex =
+        event.key === 'ArrowDown'
+          ? Math.min(activePageDecisions.length - 1, currentIndex + 1)
+          : Math.max(0, currentIndex - 1)
+      const next = activePageDecisions[nextIndex]
+      if (next) setSelectedId(next.id)
+    },
+    [activePageDecisions, selectedDecision]
+  )
+
+  const clearFilters = useCallback(() => {
+    setSearch('')
+    setGoodFor('')
+    setMinPotential('')
+    setLockedOnly(false)
+    setEquippedOnly(false)
+    setOverriddenOnly(false)
+    setTrashedOnly(false)
+    setHiddenTiers(new Set())
+    setSetFilter(new Set())
+    setSlotFilter(new Set())
     setPage(1)
   }, [])
 
@@ -479,7 +629,6 @@ function DiscManagementPanel() {
     [database]
   )
 
-  const totalActions = counts.lock + counts.unlock + counts.discard
   const selectedActions = actionable.length
 
   const excludedSet = useMemo(
@@ -500,83 +649,122 @@ function DiscManagementPanel() {
       !(settings.excludeUnownedCharacters && !ownedKeys.has(key))
   ).length
 
+  const renderDetail = (decision: TriageDecision) => (
+    <TriageDetail
+      decision={decision}
+      included={!deselectedIds.has(decision.id)}
+      onToggleIncluded={
+        selectableBuckets.includes(decision.bucket)
+          ? () => toggleDeselected(decision.id)
+          : undefined
+      }
+      onOverride={(value) => handleOverride(decision.id, value)}
+      onFilterCharacter={handleFilterCharacter}
+    />
+  )
+
   return (
-    <Stack gap={8}>
-      <TriageGuide />
-      <Box
-        style={{
-          borderRadius: 'var(--radius-md)',
-          border: '1px solid var(--border-subtle)',
-          background: 'var(--layer-1)',
-          padding: '8px 10px',
+    <>
+      <Tabs
+        value={tab}
+        onChange={(value) => {
+          setTab((value ?? 'lock') as TriageBucket)
+          setPage(1)
+          setDetailOpen(false)
         }}
+        keepMounted={false}
+        className={classes.triageShell}
+        styles={{ list: { borderBottom: 'none', gap: 2 } }}
       >
-        <Stack gap={8}>
-          <Group
-            justify="space-between"
-            align="flex-start"
-            wrap="wrap"
-            gap="sm"
-          >
-            <Stack gap={6} style={{ flex: '1 1 360px', minWidth: 0 }}>
-              <Text size="sm" c="dimmed">
-                {t('Description')}
-              </Text>
-              <BuildScoringSelector
-                buildTargets={settings.buildTargets}
-                onChange={(buildTargets) =>
-                  database.discTriage.set({ buildTargets })
-                }
-                characters={characters}
-              />
-            </Stack>
-            <Stack gap={4} align="flex-end">
-              <Group gap={6} wrap="wrap" justify="flex-end">
-                <ManagerStatusBadge port={settings.port} />
-                <TriageSettingsPanel
-                  settings={settings}
-                  onChange={(value) => database.discTriage.set(value)}
-                  baselineCounts={baselineCounts}
-                  computePreviewCounts={computePreviewCounts}
-                  ownedCount={ownedKeys.size}
-                />
-                <Button
-                  size="xs"
-                  leftSection={<IconSend size={14} />}
-                  disabled={selectedActions === 0}
-                  title={t('Actions.SendTitle', { n: selectedActions })}
-                  onClick={() => setSendOpen(true)}
+        <Box className={classes.triageTop}>
+          <Tabs.List className={classes.triageTabs}>
+            {triageBuckets.map((bucket) => {
+              const isActive = tab === bucket
+              const colorHex = catHex(bucketCatColor[bucket])
+              const TabIcon = tabIcons[bucket]
+              const shown = hasActiveFilters
+                ? `${filteredGroups[bucket].length}/${groups[bucket].length}`
+                : groups[bucket].length
+              return (
+                <Tabs.Tab
+                  key={bucket}
+                  value={bucket}
+                  style={{
+                    border: 'none',
+                    borderRadius: 0,
+                    padding: '10px 10px',
+                    height: 42,
+                    background: isActive ? `${colorHex}1f` : 'transparent',
+                    color: isActive
+                      ? catHex('text')
+                      : 'var(--mantine-color-dimmed)',
+                    fontWeight: isActive ? 600 : 500,
+                    borderBottom: `2px solid ${
+                      isActive ? colorHex : 'transparent'
+                    }`,
+                  }}
                 >
-                  {t('Actions.Send', { n: selectedActions })}
-                </Button>
-              </Group>
-              {(selectedActions > 0 || counts.implicitUnlock > 0) && (
-                <Stack gap={2} align="flex-end">
-                  {selectedActions > 0 && (
-                    <Text size="xs" c="dimmed">
-                      {t('Actions.Estimate', { n: selectedActions, jobs })}
-                    </Text>
-                  )}
-                  {counts.implicitUnlock > 0 && (
-                    <Text size="xs" c="orange">
-                      {t('AutoUnlock', { n: counts.implicitUnlock })}
-                    </Text>
-                  )}
-                </Stack>
-              )}
-            </Stack>
+                  <Group gap={6} wrap="nowrap">
+                    <TabIcon
+                      size={14}
+                      style={{
+                        color: colorHex,
+                        opacity: isActive ? 1 : 0.7,
+                      }}
+                    />
+                    <span>{t(`Buckets.${bucket}`)}</span>
+                    <span
+                      style={{
+                        fontSize: 'var(--mantine-font-size-xs)',
+                        fontVariantNumeric: 'tabular-nums',
+                        color: isActive ? colorHex : undefined,
+                        opacity: isActive ? 0.95 : 0.75,
+                      }}
+                    >
+                      {shown}
+                    </span>
+                  </Group>
+                </Tabs.Tab>
+              )
+            })}
+          </Tabs.List>
+          <Group gap={6} wrap="nowrap" className={classes.triageTopActions}>
+            <ManagerStatusBadge port={settings.port} />
+            <Button
+              size="xs"
+              leftSection={<IconSend size={14} />}
+              disabled={selectedActions === 0}
+              title={t('Actions.SendTitle', { n: selectedActions })}
+              onClick={() => setSendOpen(true)}
+            >
+              {t('Actions.Send', { n: selectedActions })}
+            </Button>
           </Group>
+        </Box>
+
+        <Box className={classes.triageMeta}>
           <Group gap={4} wrap="wrap" align="center">
-            <Badge size="xs" variant="light" color="gray">
+            <Badge
+              size="xs"
+              variant="light"
+              tt="none"
+              style={catBadgeStyle('overlay2')}
+            >
               {t('Scope.Characters', { count: eligibleCount })}
             </Badge>
-            <Badge size="xs" variant="light" color="gray">
+            <Badge
+              size="xs"
+              variant="light"
+              tt="none"
+              style={catBadgeStyle('overlay2')}
+            >
               {t('Scope.Targets', { count: buildScorers.length })}
             </Badge>
             <Badge
               size="xs"
               variant="light"
-              color="blue"
+              tt="none"
+              style={catBadgeStyle('blue')}
               title={t('Scope.ModeTitle')}
             >
               {settings.potentialMode === 'expected'
@@ -586,7 +774,8 @@ function DiscManagementPanel() {
             <Badge
               size="xs"
               variant="light"
-              color="teal"
+              tt="none"
+              style={catBadgeStyle('green')}
               title={t('Scope.LockThresholdsTitle', {
                 keep: Math.round(settings.keepThreshold * 100),
                 current: Math.round(settings.lockCurrentThreshold * 100),
@@ -601,7 +790,8 @@ function DiscManagementPanel() {
             <Badge
               size="xs"
               variant="light"
-              color="red"
+              tt="none"
+              style={catBadgeStyle('red')}
               title={t('Scope.DiscardThresholdTitle', {
                 discard: Math.round(settings.discardThreshold * 100),
                 level: settings.discardMinLevel,
@@ -611,344 +801,487 @@ function DiscManagementPanel() {
                 discard: Math.round(settings.discardThreshold * 100),
               })}
             </Badge>
+            {selectedActions > 0 && (
+              <Text size="xs" c="dimmed" ml={4}>
+                {t('Actions.Estimate', { n: selectedActions, jobs })}
+              </Text>
+            )}
+            {counts.implicitUnlock > 0 && (
+              <Text size="xs" style={{ color: catHex('peach') }}>
+                {t('AutoUnlock', { n: counts.implicitUnlock })}
+              </Text>
+            )}
           </Group>
-        </Stack>
-      </Box>
+          <Group gap={2} wrap="wrap" align="center">
+            <Popover
+              width="min(540px, calc(100vw - 24px))"
+              position="bottom-end"
+              shadow="md"
+              withinPortal
+            >
+              <Popover.Target>
+                <Button
+                  size="xs"
+                  variant="subtle"
+                  leftSection={<IconAdjustmentsHorizontal size={14} />}
+                >
+                  {t('BuildScoring.Button')}
+                </Button>
+              </Popover.Target>
+              <Popover.Dropdown>
+                <Stack gap={8}>
+                  <Text size="xs" c="dimmed">
+                    {t('Description')}
+                  </Text>
+                  <BuildScoringSelector
+                    buildTargets={settings.buildTargets}
+                    onChange={(buildTargets) =>
+                      database.discTriage.set({ buildTargets })
+                    }
+                    characters={characters}
+                  />
+                </Stack>
+              </Popover.Dropdown>
+            </Popover>
+            <TriageGuide />
+            <FlexPatternsModal
+              settings={settings}
+              onChange={(value) => database.discTriage.set(value)}
+            />
+            <TriageStatisticsPanel decisions={decisions} />
+            <TriageSettingsPanel
+              settings={settings}
+              onChange={(value) => database.discTriage.set(value)}
+              baselineCounts={baselineCounts}
+              computePreviewCounts={computePreviewCounts}
+              ownedCount={ownedKeys.size}
+            />
+          </Group>
+        </Box>
 
-      {totalActions === 0 && (
-        <Text size="sm" c="dimmed">
-          {t('NothingToDo')}
-        </Text>
-      )}
+        {triageBuckets.map((bucket) => (
+          <Tabs.Panel key={bucket} value={bucket} pt={0}>
+            {bucket === tab && (
+              <Box className={classes.triageBody}>
+                <Box className={classes.triageListPane}>
+                  <Box className={classes.triageListControls}>
+                    <Group gap={6} wrap="nowrap" align="center">
+                      <TextInput
+                        size="xs"
+                        style={{ flex: 1, minWidth: 80 }}
+                        leftSection={<IconSearch size={13} />}
+                        placeholder={t('Filters.Search')}
+                        aria-label={t('Filters.Search')}
+                        value={search}
+                        onChange={(event) => {
+                          setSearch(event.currentTarget.value)
+                          setPage(1)
+                        }}
+                        rightSection={
+                          search ? (
+                            <ActionIcon
+                              size="xs"
+                              variant="subtle"
+                              color="gray"
+                              aria-label={t('Filters.Clear')}
+                              onClick={() => {
+                                setSearch('')
+                                setPage(1)
+                              }}
+                            >
+                              <IconX size={12} />
+                            </ActionIcon>
+                          ) : undefined
+                        }
+                      />
+                      <Popover
+                        width={330}
+                        position="bottom-start"
+                        shadow="md"
+                        withinPortal
+                      >
+                        <Popover.Target>
+                          <Button
+                            size="xs"
+                            variant={
+                              activeFilterCount > 0 ? 'light' : 'default'
+                            }
+                            leftSection={<IconFilter size={13} />}
+                            style={{ flexShrink: 0 }}
+                          >
+                            {t('Filters.Button')}
+                            {activeFilterCount > 0
+                              ? ` (${activeFilterCount})`
+                              : ''}
+                          </Button>
+                        </Popover.Target>
+                        <Popover.Dropdown>
+                          <Stack gap={8}>
+                            <Select
+                              size="xs"
+                              searchable
+                              clearable
+                              comboboxProps={{ withinPortal: false }}
+                              label={t('Filters.GoodFor')}
+                              placeholder={t('Filters.AnyCharacter')}
+                              data={characterOptions}
+                              value={goodFor || null}
+                              onChange={(value) => {
+                                setGoodFor(value ?? '')
+                                setPage(1)
+                              }}
+                            />
+                            <MultiSelect
+                              size="xs"
+                              searchable
+                              clearable
+                              comboboxProps={{ withinPortal: false }}
+                              label={t('Filters.Sets')}
+                              placeholder={t('Filters.Sets')}
+                              data={allDiscSetKeys.map((key) => ({
+                                value: key,
+                                label: discSetNames[key],
+                              }))}
+                              value={[...setFilter]}
+                              onChange={(value) => {
+                                setSetFilter(new Set(value as DiscSetKey[]))
+                                setPage(1)
+                              }}
+                              hidePickedOptions
+                            />
+                            <Box>
+                              <Text size="xs" fw={500} mb={4}>
+                                {t('Filters.SlotLabel')}
+                              </Text>
+                              <Group gap={4}>
+                                {allDiscSlotKeys.map((slot) => (
+                                  <Chip
+                                    key={slot}
+                                    size="xs"
+                                    variant="light"
+                                    style={catChipStyle('lavender')}
+                                    checked={slotFilter.has(slot)}
+                                    onChange={() => {
+                                      setSlotFilter((current) => {
+                                        const next = new Set(current)
+                                        if (next.has(slot)) next.delete(slot)
+                                        else next.add(slot)
+                                        return next
+                                      })
+                                      setPage(1)
+                                    }}
+                                  >
+                                    {t('Filters.SlotChip', { n: slot })}
+                                  </Chip>
+                                ))}
+                              </Group>
+                            </Box>
+                            <Box>
+                              <Text size="xs" fw={500} mb={4}>
+                                {t('Filters.State')}
+                              </Text>
+                              <Group gap={4}>
+                                <Chip
+                                  size="xs"
+                                  variant="light"
+                                  style={catChipStyle('green')}
+                                  checked={lockedOnly}
+                                  onChange={() => {
+                                    setLockedOnly((v) => !v)
+                                    setPage(1)
+                                  }}
+                                >
+                                  {t('Filters.Locked')}
+                                </Chip>
+                                <Chip
+                                  size="xs"
+                                  variant="light"
+                                  style={catChipStyle('blue')}
+                                  checked={equippedOnly}
+                                  onChange={() => {
+                                    setEquippedOnly((v) => !v)
+                                    setPage(1)
+                                  }}
+                                >
+                                  {t('Filters.Equipped')}
+                                </Chip>
+                                <Chip
+                                  size="xs"
+                                  variant="light"
+                                  style={catChipStyle('mauve')}
+                                  checked={overriddenOnly}
+                                  onChange={() => {
+                                    setOverriddenOnly((v) => !v)
+                                    setPage(1)
+                                  }}
+                                >
+                                  {t('Filters.Overridden')}
+                                </Chip>
+                                <Chip
+                                  size="xs"
+                                  variant="light"
+                                  style={catChipStyle('red')}
+                                  checked={trashedOnly}
+                                  onChange={() => {
+                                    setTrashedOnly((v) => !v)
+                                    setPage(1)
+                                  }}
+                                >
+                                  {t('Filters.Trashed')}
+                                </Chip>
+                              </Group>
+                            </Box>
+                            <NumberInput
+                              size="xs"
+                              min={0}
+                              max={100}
+                              suffix="%"
+                              label={t('Filters.MinPotential')}
+                              placeholder={t('Filters.MinPotential')}
+                              value={minPotential}
+                              onChange={(value) => {
+                                setMinPotential(value)
+                                setPage(1)
+                              }}
+                            />
+                          </Stack>
+                        </Popover.Dropdown>
+                      </Popover>
+                      <NativeSelect
+                        size="xs"
+                        w={148}
+                        aria-label={t('Sort.Label')}
+                        value={sortKey}
+                        onChange={(event) => {
+                          setSortKey(event.currentTarget.value as SortKey)
+                          setPage(1)
+                        }}
+                        data={sortKeys.map((key) => ({
+                          value: key,
+                          label: t(`Sort.${key}`),
+                        }))}
+                        style={{ flexShrink: 0 }}
+                      />
+                      <ActionIcon
+                        size="md"
+                        variant="default"
+                        aria-label={
+                          sortDir === 'desc'
+                            ? t('Sort.Ascending')
+                            : t('Sort.Descending')
+                        }
+                        title={
+                          sortDir === 'desc'
+                            ? t('Sort.Ascending')
+                            : t('Sort.Descending')
+                        }
+                        onClick={() =>
+                          setSortDir((dir) => (dir === 'asc' ? 'desc' : 'asc'))
+                        }
+                        style={{ flexShrink: 0 }}
+                      >
+                        {sortDir === 'desc' ? (
+                          <IconArrowDown size={14} />
+                        ) : (
+                          <IconArrowUp size={14} />
+                        )}
+                      </ActionIcon>
+                    </Group>
 
-      <Box
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          gap: 6,
-          padding: '6px 8px',
-          borderRadius: 'var(--radius-md)',
-          background: 'var(--layer-1)',
-        }}
-      >
-        <Select
-          size="xs"
-          searchable
-          clearable
-          w={170}
-          placeholder={t('Filters.GoodFor')}
-          aria-label={t('Filters.GoodFor')}
-          data={characterOptions}
-          value={goodFor || null}
-          onChange={(value) => {
-            setGoodFor(value ?? '')
-            setPage(1)
-          }}
-        />
-        <TextInput
-          size="xs"
-          w={190}
-          leftSection={<IconSearch size={13} />}
-          placeholder={t('Filters.Search')}
-          aria-label={t('Filters.Search')}
-          value={search}
-          onChange={(event) => {
-            setSearch(event.currentTarget.value)
-            setPage(1)
-          }}
-        />
-        <NumberInput
-          size="xs"
-          w={110}
-          min={0}
-          max={100}
-          suffix="%"
-          placeholder={t('Filters.MinPotential')}
-          aria-label={t('Filters.MinPotential')}
-          value={minPotential}
-          onChange={(value) => {
-            setMinPotential(value)
-            setPage(1)
-          }}
-        />
-        <Chip
-          size="xs"
-          variant="light"
-          checked={lockedOnly}
-          onChange={() => {
-            setLockedOnly((v) => !v)
-            setPage(1)
-          }}
-        >
-          {t('Filters.Locked')}
-        </Chip>
-        <Chip
-          size="xs"
-          variant="light"
-          checked={equippedOnly}
-          onChange={() => {
-            setEquippedOnly((v) => !v)
-            setPage(1)
-          }}
-        >
-          {t('Filters.Equipped')}
-        </Chip>
-        <Chip
-          size="xs"
-          variant="light"
-          checked={overriddenOnly}
-          onChange={() => {
-            setOverriddenOnly((v) => !v)
-            setPage(1)
-          }}
-        >
-          {t('Filters.Overridden')}
-        </Chip>
-        <Chip
-          size="xs"
-          variant="light"
-          checked={trashedOnly}
-          onChange={() => {
-            setTrashedOnly((v) => !v)
-            setPage(1)
-          }}
-        >
-          {t('Filters.Trashed')}
-        </Chip>
-        {hasActiveFilters && (
-          <Button
-            size="xs"
-            variant="subtle"
-            leftSection={<IconX size={13} />}
-            onClick={() => {
-              setSearch('')
-              setGoodFor('')
-              setMinPotential('')
-              setLockedOnly(false)
-              setEquippedOnly(false)
-              setOverriddenOnly(false)
-              setTrashedOnly(false)
-              setPage(1)
-            }}
-          >
-            {t('Filters.Clear')}
-          </Button>
-        )}
-        <Box style={{ flex: 1 }} />
-        <NativeSelect
-          size="xs"
-          w={140}
-          aria-label={t('Sort.Label')}
-          value={sortKey}
-          onChange={(event) => {
-            setSortKey(event.currentTarget.value as SortKey)
-            setPage(1)
-          }}
-          data={sortKeys.map((key) => ({
-            value: key,
-            label: t(`Sort.${key}`),
-          }))}
-        />
-        <ActionIcon
-          size="sm"
-          variant="default"
-          aria-label={
-            sortDir === 'desc' ? t('Sort.Ascending') : t('Sort.Descending')
-          }
-          title={
-            sortDir === 'desc' ? t('Sort.Ascending') : t('Sort.Descending')
-          }
-          onClick={() => setSortDir((dir) => (dir === 'asc' ? 'desc' : 'asc'))}
-        >
-          {sortDir === 'desc' ? (
-            <IconArrowDown size={14} />
-          ) : (
-            <IconArrowUp size={14} />
-          )}
-        </ActionIcon>
-        <NativeSelect
-          size="xs"
-          w={110}
-          aria-label={t('Sort.PageSize')}
-          value={String(pageSize)}
-          onChange={(event) => {
-            setPageSize(Number(event.currentTarget.value))
-            setPage(1)
-          }}
-          data={PAGE_SIZES.map((size) => ({
-            value: String(size),
-            label: t('Sort.PageSizeValue', { n: size }),
-          }))}
-        />
-      </Box>
-
-      {hasActiveFilters && (
-        <Text size="xs" c="dimmed">
-          {t('Filters.Showing', {
-            shown: totalFiltered,
-            total: decisions.length,
-          })}
-        </Text>
-      )}
-
-      <Tabs
-        value={tab}
-        onChange={(value) => {
-          setTab((value ?? 'lock') as TriageBucket)
-          setPage(1)
-        }}
-        keepMounted={false}
-      >
-        <Tabs.List>
-          {triageBuckets.map((bucket) => (
-            <Tabs.Tab key={bucket} value={bucket}>
-              <Group gap={6} wrap="nowrap">
-                <span>{t(`Buckets.${bucket}`)}</span>
-                <Badge size="xs" color={tabColor[bucket]} variant="light">
-                  {hasActiveFilters
-                    ? `${filteredGroups[bucket].length}/${groups[bucket].length}`
-                    : groups[bucket].length}
-                </Badge>
-              </Group>
-            </Tabs.Tab>
-          ))}
-        </Tabs.List>
-        {triageBuckets.map((bucket) => {
-          const items = filteredGroups[bucket]
-          const totalPages = Math.ceil(items.length / pageSize)
-          const currentPage = Math.min(page, Math.max(1, totalPages))
-          const pageDecisions = items.slice(
-            (currentPage - 1) * pageSize,
-            currentPage * pageSize
-          )
-          const selectable =
-            bucket === 'lock' || bucket === 'unlock' || bucket === 'discard'
-          return (
-            <Tabs.Panel key={bucket} value={bucket} pt={8}>
-              {items.length === 0 ? (
-                <Text size="sm" c="dimmed">
-                  {t('Empty')}
-                </Text>
-              ) : (
-                <Stack gap={6}>
-                  {selectable && (
-                    <Group gap={6} justify="space-between">
-                      <Group gap={6}>
-                        <Button
+                    <Group gap={4} wrap="wrap" align="center">
+                      {qualityTiers.map((tier) => (
+                        <Chip
+                          key={tier}
                           size="xs"
                           variant="light"
-                          onClick={() => setTabDeselected(true)}
+                          style={catChipStyle(qualityTierCatColor[tier])}
+                          checked={!hiddenTiers.has(tier)}
+                          onChange={() => {
+                            setHiddenTiers((current) => {
+                              const next = new Set(current)
+                              if (next.has(tier)) next.delete(tier)
+                              else next.add(tier)
+                              return next
+                            })
+                            setPage(1)
+                          }}
                         >
-                          {t('Filters.SelectAll')}
-                        </Button>
+                          <span
+                            style={{
+                              color: catHex(qualityTierCatColor[tier]),
+                              fontWeight: 700,
+                            }}
+                          >
+                            {tierCounts[tier]}
+                          </span>{' '}
+                          {t(`Tier.${tier}`)}
+                        </Chip>
+                      ))}
+                    </Group>
+
+                    {hasActiveFilters && (
+                      <Group justify="space-between" wrap="nowrap" gap={6}>
+                        <Text size="xs" c="dimmed">
+                          {t('Filters.Showing', {
+                            shown: totalFiltered,
+                            total: decisions.length,
+                          })}
+                        </Text>
                         <Button
                           size="xs"
-                          variant="default"
-                          onClick={() => setTabDeselected(false)}
+                          variant="subtle"
+                          leftSection={<IconX size={13} />}
+                          onClick={clearFilters}
                         >
-                          {t('Filters.DeselectAll')}
+                          {t('Filters.Clear')}
                         </Button>
                       </Group>
-                      <Text size="xs" c="dimmed">
-                        {t('Filters.SelectedInTab', {
-                          selected: items.filter(
-                            (d) => !deselectedIds.has(d.id)
-                          ).length,
-                          total: items.length,
-                        })}
-                      </Text>
-                    </Group>
-                  )}
-                  <Box
-                    className={`${classes.triageGrid} ${classes.triageListHeader}`}
-                    aria-hidden="true"
-                  >
-                    <span className={classes.cellCheck} />
-                    <span className={classes.cellIcon} />
-                    <Text
-                      size="xs"
-                      fw={600}
-                      c="dimmed"
-                      className={classes.cellInfo}
-                    >
-                      {t('Row.Headers.Disc')}
-                    </Text>
-                    <Text
-                      size="xs"
-                      fw={600}
-                      c="dimmed"
-                      className={classes.cellCharacters}
-                    >
-                      {t('Row.Headers.Characters')}
-                    </Text>
-                    <Text
-                      size="xs"
-                      fw={600}
-                      c="dimmed"
-                      className={classes.cellScore}
-                    >
-                      {t('Row.Headers.Score')}
-                    </Text>
-                    <Text
-                      size="xs"
-                      fw={600}
-                      c="dimmed"
-                      className={classes.cellVerdict}
-                    >
-                      {t('Row.Headers.Verdict')}
-                    </Text>
-                    <Text
-                      size="xs"
-                      fw={600}
-                      c="dimmed"
-                      className={classes.cellOverride}
-                    >
-                      {t('Row.Headers.Override')}
-                    </Text>
-                    <span className={classes.cellExpand} />
+                    )}
+
+                    {selectable && activeItems.length > 0 && (
+                      <Group justify="space-between" wrap="nowrap" gap={6}>
+                        <Text size="xs" c="dimmed">
+                          {t('Filters.SelectedInTab', {
+                            selected: activeItems.filter(
+                              (d) => !deselectedIds.has(d.id)
+                            ).length,
+                            total: activeItems.length,
+                          })}
+                        </Text>
+                        <Group gap={0} wrap="nowrap">
+                          <Button
+                            size="xs"
+                            variant="subtle"
+                            px={6}
+                            onClick={() => setTabDeselected(true)}
+                          >
+                            {t('Filters.SelectAll')}
+                          </Button>
+                          <Button
+                            size="xs"
+                            variant="subtle"
+                            px={6}
+                            onClick={() => setTabDeselected(false)}
+                          >
+                            {t('Filters.DeselectAll')}
+                          </Button>
+                        </Group>
+                      </Group>
+                    )}
                   </Box>
-                  <ScrollArea.Autosize mah={560}>
-                    <Stack gap={4}>
-                      {pageDecisions.map((decision) => (
-                        <TriageRow
-                          key={decision.id}
-                          decision={decision}
-                          selected={
-                            selectable
-                              ? !deselectedIds.has(decision.id)
-                              : undefined
-                          }
-                          onToggleSelected={
-                            selectable
-                              ? () => toggleDeselected(decision.id)
-                              : undefined
-                          }
-                          onOverride={(value) =>
-                            handleOverride(decision.id, value)
-                          }
-                          onFilterCharacter={handleFilterCharacter}
-                        />
-                      ))}
-                    </Stack>
-                  </ScrollArea.Autosize>
-                  {totalPages > 1 && (
-                    <Group justify="center">
-                      <Pagination
+
+                  {activeItems.length === 0 ? (
+                    <Box className={classes.triageListEmpty}>
+                      <Text size="sm" c="dimmed">
+                        {t('Empty')}
+                      </Text>
+                    </Box>
+                  ) : (
+                    <ScrollArea h={640} type="auto">
+                      <div
+                        role="listbox"
+                        tabIndex={0}
+                        aria-label={t('Header')}
+                        className={classes.triageList}
+                        onKeyDown={handleListKeyDown}
+                      >
+                        {activePageDecisions.map((decision) => (
+                          <TriageRow
+                            key={decision.id}
+                            decision={decision}
+                            selected={selectedDecision?.id === decision.id}
+                            included={!deselectedIds.has(decision.id)}
+                            onSelect={() => handleSelectRow(decision.id)}
+                            onToggleIncluded={
+                              selectable
+                                ? () => toggleDeselected(decision.id)
+                                : undefined
+                            }
+                            onOverride={(value) =>
+                              handleOverride(decision.id, value)
+                            }
+                            onFilterCharacter={handleFilterCharacter}
+                          />
+                        ))}
+                      </div>
+                    </ScrollArea>
+                  )}
+
+                  {activeItems.length > 0 && (
+                    <Group
+                      className={classes.triageListFooter}
+                      justify="space-between"
+                      gap={6}
+                      wrap="nowrap"
+                    >
+                      <NativeSelect
                         size="xs"
-                        total={totalPages}
-                        value={currentPage}
-                        onChange={setPage}
-                        withEdges
+                        w={100}
+                        aria-label={t('Sort.PageSize')}
+                        value={String(pageSize)}
+                        onChange={(event) => {
+                          setPageSize(Number(event.currentTarget.value))
+                          setPage(1)
+                        }}
+                        data={PAGE_SIZES.map((size) => ({
+                          value: String(size),
+                          label: t('Sort.PageSizeValue', { n: size }),
+                        }))}
                       />
+                      {activeTotalPages > 1 && (
+                        <Pagination
+                          size="xs"
+                          total={activeTotalPages}
+                          value={currentPage}
+                          onChange={setPage}
+                        />
+                      )}
                     </Group>
                   )}
-                </Stack>
-              )}
-            </Tabs.Panel>
-          )
-        })}
+                </Box>
+
+                <Box className={classes.triageDetailPane}>
+                  <ScrollArea h={640} type="auto">
+                    {selectedDecision ? (
+                      renderDetail(selectedDecision)
+                    ) : (
+                      <Stack
+                        align="center"
+                        justify="center"
+                        gap={6}
+                        h={600}
+                        px="md"
+                      >
+                        <IconLayoutList
+                          size={28}
+                          style={{ color: 'var(--mantine-color-dimmed)' }}
+                        />
+                        <Text size="sm" fw={600}>
+                          {t('Detail.EmptyTitle')}
+                        </Text>
+                        <Text size="xs" c="dimmed" ta="center">
+                          {t('Detail.EmptyText')}
+                        </Text>
+                      </Stack>
+                    )}
+                  </ScrollArea>
+                </Box>
+              </Box>
+            )}
+          </Tabs.Panel>
+        ))}
       </Tabs>
+
+      <Drawer
+        opened={isMobile && detailOpen}
+        onClose={() => setDetailOpen(false)}
+        position="right"
+        size="100%"
+        title={t('Detail.Title')}
+        padding="md"
+      >
+        {selectedDecision && renderDetail(selectedDecision)}
+      </Drawer>
 
       <SendJobModal
         opened={sendOpen}
@@ -1007,6 +1340,6 @@ function DiscManagementPanel() {
         }
         review={<TriageReviewList items={actionable} />}
       />
-    </Stack>
+    </>
   )
 }

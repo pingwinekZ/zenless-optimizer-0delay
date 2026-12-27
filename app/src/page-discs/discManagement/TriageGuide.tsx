@@ -2,28 +2,21 @@ import {
   Badge,
   Box,
   Button,
-  Collapse,
-  Divider,
   Group,
   List,
+  Modal,
   SimpleGrid,
   Stack,
   Tabs,
   Text,
-  ThemeIcon,
 } from '@mantine/core'
-import { IconBook, IconChevronDown } from '@tabler/icons-react'
-import { useEffect, useState } from 'react'
+import { IconBook } from '@tabler/icons-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { bucketCatColor, catBadgeStyle } from './catppuccin'
 import type { TriageBucket } from './triage/engine'
 
-const bucketColor: Record<TriageBucket, string> = {
-  lock: 'teal',
-  unlock: 'blue',
-  discard: 'red',
-  keep: 'gray',
-  protected: 'orange',
-}
+const GUIDE_IMAGE_SRC = `${import.meta.env.BASE_URL ?? '/'}disc-management-guide.png`
 
 const bucketOrder: readonly TriageBucket[] = [
   'lock',
@@ -33,37 +26,7 @@ const bucketOrder: readonly TriageBucket[] = [
   'protected',
 ]
 
-// Preference key: "first run" is derived from its absence. On the first mount
-// we write the collapsed preference so returning users only see the compact
-// banner unless they explicitly reopen the guide.
-const GUIDE_STORAGE_KEY = 'zenless-optimizer:disc-triage-guide'
-
-function readInitialGuideOpen() {
-  try {
-    if (typeof window === 'undefined') return true
-    return window.localStorage.getItem(GUIDE_STORAGE_KEY) !== 'collapsed'
-  } catch {
-    return true
-  }
-}
-
-function saveGuideOpen(open: boolean) {
-  try {
-    if (typeof window !== 'undefined')
-      window.localStorage.setItem(
-        GUIDE_STORAGE_KEY,
-        open ? 'open' : 'collapsed'
-      )
-  } catch {
-    // Storage can be unavailable in private/embedded contexts.
-  }
-}
-
-/**
- * Onboarding guide at the top of the Disc management accordion. Stays compact
- * on returning visits and expands into three workflow steps plus reference
- * tabs for scoring, buckets, list controls, and sending.
- */
+/** Reference guide for the triage inbox, opened from the tools bar. */
 export function TriageGuide() {
   const { t } = useTranslation('discTab', {
     keyPrefix: 'DiscManagement.Guide',
@@ -71,27 +34,7 @@ export function TriageGuide() {
   const { t: tRoot } = useTranslation('discTab', {
     keyPrefix: 'DiscManagement',
   })
-  const [open, setOpen] = useState(readInitialGuideOpen)
-
-  useEffect(() => {
-    try {
-      if (
-        typeof window !== 'undefined' &&
-        window.localStorage.getItem(GUIDE_STORAGE_KEY) === null
-      )
-        saveGuideOpen(false)
-    } catch {
-      // Ignore unavailable storage.
-    }
-  }, [])
-
-  const toggleOpen = () => {
-    setOpen((current) => {
-      const next = !current
-      saveGuideOpen(next)
-      return next
-    })
-  }
+  const [opened, setOpened] = useState(false)
 
   const steps = [
     {
@@ -109,55 +52,43 @@ export function TriageGuide() {
   ]
 
   return (
-    <Box
-      style={{
-        borderRadius: 'var(--radius-md)',
-        border: '1px solid var(--border-subtle)',
-        background: 'var(--layer-1)',
-      }}
-    >
-      <Group
-        justify="space-between"
-        align="center"
-        wrap="wrap"
-        gap={8}
-        style={{ padding: '8px 10px' }}
+    <>
+      <Button
+        size="xs"
+        variant="subtle"
+        leftSection={<IconBook size={14} />}
+        onClick={() => setOpened(true)}
       >
-        <Group gap={8} wrap="nowrap" style={{ flex: '1 1 280px', minWidth: 0 }}>
-          <ThemeIcon size={28} radius="xl" variant="light" color="teal">
-            <IconBook size={15} />
-          </ThemeIcon>
-          <Box style={{ minWidth: 0 }}>
-            <Text size="sm" fw={600}>
-              {t('Title')}
+        {t('Button')}
+      </Button>
+      <Modal
+        opened={opened}
+        onClose={() => setOpened(false)}
+        title={t('Title')}
+        size="min(1400px, calc(100vw - 32px))"
+        centered
+      >
+        <Stack gap="sm">
+          <Text size="xs" c="dimmed">
+            {t('Subtitle')}
+          </Text>
+          <Box>
+            <Text size="sm" fw={600} mb={6}>
+              {t('VisualGuide')}
             </Text>
-            <Text size="xs" c="dimmed">
-              {t('Subtitle')}
-            </Text>
-          </Box>
-        </Group>
-        <Button
-          size="xs"
-          variant="subtle"
-          aria-expanded={open}
-          rightSection={
-            <IconChevronDown
-              size={14}
+            <img
+              src={GUIDE_IMAGE_SRC}
+              alt={t('ImageAlt')}
+              loading="lazy"
               style={{
-                transform: open ? 'rotate(180deg)' : undefined,
-                transition: 'transform 120ms ease',
+                display: 'block',
+                width: '100%',
+                height: 'auto',
+                borderRadius: 'var(--radius-sm)',
+                border: '1px solid var(--border-subtle)',
               }}
             />
-          }
-          onClick={toggleOpen}
-        >
-          {open ? t('Hide') : t('Show')}
-        </Button>
-      </Group>
-
-      <Collapse expanded={open} keepMounted={false}>
-        <Divider />
-        <Stack gap={10} p="xs">
+          </Box>
           <SimpleGrid cols={{ base: 1, sm: 3 }} spacing={8}>
             {steps.map((step) => (
               <Box
@@ -233,10 +164,12 @@ export function TriageGuide() {
                   <Group key={bucket} gap={6} wrap="nowrap" align="flex-start">
                     <Badge
                       size="xs"
-                      color={bucketColor[bucket]}
                       variant="light"
                       w={92}
-                      style={{ flexShrink: 0 }}
+                      style={{
+                        ...catBadgeStyle(bucketCatColor[bucket]),
+                        flexShrink: 0,
+                      }}
                     >
                       {tRoot(`Buckets.${bucket}`)}
                     </Badge>
@@ -265,7 +198,7 @@ export function TriageGuide() {
             </Tabs.Panel>
           </Tabs>
         </Stack>
-      </Collapse>
-    </Box>
+      </Modal>
+    </>
   )
 }

@@ -3,8 +3,19 @@ import {
   zodClampedNumber,
   zodFilteredArray,
 } from '@zenless-optimizer/common/database'
-import type { CharacterKey } from '@zenless-optimizer/zzz/consts'
-import { allCharacterKeys } from '@zenless-optimizer/zzz/consts'
+import type {
+  CharacterKey,
+  DiscMainStatKey,
+  DiscSlotKey,
+  DiscSubStatKey,
+} from '@zenless-optimizer/zzz/consts'
+import {
+  allCharacterKeys,
+  allDiscMainStatKeys,
+  allDiscSlotKeys,
+  allDiscSubStatKeys,
+  discSlotToMainStatKeys,
+} from '@zenless-optimizer/zzz/consts'
 import { z } from 'zod'
 import type { ZzzDatabase } from '../Database'
 import { DataEntry } from '../DataEntry'
@@ -66,6 +77,67 @@ const buildTargetsSchema: z.ZodType<DiscTriageBuildTargets> = z.preprocess(
   z.record(z.string(), z.array(z.string()))
 )
 
+/** User-created rare pattern: a slot, main stat and required substats. */
+export type CustomFlexPattern = {
+  slotKey: DiscSlotKey
+  mainStatKey: DiscMainStatKey
+  requiredSubstats: DiscSubStatKey[]
+}
+
+const customFlexPatternsSchema: z.ZodType<CustomFlexPattern[]> = z.preprocess(
+  (val) => {
+    const result: CustomFlexPattern[] = []
+    if (!Array.isArray(val)) return result
+    const seen = new Set<string>()
+    for (const raw of val) {
+      if (typeof raw !== 'object' || raw === null) continue
+      const rec = raw as Record<string, unknown>
+      const slotKey = rec.slotKey
+      if (
+        typeof slotKey !== 'string' ||
+        !(allDiscSlotKeys as readonly string[]).includes(slotKey)
+      )
+        continue
+      const mainOptions = discSlotToMainStatKeys[slotKey as DiscSlotKey]
+      const mainStatKey = rec.mainStatKey
+      if (
+        typeof mainStatKey !== 'string' ||
+        !(mainOptions as readonly string[]).includes(mainStatKey)
+      )
+        continue
+      const rawSubs = Array.isArray(rec.requiredSubstats)
+        ? rec.requiredSubstats
+        : []
+      const subs: DiscSubStatKey[] = []
+      for (const sub of rawSubs) {
+        if (typeof sub !== 'string') continue
+        if (!(allDiscSubStatKeys as readonly string[]).includes(sub)) continue
+        if (sub === mainStatKey) continue
+        if (!subs.includes(sub as DiscSubStatKey))
+          subs.push(sub as DiscSubStatKey)
+      }
+      if (subs.length === 0 || subs.length > 4) continue
+      subs.sort()
+      const key = `${slotKey}|${mainStatKey}|${subs.join(',')}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      result.push({
+        slotKey: slotKey as DiscSlotKey,
+        mainStatKey: mainStatKey as DiscMainStatKey,
+        requiredSubstats: subs,
+      })
+    }
+    return result
+  },
+  z.array(
+    z.object({
+      slotKey: z.enum(allDiscSlotKeys),
+      mainStatKey: z.enum(allDiscMainStatKeys),
+      requiredSubstats: z.array(z.enum(allDiscSubStatKeys)),
+    })
+  )
+)
+
 export const discTriageSchema = z.object({
   /** ZZZManager HTTP port (`zzzmanager.json` -> `Port`). */
   port: zodClampedNumber(1, 65535, 8765),
@@ -83,6 +155,22 @@ export const discTriageSchema = z.object({
   lockMinLevel: zodClampedNumber(0, 15, 0),
   /** Minimum number of characters that must meet the lock thresholds. */
   minCharactersForLock: zodClampedNumber(1, 6, 1),
+  /** Limit locks by per-group demand (characters who can use the disc). */
+  quotaEnabled: zodBoolean(true),
+  /** Extra copies kept per demand group on top of demand. */
+  quotaMargin: zodClampedNumber(0, 20, 5),
+  /** Maximum filler-tier copies kept per demand group. */
+  fillerKeep: zodClampedNumber(0, 10, 2),
+  /** Keep at least this many pieces per set and slot (0 disables). */
+  setSlotKeep: zodClampedNumber(0, 10, 3),
+  /** Protect pieces at or above this level from discard/unlock (0 disables). */
+  levelProtection: zodClampedNumber(0, 15, 0),
+  /** Keep pieces whose upgrade rolls concentrate in one stat. */
+  concentrationKeep: zodBoolean(),
+  /** User-created rare patterns that lock without build demand. */
+  customFlexPatterns: customFlexPatternsSchema,
+  /** Keys of rare patterns the user disabled. */
+  disabledFlexPatterns: z.array(z.string()).catch([]),
   /** Use best-case or average-roll potential for threshold decisions. */
   potentialMode: z.enum(['best', 'expected']).catch('best'),
   protectEquipped: zodBoolean(true),

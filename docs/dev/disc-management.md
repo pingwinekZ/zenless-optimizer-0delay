@@ -149,6 +149,66 @@ scope. With no targets set, scoring is unchanged.
   assignments or live character/team/disc/stat-weight data change (threshold
   edits reuse the prepared scorers).
 
+### Quality tiers, demand quotas and statistics
+
+- **Quality tiers** (`scoring/discQuality.ts`): every disc gets a tier from
+  drop rarity, not from its score: `prime` / `solid` / `filler` / `fodder`.
+  Rarity is the slot's main-stat drop probability times the chance that 4
+  substat draws include at least as many wanted substats. Wanted substats are
+  the character or build stats with at least half the top weight. Slots 1-3
+  use their fixed main stat and looser thresholds; slots 4-6 use tighter ones.
+  The row shows the tier badge (tooltip has the drop rarity), and the header
+  quality chips filter the list by tier.
+- **Supply/demand quotas**: discs are grouped by set, slot, main stat and
+  wanted-substat signature. Demand counts eligible characters who accept that
+  slot and main stat (each character once, split `1/N` when the slot accepts
+  `N` main stats, rounded up). Within a group only the best pieces up to
+  `demand + quotaMargin` are locked; `prime` discs always lock; `filler` discs
+  are also capped by `fillerKeep`. Others that only passed the score thresholds
+  stay in `keep` with reason `oversupply`. Saved-build set filters restrict a
+  build's demand to its sets; default character scoring accepts every set.
+  `quotaEnabled` turns the quota off (thresholds alone decide).
+- **Statistics** (`computeTriageStatistics`, the header Statistics button):
+  per set and slot shows demand, gap (demand not covered by prime or solid
+  supply) and supply counts per tier, sorted by gap, plus totals and kept
+  counts by tier.
+
+### Rare patterns, floor and protection
+
+These passes run after quota allocation. They only move `discard` / `unlock`
+rows (and quota-losing unlocked rows for patterns) and never touch manual pins,
+equipped rows or rows with an earlier protected reason.
+
+- **Rare patterns** (`scoring/flexPatterns.ts`): a disc that contains every
+  substat of an enabled pattern for its slot and main stat locks without build
+  demand (`lock`, reason `rarePattern`, `flexPatternKey`). Curated patterns
+  cover crit pairs on rare main stats (elemental/ATK%/HP%/DEF%/PEN on slot 5,
+  energy/impact/anomaly mastery/ATK%/HP%/DEF% on slot 6, crit/anomaly
+  proficiency on slot 4) and crit+crit damage+ATK% on slots 1-3. Users can add
+  custom patterns (slot, main stat, 1-4 required substats) or turn any pattern
+  off in the Rare patterns dialog; custom patterns and disabled keys live in
+  `DiscTriageEntry` (`customFlexPatterns`, `disabledFlexPatterns`). Pattern drop
+  chance comes from `computePatternRarity` in `discQuality.ts`. A locked disc
+  that matches stays in `keep` with `alreadyLocked`.
+- **Level protection** (`levelProtection`, default 0 = off): a piece at or
+  above this level that would be discarded or unlocked moves to `protected`
+  with reason `levelProtected`.
+- **Concentration keep** (`concentrationKeep`, default off): a piece whose
+  upgrade rolls (upgrades after the first roll per substat) total at least 3
+  and put at least half of those rolls in one stat category (crit pair, ATK,
+  HP, DEF, anomaly proficiency, PEN) moves to `protected` with reason
+  `concentrationKeep`.
+- **Set+slot floor** (`setSlotKeep`, default 3): at least this many pieces per
+  set and slot are kept. Locked-keep, lock and protected rows count toward the
+  floor; missing pieces are promoted from at-risk rows in comparator order to
+  `protected` with reason `setSlotFloor`.
+- **Stability tie-break**: the group comparator sorts by quality tier, then
+  potential, then current score, then **already locked first**, then upgrade
+  rolls, level and id. When a quota or floor is filled, an already locked piece
+  wins a tie, so applying a result and running triage again does not propose
+  lock/unlock swaps. Default `setSlotKeep` is 3 for new settings; tests that
+  pin threshold behaviour set it to 0.
+
 `commands.ts` turns the selected buckets into one merged manager command:
 
 - Locks, unlocks and discards share one `POST /lock` request (optional
@@ -163,30 +223,52 @@ scope. With no targets set, scoring is unchanged.
 
 ### List controls and details
 
+The panel is a two-pane review inbox: the bucket queue sits on the left and
+shows the selected disc's full details on the right. The layout uses flush
+bucket tabs, compact rows, and a single selection highlight instead of
+expandable cards.
+
+- **Header**: flush tabs for Lock / Unlock / Mark discarded / Keep / Protected
+  with icons and counts (`filtered/total` while a filter is active). The top
+  right holds the live connection badge and the Send button. The meta row under
+  the tabs shows eligible characters, build targets, potential mode, thresholds,
+  the instruction/job estimate, and the tools: **Scoring setup** (popover with
+  the description and saved-build selector), **How it works** (guide dialog),
+  **Rare patterns**, **Statistics**, and **Settings**.
+- **Queue rows** (`TriageRow.tsx`): checkbox (actionable buckets only),
+  set icon, set name, quality tier badge, pin marker, slot/main stat/level,
+  bucket-colored dot with the reason line, up to three good-for character icons
+  (click one to filter by that character; on narrow screens the opened detail
+  shows all characters), the active potential above the current score, and an
+  override menu (Auto / Keep / Lock / Discard). Rows outside actionable buckets
+  have no checkbox.
+- **Selection and keyboard**: clicking a row selects it; the detail pane follows.
+  With the list focused, `ArrowUp` / `ArrowDown` move the selection. If the
+  selected disc leaves the current filtered page, the first visible row becomes
+  selected. On screens at or below 900px the detail pane is hidden and opens as
+  a full-width drawer when a row is clicked.
+- **Detail pane** (`TriageDetail.tsx`): set icon, name, tier and bucket badges,
+  state badges (lock, equipped-by, marked, pinned), the reason callout,
+  current → potential scores with a progress bar, the decision segmented
+  control, an Include in send toggle for actionable buckets, substats with roll
+  counts, character scores grouped by quality tier (up to 6 per tier, sorted by
+  potential, tooltips include expected potential), and the deciding group
+  block (wanted substats, characters, demand, keep limit, rank, tier supply
+  counts) plus the state line.
 - **Sorting**: potential (default), current score, level, set, or slot, with a
   descending/ascending toggle.
-- **Filters**: search over set/slot/main stat/level/id, "good for character"
-  (must be listed in `characterKeys`), minimum potential, and toggles for
-  locked, equipped, overridden, and marked discs. Tab badges show
-  `filtered/total` while any filter is active.
-- **Pagination**: rows per page 25 / 50 / 100, default 25. The list stays inside
-  a 560px `ScrollArea`.
-- **Per-row inclusion**: lock / unlock / discard rows have a checkbox; the
-  selected ids are tracked as a deselected set, so new triage results default
-  to included. "Include all shown" / "Exclude all shown" apply to the current
-  tab's filtered rows. Only selected rows are sent.
-- **Expandable rows**: the chevron reveals substats with roll counts, the top
-  12 per-character `current → max potential` scores (tooltips include expected
-  potential), and the lock/equip/trash state. Good-character icon tooltips also
-  show scores.
-- **Header**: the expandable onboarding guide (`TriageGuide.tsx`) opens on the
-  first visit, remembers Show/Hide in `localStorage`
-  (`zenless-optimizer:disc-triage-guide`), and covers scoring & rules, tabs,
-  list controls, and sending. Below it, the header card holds the description
-  - build selector, the live connection badge, the settings drawer, and the
-    Send button with its instruction/job estimate. Status chips summarize
-    eligible characters, build targets, potential mode, and thresholds; tabs are
-    the only bucket navigation (no duplicate bucket badges).
+- **Filters**: the search box covers set/slot/main stat/level/id. The Filters
+  button opens one popover with "good for character" (must be listed in
+  `characterKeys`), set multi-select, slot chips, state chips (locked, equipped,
+  pinned, marked), and minimum potential. Quality tier chips stay visible above
+  the queue. A Showing count and Clear filters action appear while filters are
+  active.
+- **Pagination**: rows per page 25 / 50 / 100 inside the left pane footer; the
+  list scrolls in a 640px `ScrollArea`.
+- **Per-row inclusion**: actionable rows carry a checkbox and the detail pane
+  has an Include in send toggle; selected ids are tracked as a deselected set,
+  so new triage results default to included. "Include all shown" / "Exclude all
+  shown" apply to the current tab's filtered rows. Only selected rows are sent.
 - **Settings drawer**: edits a local draft so nothing is saved until Apply;
   Cancel/Close discards the draft. Preset cards (Conservative / Balanced /
   Cleanup) are selectable and the status shows the active preset, what it was
@@ -195,8 +277,9 @@ scope. With no targets set, scoring is unchanged.
   and warns when `discardThreshold >= keepThreshold`. Reset stages defaults in
   the draft while preserving port, pins, and build targets; Apply writes only
   changed fields.
-- **Send**: the Send button shows the instruction/job estimate, and sends that
-  include discards require confirming the mark-as-discarded checkbox.
+- **Send**: the Send button shows the instruction/job estimate next to the
+  scope badges, and sends that include discards require confirming the
+  mark-as-discarded checkbox.
 
 ### Performance
 

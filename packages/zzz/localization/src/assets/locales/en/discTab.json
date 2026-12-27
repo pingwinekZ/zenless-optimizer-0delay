@@ -83,8 +83,11 @@
     "Guide": {
       "Title": "New here? How disc management works",
       "Subtitle": "Score locally, review the buckets, then send only the actions you want to ZZZManager.",
+      "Button": "How it works",
       "Show": "Show guide",
       "Hide": "Hide guide",
+      "VisualGuide": "Visual guide",
+      "ImageAlt": "Disc management guide: save an optimizer setup as a build, assign saved builds in Scoring setup, review the settings, then send the filtered disc actions.",
       "Steps": {
         "Score": {
           "Title": "1 · Score",
@@ -92,7 +95,7 @@
         },
         "Review": {
           "Title": "2 · Review",
-          "Text": "Use the tabs for Lock / Unlock / Mark discarded. Filter, sort, expand rows, or pin exceptions before sending."
+          "Text": "Use the tabs for Lock / Unlock / Mark discarded. Filter and sort the list, pick a disc to see its details, or pin exceptions before sending."
         },
         "Send": {
           "Title": "3 · Send",
@@ -123,12 +126,12 @@
         "protected": "Skipped: equipped and skip-equipped is on, outside every assigned build's filters, or no eligible character is left."
       },
       "List": {
-        "P1": "Sort by potential, current score, level, set, or slot; click the arrow to reverse.",
-        "P2": "Search by set, slot, main stat, level, or id, filter by character / minimum potential, or toggle Locked, Equipped, Pinned, and Marked.",
-        "P3": "Bright character icons meet the lock thresholds; click one to filter by that character. A muted icon is the best fallback match and is hidden on discard/protected rows.",
-        "P4": "The score column shows current score and active potential with a mini bar. The verdict badge explains the bucket reason.",
-        "P5": "Expand a row with the chevron for substats, per-character scores, and lock/equip/trash state.",
-        "P6": "The override menu pins a disc to Auto, Keep, Lock, or Discard; pinned rows are highlighted. Rows per page: 25, 50, or 100."
+        "P1": "Sort by potential, current score, level, set, or slot; click the arrow to reverse. Use the arrow keys to walk the list.",
+        "P2": "Search by set, slot, main stat, level, or id. The Filters button holds character, sets, slot, state, and minimum potential filters.",
+        "P3": "Click a row to open its detail panel. Arrow keys move through the list. On narrow screens the detail panel opens as a drawer.",
+        "P4": "Each row shows the active potential, current score, and reason. Click a character in the detail panel to filter by that character.",
+        "P5": "The detail panel shows substats, per-character scores, the deciding group, and lock/equip/trash state.",
+        "P6": "Override a disc with Auto, Keep, Lock, or Discard in the detail panel or the row menu. Rows per page: 25, 50, or 100."
       },
       "Send": {
         "P1": "Checkboxes on Lock, Unlock, and Mark discarded rows choose what is included; “Include / Exclude all shown” act on the current tab's filtered rows.",
@@ -149,6 +152,39 @@
       "keep": "Keep",
       "protected": "Protected"
     },
+    "Tier": {
+      "prime": "Prime",
+      "solid": "Solid",
+      "filler": "Filler",
+      "fodder": "Fodder"
+    },
+    "RarePatterns": {
+      "Button": "Rare patterns",
+      "Title": "Rare patterns",
+      "Description": "These patterns lock a disc without build demand. Turn a pattern off to ignore it, or add your own slot, main stat and substat pattern. Drop chance is shown on the right.",
+      "SlotN": "Slot {{n}}",
+      "Custom": "Custom",
+      "Remove": "Remove pattern",
+      "AddTitle": "Add a pattern",
+      "Slot": "Slot",
+      "MainStat": "Main stat",
+      "Substats": "Required substats",
+      "Add": "Add",
+      "AddHint": "Pick one main stat and up to four substats that must all be present. Patterns lock matching discs and never take quota slots from build picks."
+    },
+    "Stats": {
+      "Button": "Statistics",
+      "Title": "Supply and demand",
+      "Description": "Demand counts eligible characters who can use a disc in each set, slot, main stat and substat group. Gap is demand not covered by Prime or Solid supply. Kept counts only discs that stay in lock or keep.",
+      "Set": "Set",
+      "Gap": "Gap",
+      "Demand": "Demand",
+      "Supply": "Supply: Prime / Solid / Filler / Fodder",
+      "Totals": "Total demand {{demand}} · gap {{gap}} · inventory {{supply}}",
+      "KeepReasons": "Kept: {{prime}} prime · {{solid}} solid · {{filler}} filler · {{other}} other",
+      "NoSets": "No demand groups yet.",
+      "SlotLabel": "Slot {{slot}}"
+    },
     "Actions": {
       "Send": "Send {{n}}",
       "SendTitle": "Send {{n}} instruction(s) to ZZZManager",
@@ -166,10 +202,17 @@
       "DiscardThresholdTitle": "Mark discarded below {{discard}}% potential; never below level {{level}}"
     },
     "Filters": {
+      "Button": "Filters",
+      "State": "State",
+      "TierLabel": "Quality",
+      "Sets": "Sets",
+      "SlotLabel": "Slot",
+      "SlotChip": "S{{n}}",
       "GoodFor": "Good for character",
       "AnyCharacter": "Any character",
       "Search": "Search set, slot, main stat",
       "MinPotential": "Min potential",
+      "More": "More filters",
       "Locked": "Locked",
       "Equipped": "Equipped",
       "Overridden": "Pinned",
@@ -194,6 +237,7 @@
       "PageSizeValue": "{{n}} rows"
     },
     "BuildScoring": {
+      "Button": "Scoring setup",
       "Character": "Character",
       "CharacterPlaceholder": "Pick a character to assign",
       "Build": "Saved builds",
@@ -209,6 +253,15 @@
       "lock": "Lock",
       "keep": "Keep",
       "discard": "Discard"
+    },
+    "Detail": {
+      "Title": "Disc details",
+      "EmptyTitle": "No disc selected",
+      "EmptyText": "Pick a disc from the list to see its scores, substats, and characters.",
+      "Current": "Current",
+      "Potential": "Potential",
+      "Override": "Decision",
+      "Include": "Include in send"
     },
     "Row": {
       "Headers": {
@@ -241,7 +294,21 @@
       "StateUnequipped": "unequipped",
       "StateTrashed": "marked discarded",
       "StateNotTrashed": "not marked",
-      "EquippedBy": "equipped by {{name}}"
+      "EquippedBy": "equipped by {{name}}",
+      "QualityTitle": "Quality tier from drop rarity",
+      "QualityRarity": "drop rarity {{value}}",
+      "GroupInfo": "Group: demand {{demand}}, keep limit {{limit}}, rank {{rank}} of {{total}}",
+      "ExpandAll": "Expand all",
+      "CollapseAll": "Collapse all",
+      "GroupContext": "Deciding group",
+      "Wanted": "Wanted substats",
+      "Characters": "Characters",
+      "DemandLine": "Demand {{demand}} · keep limit {{limit}} · rank {{rank}} of {{total}}",
+      "DetailPotential": "{{value}}",
+      "DetailCurrent": "{{value}}",
+      "DetailRank": "Rank {{rank}} of {{total}} in group",
+      "DetailLevel": "Level {{level}}",
+      "CardLine": "Slot {{slot}} · {{main}} · +{{level}}"
     },
     "Reason": {
       "manualLock": "Pinned to lock",
@@ -261,6 +328,11 @@
       "keepAboveThreshold": "Above the discard threshold",
       "lockLevelFiltered": "Below the lock level",
       "notEnoughCharacters": "Too few characters meet the thresholds",
+      "oversupply": "Enough better copies are kept for this group",
+      "rarePattern": "Rare pattern",
+      "levelProtected": "High level protected",
+      "concentrationKeep": "Upgrade rolls concentrated in one stat",
+      "setSlotFloor": "Set and slot floor",
       "buildSetFiltered": "Outside the build's set filter",
       "buildMainStatFiltered": "Outside the build's main-stat filter",
       "buildLevelFiltered": "Outside the build's level range",
@@ -360,6 +432,20 @@
       "ThresholdWarning": "Discard threshold is at or above the lock potential threshold — discs near the boundary may be hard to predict. Keep discard below lock.",
       "SectionThresholds": "Thresholds",
       "SectionProtections": "Protections",
+      "SectionFloor": "Floor and protection",
+      "LevelProtection": "Protect at or above level",
+      "LevelProtectionHint": "Pieces at or above this level are moved to Protected instead of discard or unlock. Set 0 to turn it off.",
+      "SetSlotKeep": "Keep pieces per set and slot",
+      "SetSlotKeepHint": "At least this many pieces per set and slot stay in Protected instead of discard or unlock. Set 0 to turn it off.",
+      "ConcentrationKeep": "Keep pieces with concentrated rolls",
+      "ConcentrationKeepHint": "Keep a piece in Protected when at least half of its upgrade rolls landed in one stat (crit pair, ATK, HP, DEF and so on).",
+      "SectionQuota": "Supply and demand",
+      "QuotaEnabled": "Limit locks by demand",
+      "QuotaEnabledHint": "Only lock the best pieces in each set, slot, main stat and substat group, up to demand plus extra copies. Prime pieces always lock.",
+      "QuotaMargin": "Extra copies per group",
+      "QuotaMarginHint": "Copies kept per group on top of the characters who need it.",
+      "FillerKeep": "Max filler copies per group",
+      "FillerKeepHint": "Most Filler-tier discs kept inside one group, on top of the keep limit.",
       "SectionScope": "Scoring scope",
       "LockMinLevel": "Never lock below level",
       "MinCharactersForLock": "Characters needed to lock",

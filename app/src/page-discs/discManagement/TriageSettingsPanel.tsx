@@ -24,6 +24,7 @@ import { CharacterName, CharIconCircle } from '@zenless-optimizer/zzz/ui'
 import { useDeferredValue, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import classes from '../pageDiscs.module.css'
+import { bucketCatColor, catBadgeStyle } from './catppuccin'
 import type { TriageBucket, TriageBucketCounts } from './triage/engine'
 
 export type TriagePreviewCounts = TriageBucketCounts & {
@@ -120,6 +121,12 @@ const presetCards: readonly {
 
 const editableFields = [
   ...presetFields,
+  'quotaEnabled',
+  'quotaMargin',
+  'fillerKeep',
+  'setSlotKeep',
+  'levelProtection',
+  'concentrationKeep',
   'scoreOnlySelectedCharacters',
   'excludeUnownedCharacters',
   'selectedCharacters',
@@ -135,14 +142,6 @@ const previewBuckets: readonly TriageBucket[] = [
   'keep',
   'protected',
 ]
-
-const bucketColor: Record<TriageBucket, string> = {
-  lock: 'teal',
-  unlock: 'blue',
-  discard: 'red',
-  keep: 'gray',
-  protected: 'orange',
-}
 
 function sameValue(a: unknown, b: unknown) {
   return JSON.stringify(a) === JSON.stringify(b)
@@ -315,7 +314,7 @@ export function TriageSettingsPanel({
     <>
       <Button
         size="xs"
-        variant="default"
+        variant="subtle"
         leftSection={<IconSettings size={14} />}
         onClick={handleOpen}
       >
@@ -335,7 +334,7 @@ export function TriageSettingsPanel({
               {statusLabel}
             </Text>
             {hasChanges && (
-              <Badge size="xs" color="orange" variant="light">
+              <Badge size="xs" variant="light" style={catBadgeStyle('peach')}>
                 {t('UnsavedChanges')}
               </Badge>
             )}
@@ -460,6 +459,111 @@ export function TriageSettingsPanel({
               value={draft.unlockThreshold}
               onChange={(unlockThreshold) => updateDraft({ unlockThreshold })}
             />
+          )}
+
+          <Divider label={t('SectionFloor')} labelPosition="left" />
+
+          <Stack gap={2}>
+            <LevelInput
+              label={t('LevelProtection')}
+              value={draft.levelProtection}
+              onChange={(levelProtection) => updateDraft({ levelProtection })}
+            />
+            <Text size="xs" c="dimmed">
+              {t('LevelProtectionHint')}
+            </Text>
+          </Stack>
+          <Stack gap={2}>
+            <Group justify="space-between" align="center" gap="xs">
+              <Text size="xs" fw={500}>
+                {t('SetSlotKeep')}
+              </Text>
+              <NumberInput
+                size="xs"
+                w={80}
+                min={0}
+                max={10}
+                value={draft.setSlotKeep}
+                onChange={(value) =>
+                  typeof value === 'number' &&
+                  updateDraft({ setSlotKeep: value })
+                }
+              />
+            </Group>
+            <Text size="xs" c="dimmed">
+              {t('SetSlotKeepHint')}
+            </Text>
+          </Stack>
+          <Stack gap={2}>
+            <Switch
+              size="xs"
+              label={t('ConcentrationKeep')}
+              checked={draft.concentrationKeep}
+              onChange={(e) =>
+                updateDraft({ concentrationKeep: e.currentTarget.checked })
+              }
+            />
+            <Text size="xs" c="dimmed">
+              {t('ConcentrationKeepHint')}
+            </Text>
+          </Stack>
+
+          <Divider label={t('SectionQuota')} labelPosition="left" />
+
+          <Stack gap={2}>
+            <Switch
+              size="xs"
+              label={t('QuotaEnabled')}
+              checked={draft.quotaEnabled}
+              onChange={(e) =>
+                updateDraft({ quotaEnabled: e.currentTarget.checked })
+              }
+            />
+            <Text size="xs" c="dimmed">
+              {t('QuotaEnabledHint')}
+            </Text>
+          </Stack>
+          {draft.quotaEnabled && (
+            <>
+              <Group justify="space-between" align="center" gap="xs">
+                <Text size="xs" fw={500}>
+                  {t('QuotaMargin')}
+                </Text>
+                <NumberInput
+                  size="xs"
+                  w={80}
+                  min={0}
+                  max={20}
+                  value={draft.quotaMargin}
+                  onChange={(value) =>
+                    typeof value === 'number' &&
+                    updateDraft({ quotaMargin: value })
+                  }
+                />
+              </Group>
+              <Text size="xs" c="dimmed">
+                {t('QuotaMarginHint')}
+              </Text>
+              <Group justify="space-between" align="center" gap="xs">
+                <Text size="xs" fw={500}>
+                  {t('FillerKeep')}
+                </Text>
+                <NumberInput
+                  size="xs"
+                  w={80}
+                  min={0}
+                  max={10}
+                  value={draft.fillerKeep}
+                  onChange={(value) =>
+                    typeof value === 'number' &&
+                    updateDraft({ fillerKeep: value })
+                  }
+                />
+              </Group>
+              <Text size="xs" c="dimmed">
+                {t('FillerKeepHint')}
+              </Text>
+            </>
           )}
 
           <Divider label={t('SectionScope')} labelPosition="left" />
@@ -658,8 +762,8 @@ export function TriageSettingsPanel({
                     <Badge
                       key={bucket}
                       size="xs"
-                      color={bucketColor[bucket]}
-                      variant={changed ? 'filled' : 'light'}
+                      variant="light"
+                      style={catBadgeStyle(bucketCatColor[bucket], changed)}
                     >
                       {tRoot(`Buckets.${bucket}`)} {from}
                       {changed ? ` → ${to}` : ''}

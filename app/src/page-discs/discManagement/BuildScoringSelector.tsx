@@ -112,6 +112,7 @@ export function BuildScoringSelector({
           w={210}
           searchable
           clearable
+          comboboxProps={{ withinPortal: false }}
           label={t('Character')}
           placeholder={t('CharacterPlaceholder')}
           data={characterData}
@@ -140,6 +141,7 @@ export function BuildScoringSelector({
           w={280}
           searchable
           clearable
+          comboboxProps={{ withinPortal: false }}
           label={t('Build')}
           placeholder={
             activeCharacterKey

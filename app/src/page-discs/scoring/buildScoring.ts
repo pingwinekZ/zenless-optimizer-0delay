@@ -41,6 +41,7 @@ import {
   type SavedTeammateGear,
 } from '@zenless-optimizer/zzz/zood'
 import { createScoringScorer, type DiscScores } from './characterInsights'
+import { desiredSubstatsFromWeights, getMainStatsForSlot } from './discQuality'
 import {
   getMergedEffectiveStats,
   getMergedSubstatWeights,
@@ -557,6 +558,10 @@ export type BuildTriageScorer = {
   prepared: PreparedBuildScoring
   characterKey: CharacterKey
   filters: BuildScoringFilters | null
+  /** Substats this build wants, used for quality tiers and demand groups. */
+  desiredSubstats: DiscSubStatKey[]
+  /** Main stats this build accepts per slot (all slot options when unfiltered). */
+  mainStats: Partial<Record<DiscSlotKey, DiscMainStatKey[]>>
   score: (disc: IDisc) => DiscScores
 }
 
@@ -570,10 +575,26 @@ export function createBuildTriageScorer(
 ): BuildTriageScorer | null {
   const prepared = prepareBuildScoring(database, selection)
   if (!prepared) return null
+  const mainStats: Partial<Record<DiscSlotKey, DiscMainStatKey[]>> = {}
+  for (const slot of allDiscSlotKeys) {
+    const filtered =
+      slot === '4' || slot === '5' || slot === '6'
+        ? prepared.filters?.slotMainStats[slot]
+        : undefined
+    mainStats[slot] = getMainStatsForSlot(
+      slot,
+      filtered && filtered.length > 0 ? { [slot]: filtered } : undefined
+    )
+  }
   return {
     prepared,
     characterKey: prepared.characterKey,
     filters: prepared.filters,
+    desiredSubstats: desiredSubstatsFromWeights(
+      prepared.effectiveStats,
+      prepared.weights
+    ),
+    mainStats,
     score: createScoringScorer({
       effectiveStats: prepared.effectiveStats,
       weights: prepared.weights,

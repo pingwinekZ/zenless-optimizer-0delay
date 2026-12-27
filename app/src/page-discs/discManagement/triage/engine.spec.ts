@@ -7,8 +7,11 @@ import {
 import type { IDiscTriage } from '@zenless-optimizer/zzz/db'
 import { ZzzDatabase } from '@zenless-optimizer/zzz/db'
 import { parseBuildFilters } from '../../scoring/buildScoring'
+import { curatedFlexPatterns } from '../../scoring/flexPatterns'
 import type { TriageBuildContext } from './engine'
 import { computeTriage } from './engine'
+
+const allCuratedPatternKeys = curatedFlexPatterns.map((pattern) => pattern.key)
 
 function testDatabase(): ZzzDatabase {
   return new ZzzDatabase(1, createTestDBStorage('zzz'))
@@ -35,7 +38,14 @@ function newDisc(
 }
 
 function settings(database: ZzzDatabase, overrides: Partial<IDiscTriage> = {}) {
-  return { ...database.discTriage.get(), ...overrides }
+  return {
+    ...database.discTriage.get(),
+    // These tests pin threshold behaviour; quota, floor and rare patterns are
+    // covered separately.
+    setSlotKeep: 0,
+    disabledFlexPatterns: allCuratedPatternKeys,
+    ...overrides,
+  }
 }
 
 describe('computeTriage', () => {

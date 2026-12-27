@@ -13,9 +13,9 @@ import {
 import { LiveImportProvider } from '@zenless-optimizer/zzz/websocket/LiveImportProvider'
 import { lazy, Suspense, useEffect, useMemo } from 'react'
 import { HashRouter } from 'react-router'
+import { FeatureBanner } from './FeatureBanner'
 import { LayoutSider } from './LayoutSider'
 import { NavigateContextProvider } from './NavigateContext'
-import { SunbringerCountdown } from './SunbringerCountdown'
 import { SunbringerEntrance } from './SunbringerEntrance'
 import { Tabs } from './Tabs'
 
@@ -79,7 +79,7 @@ export default function App() {
 function Content() {
   return (
     <Flex direction="column" mih="100vh" pos="relative" id="back-to-top-anchor">
-      <SunbringerCountdown />
+      <FeatureBanner />
       <SunbringerEntrance />
       <Flex gap={8} style={{ flex: 1 }}>
         <LayoutSider />

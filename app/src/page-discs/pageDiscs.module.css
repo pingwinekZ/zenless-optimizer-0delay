@@ -13,71 +13,223 @@
   border: 1px solid var(--border-subtle);
 }
 
-.triageGrid {
-  display: grid;
-  grid-template-columns:
-    20px 32px minmax(150px, 1.6fr) minmax(96px, 1fr) 104px
-    minmax(120px, 1.2fr) 128px 28px;
-  grid-template-areas: "check icon info characters score verdict override expand";
+.triageShell {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--layer-1);
+}
+
+.triageTop {
+  display: flex;
   align-items: center;
-  column-gap: 8px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  background: var(--layer-1);
+}
+
+.triageTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  border-bottom: none;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
-.triageListHeader {
-  padding: 4px 10px 6px;
+.triageTopActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  flex-wrap: nowrap;
+}
+
+.triageMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  background: var(--layer-1);
+}
+
+.triageBody {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.95fr) minmax(0, 1.05fr);
+  align-items: stretch;
+}
+
+.triageListPane {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--layer-1);
+}
+
+.triageListControls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.cellCheck {
-  grid-area: check;
+.triageList {
+  outline: none;
+}
+
+.triageList:focus-visible {
+  outline: 2px solid var(--mantine-color-blue-5);
+  outline-offset: -2px;
+}
+
+.triageListEmpty {
+  height: 640px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 16px;
 }
 
-.cellIcon {
-  grid-area: icon;
+.triageListFooter {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--border-subtle);
 }
 
-.cellInfo {
-  grid-area: info;
-  min-width: 0;
-}
-
-.cellCharacters {
-  grid-area: characters;
-  min-width: 0;
+.triageRow {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  border-left: 3px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.triageRow:hover {
+  background: var(--layer-2);
+}
+
+.triageRow:focus-visible {
+  outline: 2px solid var(--mantine-color-blue-5);
+  outline-offset: -2px;
+  background: var(--layer-2);
+}
+
+.triageRowSelected,
+.triageRowSelected:hover {
+  background: var(--layer-2);
+}
+
+.triageDetailPane {
+  min-width: 0;
+  background: var(--layer-1);
+}
+
+.triageDetail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px 16px;
+}
+
+.triageDetailBlock {
+  display: flex;
+  flex-direction: column;
   gap: 4px;
-  font-size: var(--mantine-font-size-xs);
 }
 
-.cellScore {
-  grid-area: score;
-  min-width: 0;
+.triageSectionTitle {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 11px;
+  line-height: 1.3;
 }
 
-.cellVerdict {
-  grid-area: verdict;
-  min-width: 0;
+.triageReasonBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--layer-2);
+}
+
+.triageCharRow {
   display: flex;
   align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 3px 4px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.cellOverride {
-  grid-area: override;
-  min-width: 0;
+.triageCharRow:hover {
+  background: var(--layer-2);
 }
 
-.cellExpand {
-  grid-area: expand;
+.triageIncludeToggle {
   display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--layer-2);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.triageIncludeToggle:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+.triageIncludeToggleOn {
+  border-color: #a6e3a1;
+}
+
+.triageIncludeTick {
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
   justify-content: center;
+  border: 1px solid var(--mantine-color-gray-5);
+  border-radius: 3px;
+  background: transparent;
+  color: white;
+  flex-shrink: 0;
+}
+
+.triageIncludeTickOn {
+  border-color: #a6e3a1;
+  background: #a6e3a1;
+  color: #11111b;
 }
 
 .presetCard {
@@ -106,21 +258,22 @@
   background: var(--mantine-color-teal-light);
 }
 
-@media (max-width: 860px) {
-  .triageListHeader {
+@media (max-width: 900px) {
+  .triageBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .triageDetailPane {
     display: none;
   }
 
-  .triageGrid {
-    grid-template-columns: 20px 32px minmax(0, 1fr) auto;
-    grid-template-areas:
-      "check icon info expand"
-      ". . characters score"
-      ". . verdict override";
-    row-gap: 4px;
+  .triageListPane {
+    border-right: none;
   }
+}
 
-  .cellOverride {
-    justify-self: end;
+@media (max-width: 600px) {
+  .triageTopActions {
+    flex-wrap: wrap;
   }
 }
