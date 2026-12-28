@@ -169,8 +169,11 @@
       "Slot": "Slot",
       "MainStat": "Main stat",
       "Substats": "Required substats",
+      "TwoPieceEffect": "2p effect (optional)",
+      "AnyTwoPieceEffect": "Any 2p effect",
+      "TwoPieceEffectTag": "2p: {{effect}}",
       "Add": "Add",
-      "AddHint": "Pick one main stat and up to four substats that must all be present. Patterns lock matching discs and never take quota slots from build picks."
+      "AddHint": "Pick one main stat and up to four substats that must all be present, and optionally require a set 2p effect. Patterns lock matching discs and never take quota slots from build picks."
     },
     "Stats": {
       "Button": "Statistics",
@@ -295,8 +298,7 @@
       "StateTrashed": "marked discarded",
       "StateNotTrashed": "not marked",
       "EquippedBy": "equipped by {{name}}",
-      "QualityTitle": "Quality tier from drop rarity",
-      "QualityRarity": "drop rarity {{value}}",
+      "QualityTitle": "Disc rating from potential: 95%+ Prime · 85%+ Solid · 75%+ Filler",
       "GroupInfo": "Group: demand {{demand}}, keep limit {{limit}}, rank {{rank}} of {{total}}",
       "ExpandAll": "Expand all",
       "CollapseAll": "Collapse all",

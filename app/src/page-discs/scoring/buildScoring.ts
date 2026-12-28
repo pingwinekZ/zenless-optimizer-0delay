@@ -558,7 +558,7 @@ export type BuildTriageScorer = {
   prepared: PreparedBuildScoring
   characterKey: CharacterKey
   filters: BuildScoringFilters | null
-  /** Substats this build wants, used for quality tiers and demand groups. */
+  /** Substats this build wants, used for demand groups. */
   desiredSubstats: DiscSubStatKey[]
   /** Main stats this build accepts per slot (all slot options when unfiltered). */
   mainStats: Partial<Record<DiscSlotKey, DiscMainStatKey[]>>

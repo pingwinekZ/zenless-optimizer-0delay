@@ -8,12 +8,14 @@ import type {
   DiscMainStatKey,
   DiscSlotKey,
   DiscSubStatKey,
+  PandoStatKey,
 } from '@zenless-optimizer/zzz/consts'
 import {
   allCharacterKeys,
   allDiscMainStatKeys,
   allDiscSlotKeys,
   allDiscSubStatKeys,
+  disc2pEffect,
   discSlotToMainStatKeys,
 } from '@zenless-optimizer/zzz/consts'
 import { z } from 'zod'
@@ -77,11 +79,17 @@ const buildTargetsSchema: z.ZodType<DiscTriageBuildTargets> = z.preprocess(
   z.record(z.string(), z.array(z.string()))
 )
 
+const twoPieceEffectKeys: ReadonlySet<string> = new Set(
+  Object.values(disc2pEffect).flatMap((effect) => Object.keys(effect))
+)
+
 /** User-created rare pattern: a slot, main stat and required substats. */
 export type CustomFlexPattern = {
   slotKey: DiscSlotKey
   mainStatKey: DiscMainStatKey
   requiredSubstats: DiscSubStatKey[]
+  /** Optional set 2-piece effect the disc's set must provide. */
+  twoPieceEffect?: PandoStatKey
 }
 
 const customFlexPatternsSchema: z.ZodType<CustomFlexPattern[]> = z.preprocess(
@@ -118,14 +126,21 @@ const customFlexPatternsSchema: z.ZodType<CustomFlexPattern[]> = z.preprocess(
       }
       if (subs.length === 0 || subs.length > 4) continue
       subs.sort()
-      const key = `${slotKey}|${mainStatKey}|${subs.join(',')}`
+      const rawEffect = rec.twoPieceEffect
+      const twoPieceEffect =
+        typeof rawEffect === 'string' && twoPieceEffectKeys.has(rawEffect)
+          ? (rawEffect as PandoStatKey)
+          : undefined
+      const key = `${slotKey}|${mainStatKey}|${subs.join(',')}|${twoPieceEffect ?? ''}`
       if (seen.has(key)) continue
       seen.add(key)
-      result.push({
+      const pattern: CustomFlexPattern = {
         slotKey: slotKey as DiscSlotKey,
         mainStatKey: mainStatKey as DiscMainStatKey,
         requiredSubstats: subs,
-      })
+      }
+      if (twoPieceEffect) pattern.twoPieceEffect = twoPieceEffect
+      result.push(pattern)
     }
     return result
   },
@@ -134,6 +149,11 @@ const customFlexPatternsSchema: z.ZodType<CustomFlexPattern[]> = z.preprocess(
       slotKey: z.enum(allDiscSlotKeys),
       mainStatKey: z.enum(allDiscMainStatKeys),
       requiredSubstats: z.array(z.enum(allDiscSubStatKeys)),
+      twoPieceEffect: z
+        .custom<PandoStatKey>(
+          (value) => typeof value === 'string' && twoPieceEffectKeys.has(value)
+        )
+        .optional(),
     })
   )
 )

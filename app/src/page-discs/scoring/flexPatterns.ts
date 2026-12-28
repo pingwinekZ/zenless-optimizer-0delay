@@ -1,11 +1,14 @@
 import type {
   DiscMainStatKey,
+  DiscSetKey,
   DiscSlotKey,
   DiscSubStatKey,
+  PandoStatKey,
 } from '@zenless-optimizer/zzz/consts'
 import {
   allDiscSubStatKeys,
   allElementalDmgMainStatKeys,
+  disc2pEffect,
   discSlotToMainStatKeys,
 } from '@zenless-optimizer/zzz/consts'
 import type { CustomFlexPattern } from '@zenless-optimizer/zzz/db'
@@ -20,6 +23,8 @@ export type FlexPattern = {
   requiredSubstats: DiscSubStatKey[]
   /** Drop probability of the pattern (lower = rarer). */
   rarity: number
+  /** When set, only sets whose 2p effect grants this stat match. */
+  twoPieceEffect?: PandoStatKey
   /** True for user-created patterns. */
   custom?: boolean
 }
@@ -27,10 +32,12 @@ export type FlexPattern = {
 export function makeFlexPatternKey(
   slotKey: DiscSlotKey,
   mainStatKey: DiscMainStatKey,
-  requiredSubstats: readonly DiscSubStatKey[]
+  requiredSubstats: readonly DiscSubStatKey[],
+  twoPieceEffect?: PandoStatKey
 ): string {
   const sorted = [...new Set(requiredSubstats)].sort()
-  return `flex:${slotKey}:${mainStatKey}:${sorted.join(',')}`
+  const base = `flex:${slotKey}:${mainStatKey}:${sorted.join(',')}`
+  return twoPieceEffect ? `${base}:2p=${twoPieceEffect}` : base
 }
 
 type RawFlex = [
@@ -73,7 +80,8 @@ function buildPattern(
   slotKey: DiscSlotKey,
   mainStatKey: DiscMainStatKey,
   requiredSubstats: DiscSubStatKey[],
-  custom: boolean
+  custom: boolean,
+  twoPieceEffect?: PandoStatKey
 ): FlexPattern | null {
   if (!discSlotToMainStatKeys[slotKey].includes(mainStatKey)) return null
   const subs = [...new Set(requiredSubstats)].sort()
@@ -83,13 +91,14 @@ function buildPattern(
   const rarity = computePatternRarity(slotKey, mainStatKey, subs)
   if (!(rarity > 0)) return null
   const pattern: FlexPattern = {
-    key: makeFlexPatternKey(slotKey, mainStatKey, subs),
+    key: makeFlexPatternKey(slotKey, mainStatKey, subs, twoPieceEffect),
     slotKey,
     mainStatKey,
     requiredSubstats: subs,
     rarity,
   }
   if (custom) pattern.custom = true
+  if (twoPieceEffect) pattern.twoPieceEffect = twoPieceEffect
   return pattern
 }
 
@@ -121,7 +130,8 @@ export function buildCustomFlexPatterns(
       entry.slotKey,
       entry.mainStatKey,
       entry.requiredSubstats,
-      true
+      true,
+      entry.twoPieceEffect
     )
     if (pattern) patterns.push(pattern)
   }
@@ -145,8 +155,30 @@ export function resolveFlexPatterns(
   return result
 }
 
+const elementalMainStats: ReadonlySet<string> = new Set(
+  allElementalDmgMainStatKeys
+)
+
+/**
+ * A set whose 2p effect grants one element's DMG bonus is only useful with that
+ * same elemental main stat; another element's DMG main stat is wasted on it.
+ */
+function setMatchesPattern(setKey: DiscSetKey, pattern: FlexPattern): boolean {
+  const effect: Partial<Record<PandoStatKey, number>> =
+    disc2pEffect[setKey] ?? {}
+  if (pattern.twoPieceEffect && !(pattern.twoPieceEffect in effect))
+    return false
+  if (elementalMainStats.has(pattern.mainStatKey)) {
+    for (const key of Object.keys(effect)) {
+      if (elementalMainStats.has(key) && key !== pattern.mainStatKey)
+        return false
+    }
+  }
+  return true
+}
+
 export function matchFlexPattern(
-  disc: Pick<IDisc, 'slotKey' | 'mainStatKey' | 'substats'>,
+  disc: Pick<IDisc, 'setKey' | 'slotKey' | 'mainStatKey' | 'substats'>,
   patterns: readonly FlexPattern[]
 ): FlexPattern | null {
   if (disc.substats.length === 0) return null
@@ -154,6 +186,7 @@ export function matchFlexPattern(
   for (const pattern of patterns) {
     if (pattern.slotKey !== disc.slotKey) continue
     if (pattern.mainStatKey !== disc.mainStatKey) continue
+    if (!setMatchesPattern(disc.setKey, pattern)) continue
     if (pattern.requiredSubstats.every((sub) => keys.has(sub))) return pattern
   }
   return null

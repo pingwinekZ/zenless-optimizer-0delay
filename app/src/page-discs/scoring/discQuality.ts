@@ -10,9 +10,10 @@ import {
 import type { IDisc } from '@zenless-optimizer/zzz/zood'
 
 /**
- * Quality tiers mirror the artifact triage tiers: the tier answers "how rare
- * is this roll pattern if I farm again?". It is derived from the drop
- * probability of the main stat and the substats, not from stat weights.
+ * Quality tiers answer how close a disc is to its best possible score:
+ * 95%+ of max potential is Prime, 85%+ Solid, 75%+ Filler, and anything below
+ * is Fodder. The drop-probability helpers below are only used to pick the
+ * substat pattern that defines a demand group and rare-pattern chance.
  */
 export const qualityTiers = ['prime', 'solid', 'filler', 'fodder'] as const
 export type QualityTier = (typeof qualityTiers)[number]
@@ -22,6 +23,21 @@ export const qualityTierRank: Record<QualityTier, number> = {
   solid: 1,
   filler: 2,
   fodder: 3,
+}
+
+/** Minimum potential (0..1) for each tier. */
+export const qualityTierThresholds = {
+  prime: 0.95,
+  solid: 0.85,
+  filler: 0.75,
+} as const
+
+export function qualityTierForPotential(potential: number): QualityTier {
+  if (!Number.isFinite(potential)) return 'fodder'
+  if (potential >= qualityTierThresholds.prime) return 'prime'
+  if (potential >= qualityTierThresholds.solid) return 'solid'
+  if (potential >= qualityTierThresholds.filler) return 'filler'
+  return 'fodder'
 }
 
 /**
@@ -160,28 +176,6 @@ function substatHitProbability(
   return result
 }
 
-/** Tier thresholds by drop rarity (lower rarity = rarer = better tier). */
-const TIER_THRESHOLDS = {
-  /** Slots 1-3 have a fixed main stat, so the substats decide rarity. */
-  fixed: { prime: 0.01, solid: 0.04, filler: 0.2 },
-  /** Slots 4-6 also roll the main stat, so their thresholds are tighter. */
-  random: { prime: 0.005, solid: 0.02, filler: 0.1 },
-} as const
-
-export function qualityTierForRarity(
-  rarity: number,
-  slotKey: DiscSlotKey
-): QualityTier {
-  const thresholds =
-    slotKey === '1' || slotKey === '2' || slotKey === '3'
-      ? TIER_THRESHOLDS.fixed
-      : TIER_THRESHOLDS.random
-  if (rarity <= thresholds.prime) return 'prime'
-  if (rarity <= thresholds.solid) return 'solid'
-  if (rarity <= thresholds.filler) return 'filler'
-  return 'fodder'
-}
-
 /**
  * Drop probability of a disc with this slot, main stat and required substats.
  * Returns 0 when a required substat equals the main stat (impossible roll).
@@ -200,16 +194,14 @@ export function computePatternRarity(
   return Math.max(0, Math.min(1, mainProb * subProb))
 }
 
-export type DiscQuality = {
-  tier: QualityTier
-  /** Drop probability of a disc at least as good as this one. */
-  rarity: number
-}
-
-export function computeDiscQuality(
+/**
+ * Drop probability of a disc with this slot and main stat that has at least
+ * as many desired substat hits as `disc`.
+ */
+export function computeDiscPatternRarity(
   disc: Pick<IDisc, 'slotKey' | 'mainStatKey' | 'substats'>,
   desired: readonly DiscSubStatKey[]
-): DiscQuality {
+): number {
   const mainProb = getMainStatProbability(disc.slotKey, disc.mainStatKey)
   const pool = getSubstatPool(disc.mainStatKey)
   const desiredSet = new Set(
@@ -221,8 +213,7 @@ export function computeDiscQuality(
   }
   const subProb =
     hits > 0 ? substatHitProbability(disc.mainStatKey, desired, hits) : 1
-  const rarity = Math.max(0, Math.min(1, mainProb * subProb))
-  return { tier: qualityTierForRarity(rarity, disc.slotKey), rarity }
+  return Math.max(0, Math.min(1, mainProb * subProb))
 }
 
 /**

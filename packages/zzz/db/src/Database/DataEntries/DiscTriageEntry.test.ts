@@ -44,6 +44,37 @@ describe('DiscTriageEntry persisted Min-Max balances', () => {
     ).toBe(true)
   })
 
+  it('persists a custom rare pattern 2p effect and drops invalid effects', () => {
+    const parsed = discTriageSchema.parse({
+      customFlexPatterns: [
+        {
+          slotKey: '5',
+          mainStatKey: 'fire_dmg_',
+          requiredSubstats: ['crit_', 'crit_dmg_'],
+          twoPieceEffect: 'fire_dmg_',
+        },
+        {
+          slotKey: '4',
+          mainStatKey: 'crit_dmg_',
+          requiredSubstats: ['crit_'],
+          twoPieceEffect: 'not_an_effect',
+        },
+      ],
+    })
+    expect(parsed.customFlexPatterns[0]).toEqual({
+      slotKey: '5',
+      mainStatKey: 'fire_dmg_',
+      requiredSubstats: ['crit_', 'crit_dmg_'],
+      twoPieceEffect: 'fire_dmg_',
+    })
+    expect(parsed.customFlexPatterns[1]).toEqual({
+      slotKey: '4',
+      mainStatKey: 'crit_dmg_',
+      requiredSubstats: ['crit_'],
+    })
+    expect(parsed.customFlexPatterns[1]).not.toHaveProperty('twoPieceEffect')
+  })
+
   it('falls back to zero balances for invalid saved data', () => {
     expect(
       discTriageSchema.parse({

@@ -1,8 +1,8 @@
 import {
-  computeDiscQuality,
+  computeDiscPatternRarity,
   desiredSubstatsFromWeights,
   getMainStatProbability,
-  qualityTierForRarity,
+  qualityTierForPotential,
 } from './discQuality'
 
 describe('disc quality tiers', () => {
@@ -18,20 +18,19 @@ describe('disc quality tiers', () => {
     expect(getMainStatProbability('6', 'enerRegen_')).toBeGreaterThan(0)
   })
 
-  it('maps rarity to tiers per slot class', () => {
-    expect(qualityTierForRarity(0.001, '1')).toBe('prime')
-    expect(qualityTierForRarity(0.01, '1')).toBe('prime')
-    expect(qualityTierForRarity(0.03, '1')).toBe('solid')
-    expect(qualityTierForRarity(0.15, '1')).toBe('filler')
-    expect(qualityTierForRarity(0.3, '1')).toBe('fodder')
-
-    expect(qualityTierForRarity(0.004, '4')).toBe('prime')
-    expect(qualityTierForRarity(0.015, '4')).toBe('solid')
-    expect(qualityTierForRarity(0.08, '4')).toBe('filler')
-    expect(qualityTierForRarity(0.2, '4')).toBe('fodder')
+  it('maps potential percentages to quality tiers', () => {
+    expect(qualityTierForPotential(1)).toBe('prime')
+    expect(qualityTierForPotential(0.95)).toBe('prime')
+    expect(qualityTierForPotential(0.949)).toBe('solid')
+    expect(qualityTierForPotential(0.85)).toBe('solid')
+    expect(qualityTierForPotential(0.849)).toBe('filler')
+    expect(qualityTierForPotential(0.75)).toBe('filler')
+    expect(qualityTierForPotential(0.749)).toBe('fodder')
+    expect(qualityTierForPotential(0)).toBe('fodder')
+    expect(qualityTierForPotential(Number.NaN)).toBe('fodder')
   })
 
-  it('ranks more desired hits and rarer main stats as better tiers', () => {
+  it('ranks more desired hits and rarer main stats as rarer patterns', () => {
     const disc = {
       slotKey: '1' as const,
       mainStatKey: 'hp' as const,
@@ -42,12 +41,12 @@ describe('disc quality tiers', () => {
         { key: 'hp_' as const, upgrades: 0 },
       ],
     }
-    const twoHits = computeDiscQuality(disc, ['crit_', 'crit_dmg_'])
-    const oneHit = computeDiscQuality(disc, ['crit_', 'atk_'])
-    const noHits = computeDiscQuality(disc, ['pen'])
-    expect(twoHits.rarity).toBeLessThan(oneHit.rarity)
-    expect(oneHit.rarity).toBeLessThan(noHits.rarity)
-    expect(noHits.rarity).toBe(1)
+    const twoHits = computeDiscPatternRarity(disc, ['crit_', 'crit_dmg_'])
+    const oneHit = computeDiscPatternRarity(disc, ['crit_', 'atk_'])
+    const noHits = computeDiscPatternRarity(disc, ['pen'])
+    expect(twoHits).toBeLessThan(oneHit)
+    expect(oneHit).toBeLessThan(noHits)
+    expect(noHits).toBe(1)
   })
 
   it('never counts the main stat as a substat hit', () => {
@@ -61,9 +60,9 @@ describe('disc quality tiers', () => {
         { key: 'hp' as const, upgrades: 0 },
       ],
     }
-    const withMain = computeDiscQuality(disc, ['crit_', 'crit_dmg_'])
-    const withoutMain = computeDiscQuality(disc, ['crit_dmg_'])
-    expect(withMain.rarity).toBe(withoutMain.rarity)
+    const withMain = computeDiscPatternRarity(disc, ['crit_', 'crit_dmg_'])
+    const withoutMain = computeDiscPatternRarity(disc, ['crit_dmg_'])
+    expect(withMain).toBe(withoutMain)
   })
 
   it('keeps substats with at least half of the top weight', () => {

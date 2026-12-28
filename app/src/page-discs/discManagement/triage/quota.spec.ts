@@ -219,7 +219,7 @@ describe('triage supply and demand quotas', () => {
   it('aggregates supply, gap and keep reasons into statistics', () => {
     const database = testDatabase()
     const char = allCharacterKeys[1]
-    newDisc(database, {
+    const lockedFiller = newDisc(database, {
       substats: [
         { key: 'crit_', upgrades: 1 },
         { key: 'crit_dmg_', upgrades: 1 },
@@ -239,7 +239,10 @@ describe('triage supply and demand quotas', () => {
       characterKey: char,
       filters: null,
       desiredSubstats: ['crit_', 'crit_dmg_'],
-      score: () => ({ currentScore: 0.9, maxPotential: 0.95 }),
+      score: (disc) =>
+        disc.id === lockedFiller
+          ? { currentScore: 0.9, maxPotential: 0.8 }
+          : { currentScore: 0.4, maxPotential: 0.75 },
     }
     const decisions = computeTriage(
       database.discs.values,

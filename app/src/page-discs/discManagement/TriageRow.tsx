@@ -190,13 +190,7 @@ export const TriageRow = memo(function TriageRow({
               flexShrink: 0,
               letterSpacing: 0.2,
             }}
-            title={
-              decision.qualityRarity === null
-                ? t('Row.QualityTitle')
-                : `${t('Row.QualityTitle')} · ${t('Row.QualityRarity', {
-                    value: formatScorePct(decision.qualityRarity),
-                  })}`
-            }
+            title={t('Row.QualityTitle')}
           >
             {t(`Tier.${decision.qualityTier}`)}
           </Badge>

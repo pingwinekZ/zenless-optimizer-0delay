@@ -16,14 +16,16 @@ import type {
   DiscMainStatKey,
   DiscSlotKey,
   DiscSubStatKey,
+  PandoStatKey,
 } from '@zenless-optimizer/zzz/consts'
 import {
   allDiscSlotKeys,
   allDiscSubStatKeys,
+  disc2pEffect,
   discSlotToMainStatKeys,
   statKeyTextMap,
 } from '@zenless-optimizer/zzz/consts'
-import type { IDiscTriage } from '@zenless-optimizer/zzz/db'
+import type { CustomFlexPattern, IDiscTriage } from '@zenless-optimizer/zzz/db'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -54,6 +56,9 @@ export function FlexPatternsModal({
     discSlotToMainStatKeys['5'][0] ?? 'atk_'
   )
   const [requiredSubstats, setRequiredSubstats] = useState<DiscSubStatKey[]>([])
+  const [twoPieceEffect, setTwoPieceEffect] = useState<PandoStatKey | null>(
+    null
+  )
 
   const patterns = useMemo(
     () => [
@@ -78,6 +83,15 @@ export function FlexPatternsModal({
   const subOptions = allDiscSubStatKeys
     .filter((key) => key !== (mainStatKey as string))
     .map((key) => ({ value: key, label: statLabel(key) }))
+  const twoPieceEffectOptions = useMemo(() => {
+    const keys = new Set<PandoStatKey>()
+    for (const effect of Object.values(disc2pEffect)) {
+      for (const key of Object.keys(effect) as PandoStatKey[]) keys.add(key)
+    }
+    return [...keys]
+      .map((key) => ({ value: key, label: statLabel(key) }))
+      .sort((a, b) => a.label.localeCompare(b.label))
+  }, [])
 
   const togglePattern = (key: string, enabled: boolean) => {
     const current = settings.disabledFlexPatterns
@@ -110,7 +124,12 @@ export function FlexPatternsModal({
   const handleAdd = () => {
     if (requiredSubstats.length === 0) return
     const subs = [...requiredSubstats].sort()
-    const key = makeFlexPatternKey(slotKey, mainStatKey, subs)
+    const key = makeFlexPatternKey(
+      slotKey,
+      mainStatKey,
+      subs,
+      twoPieceEffect ?? undefined
+    )
     const exists =
       patterns.some((pattern) => pattern.key === key) ||
       settings.customFlexPatterns.some(
@@ -118,32 +137,35 @@ export function FlexPatternsModal({
           makeFlexPatternKey(
             entry.slotKey,
             entry.mainStatKey,
-            entry.requiredSubstats
+            entry.requiredSubstats,
+            entry.twoPieceEffect
           ) === key
       )
     if (exists) return
+    const entry: CustomFlexPattern = {
+      slotKey,
+      mainStatKey,
+      requiredSubstats: subs,
+    }
+    if (twoPieceEffect) entry.twoPieceEffect = twoPieceEffect
     onChange({
-      customFlexPatterns: [
-        ...settings.customFlexPatterns,
-        {
-          slotKey,
-          mainStatKey,
-          requiredSubstats: subs,
-        },
-      ],
+      customFlexPatterns: [...settings.customFlexPatterns, entry],
     })
     setRequiredSubstats([])
+    setTwoPieceEffect(null)
   }
 
   const handleRemoveCustom = (target: {
     slotKey: DiscSlotKey
     mainStatKey: DiscMainStatKey
     requiredSubstats: DiscSubStatKey[]
+    twoPieceEffect?: PandoStatKey
   }) => {
     const key = makeFlexPatternKey(
       target.slotKey,
       target.mainStatKey,
-      target.requiredSubstats
+      target.requiredSubstats,
+      target.twoPieceEffect
     )
     onChange({
       customFlexPatterns: settings.customFlexPatterns.filter(
@@ -151,7 +173,8 @@ export function FlexPatternsModal({
           makeFlexPatternKey(
             entry.slotKey,
             entry.mainStatKey,
-            entry.requiredSubstats
+            entry.requiredSubstats,
+            entry.twoPieceEffect
           ) !== key
       ),
       disabledFlexPatterns: settings.disabledFlexPatterns.filter(
@@ -199,7 +222,13 @@ export function FlexPatternsModal({
                   ...pattern.requiredSubstats,
                 ]
                   .map(statLabel)
-                  .join(' + ')}`
+                  .join(' + ')}${
+                  pattern.twoPieceEffect
+                    ? ` · ${t('TwoPieceEffectTag', {
+                        effect: statLabel(pattern.twoPieceEffect),
+                      })}`
+                    : ''
+                }`
                 return (
                   <Group key={pattern.key} gap={8} wrap="nowrap" align="center">
                     <Switch
@@ -276,6 +305,19 @@ export function FlexPatternsModal({
                 }
                 hidePickedOptions
                 maxValues={4}
+                comboboxProps={{ withinPortal: false }}
+              />
+              <Select
+                size="xs"
+                w={150}
+                label={t('TwoPieceEffect')}
+                placeholder={t('AnyTwoPieceEffect')}
+                data={twoPieceEffectOptions}
+                value={twoPieceEffect}
+                onChange={(value) =>
+                  setTwoPieceEffect((value as PandoStatKey | null) ?? null)
+                }
+                clearable
                 comboboxProps={{ withinPortal: false }}
               />
               <Button

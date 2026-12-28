@@ -107,6 +107,110 @@ describe('triage rare patterns', () => {
     expect(off?.flexPatternKey).toBeNull()
   })
 
+  it('ignores an elemental main stat that mismatches the set 2p effect', () => {
+    const database = testDatabase()
+    const char = allCharacterKeys[1]
+    const substats = [
+      { key: 'crit_' as const, upgrades: 1 },
+      { key: 'crit_dmg_' as const, upgrades: 1 },
+      { key: 'def' as const, upgrades: 1 },
+      { key: 'hp' as const, upgrades: 1 },
+    ]
+    const mismatched = newDisc(database, {
+      setKey: 'WutheringSalon',
+      slotKey: '5',
+      mainStatKey: 'fire_dmg_',
+      substats,
+    })
+    const matched = newDisc(database, {
+      setKey: 'InfernoMetal',
+      slotKey: '5',
+      mainStatKey: 'fire_dmg_',
+      substats,
+    })
+    const decisions = computeTriage(
+      database.discs.values,
+      settings(database, {
+        excludedCharacters: onlyChar(char),
+        keepThreshold: 0.8,
+        lockCurrentThreshold: 0.8,
+        discardThreshold: 0.8,
+        discardMinLevel: 0,
+        disabledFlexPatterns: [],
+      }),
+      database,
+      [lowScoreContext(char)]
+    )
+    const byId = new Map(decisions.map((d) => [d.id, d]))
+    expect(byId.get(mismatched)).toMatchObject({ bucket: 'discard' })
+    expect(byId.get(mismatched)?.flexPatternKey).toBeNull()
+    expect(byId.get(matched)).toMatchObject({
+      bucket: 'lock',
+      reason: 'rarePattern',
+      flexPatternKey: makeFlexPatternKey('5', 'fire_dmg_', [
+        'crit_',
+        'crit_dmg_',
+      ]),
+    })
+  })
+
+  it('requires a custom pattern 2p effect to match the set', () => {
+    const database = testDatabase()
+    const char = allCharacterKeys[1]
+    const substats = [
+      { key: 'crit_', upgrades: 1 },
+      { key: 'anomProf', upgrades: 1 },
+      { key: 'def', upgrades: 1 },
+      { key: 'hp', upgrades: 1 },
+    ]
+    const wind = newDisc(database, {
+      setKey: 'WutheringSalon',
+      slotKey: '4',
+      mainStatKey: 'crit_dmg_',
+      substats,
+    })
+    const other = newDisc(database, {
+      setKey: 'AstralVoice',
+      slotKey: '4',
+      mainStatKey: 'crit_dmg_',
+      substats,
+    })
+    const decisions = computeTriage(
+      database.discs.values,
+      settings(database, {
+        excludedCharacters: onlyChar(char),
+        keepThreshold: 0.8,
+        lockCurrentThreshold: 0.8,
+        discardThreshold: 0.8,
+        discardMinLevel: 0,
+        customFlexPatterns: [
+          {
+            slotKey: '4',
+            mainStatKey: 'crit_dmg_',
+            requiredSubstats: ['crit_', 'anomProf'],
+            twoPieceEffect: 'wind_dmg_',
+          },
+        ],
+      }),
+      database,
+      [lowScoreContext(char)]
+    )
+    const byId = new Map(decisions.map((d) => [d.id, d]))
+    const expectedKey = makeFlexPatternKey(
+      '4',
+      'crit_dmg_',
+      ['crit_', 'anomProf'],
+      'wind_dmg_'
+    )
+    expect(byId.get(wind)).toMatchObject({
+      bucket: 'lock',
+      reason: 'rarePattern',
+      flexPatternKey: expectedKey,
+    })
+    expect(byId.get(other)).toMatchObject({ bucket: 'discard' })
+    expect(byId.get(other)?.flexPatternKey).toBeNull()
+  })
+
   it('locks a disc that matches a user-created pattern', () => {
     const database = testDatabase()
     const char = allCharacterKeys[1]

@@ -147,13 +147,7 @@ export function TriageDetail({
                 size="xs"
                 variant="light"
                 style={catBadgeStyle(qualityTierCatColor[decision.qualityTier])}
-                title={
-                  decision.qualityRarity === null
-                    ? t('Row.QualityTitle')
-                    : `${t('Row.QualityTitle')} · ${t('Row.QualityRarity', {
-                        value: formatScorePct(decision.qualityRarity),
-                      })}`
-                }
+                title={t('Row.QualityTitle')}
               >
                 {t(`Tier.${decision.qualityTier}`)}
               </Badge>

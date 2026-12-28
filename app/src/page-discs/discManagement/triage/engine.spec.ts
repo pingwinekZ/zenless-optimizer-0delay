@@ -931,6 +931,46 @@ describe('computeTriage', () => {
     })
   })
 
+  it('rates discs by active potential thresholds', () => {
+    const database = testDatabase()
+    const char = allCharacterKeys[1]
+    const prime = newDisc(database)
+    const solid = newDisc(database)
+    const filler = newDisc(database)
+    const fodder = newDisc(database)
+    const potentials = new Map([
+      [prime, 0.95],
+      [solid, 0.85],
+      [filler, 0.75],
+      [fodder, 0.74],
+    ])
+    const context: TriageBuildContext = {
+      characterKey: char,
+      filters: null,
+      score: (disc) => ({
+        currentScore: 0.1,
+        maxPotential: potentials.get(disc.id) ?? 0,
+      }),
+    }
+    const decisions = computeTriage(
+      database.discs.values,
+      settings(database, {
+        excludedCharacters: allCharacterKeys.filter((key) => key !== char),
+        keepThreshold: 0.9,
+        lockCurrentThreshold: 0.9,
+        discardThreshold: 0.1,
+      }),
+      database,
+      [context]
+    )
+    const byId = new Map(decisions.map((d) => [d.id, d]))
+    expect(byId.get(prime)?.qualityTier).toBe('prime')
+    expect(byId.get(solid)?.qualityTier).toBe('solid')
+    expect(byId.get(filler)?.qualityTier).toBe('filler')
+    expect(byId.get(fodder)?.qualityTier).toBe('fodder')
+    expect(byId.get(fodder)?.scores[0]?.tier).toBe('fodder')
+  })
+
   it('keeps good-character keys empty when nobody meets the lock thresholds', () => {
     const database = testDatabase()
     const char = allCharacterKeys[1]

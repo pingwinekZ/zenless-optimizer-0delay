@@ -24,10 +24,11 @@ import type { TriageScoreObserver } from '../../scoring/characterInsights'
 import { createTriageScorer } from '../../scoring/characterInsights'
 import type { QualityTier } from '../../scoring/discQuality'
 import {
-  computeDiscQuality,
+  computeDiscPatternRarity,
   desiredSignature,
   desiredSubstatsFromWeights,
   getMainStatsForSlot,
+  qualityTierForPotential,
   qualityTierRank,
   qualityTiers,
 } from '../../scoring/discQuality'
@@ -46,7 +47,7 @@ import {
 export type TriageBuildContext = {
   characterKey: CharacterKey
   filters: BuildScoringFilters | null
-  /** Substats this build wants, used for quality tiers and demand groups. */
+  /** Substats this build wants, used for demand groups. */
   desiredSubstats?: readonly DiscSubStatKey[] | undefined
   /** Main stats accepted per slot; defaults to every slot option. */
   mainStats?: Partial<Record<DiscSlotKey, DiscMainStatKey[]>> | undefined
@@ -106,7 +107,7 @@ export type TriageCharacterScore = {
   currentScore: number
   maxPotential: number
   expectedPotential: number
-  /** Quality tier of this disc for this character's wanted substats. */
+  /** Quality tier from this character's active potential. */
   tier: QualityTier
 }
 
@@ -166,10 +167,8 @@ export type TriageDecision = {
   bestPotential: number
   /** Highest current (already rolled) score across characters. */
   bestCurrentScore: number
-  /** Drop-rarity quality tier of the substat pattern. */
+  /** Quality tier from the active potential (Prime ≥95%, Solid ≥85%, Filler ≥75%). */
   qualityTier: QualityTier
-  /** Drop probability (0..1) of a disc at least as good, or null if unscored. */
-  qualityRarity: number | null
   /** Supply/demand group context, or null when no character matches. */
   demandGroup: TriageDemandGroup | null
   /** Key of the rare pattern that matched this disc, or null. */
@@ -365,23 +364,21 @@ export function computeTriage(
 
   const profiles = [...profilesByCharacter.values()]
 
-  type QualityMatch = {
+  type PatternMatch = {
     rarity: number
-    tier: QualityTier
     signature: string
   }
 
-  const resolveQuality = (
+  const resolvePattern = (
     disc: ICachedDisc,
     scoredCharacters?: readonly { characterKey: CharacterKey }[]
-  ) => {
+  ): PatternMatch | null => {
     const scored = scoredCharacters
       ? new Set(scoredCharacters.map((entry) => entry.characterKey))
       : null
-    let best: QualityMatch | null = null
-    const byCharacter = new Map<CharacterKey, QualityMatch>()
+    let best: PatternMatch | null = null
     for (const profile of profiles) {
-      // Only characters who actually have a score get a per-character tier.
+      // Only characters who actually have a score can define the group.
       if (scored && !scored.has(profile.characterKey)) continue
       if (
         profile.allowedSets &&
@@ -394,10 +391,10 @@ export function computeTriage(
         )
       )
         continue
-      let characterBest: QualityMatch | null = null
+      let characterBest: PatternMatch | null = null
       for (const variant of profile.desiredVariants) {
-        const quality = computeDiscQuality(disc, variant.desired)
-        const match = { ...quality, signature: variant.signature }
+        const rarity = computeDiscPatternRarity(disc, variant.desired)
+        const match = { rarity, signature: variant.signature }
         if (
           !characterBest ||
           match.rarity < characterBest.rarity ||
@@ -407,7 +404,6 @@ export function computeTriage(
           characterBest = match
       }
       if (!characterBest) continue
-      byCharacter.set(profile.characterKey, characterBest)
       if (
         !best ||
         characterBest.rarity < best.rarity ||
@@ -416,7 +412,7 @@ export function computeTriage(
       )
         best = characterBest
     }
-    return { best, byCharacter }
+    return best
   }
 
   const demandForGroup = (
@@ -564,21 +560,21 @@ export function computeTriage(
         characterKeys.push(entry.characterKey)
     }
 
-    const qualityInfo = resolveQuality(disc, scores)
-    const quality = qualityInfo.best
-    const groupInfo = quality
+    const patternMatch = resolvePattern(disc, scores)
+    const groupInfo = patternMatch
       ? {
-          key: `${disc.setKey}|${disc.slotKey}|${disc.mainStatKey}|${quality.signature}`,
+          key: `${disc.setKey}|${disc.slotKey}|${disc.mainStatKey}|${patternMatch.signature}`,
           setKey: disc.setKey as DiscSetKey,
           slotKey: disc.slotKey,
           mainStatKey: disc.mainStatKey as DiscMainStatKey,
-          signature: quality.signature,
+          signature: patternMatch.signature,
         }
       : null
     const scoresWithTier: TriageCharacterScore[] = scores.map((score) => ({
       ...score,
-      tier: qualityInfo.byCharacter.get(score.characterKey)?.tier ?? 'fodder',
+      tier: qualityTierForPotential(potentialOf(score)),
     }))
+    const activePotential = hasScoredCandidate ? bestPotential : 0
 
     const decision: TriageDecision = {
       id: disc.id,
@@ -591,10 +587,9 @@ export function computeTriage(
       scores: scoresWithTier,
       bestMaxPotential: hasScoredCandidate ? bestMaxPotential : 0,
       bestExpectedPotential: hasScoredCandidate ? bestExpectedPotential : 0,
-      bestPotential: hasScoredCandidate ? bestPotential : 0,
+      bestPotential: activePotential,
       bestCurrentScore: hasScoredCandidate ? bestCurrentScore : 0,
-      qualityTier: quality?.tier ?? 'fodder',
-      qualityRarity: quality ? quality.rarity : null,
+      qualityTier: qualityTierForPotential(activePotential),
       demandGroup: null,
       flexPatternKey: null,
     }
