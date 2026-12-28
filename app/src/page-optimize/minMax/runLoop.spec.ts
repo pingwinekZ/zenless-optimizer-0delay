@@ -19,6 +19,8 @@ const setKey = allDiscSetKeys[0]
 const makeSetup = (overrides: Partial<MinMaxSetup> = {}): MinMaxSetup => ({
   characterKey,
   allowOtherCharacters: false,
+  useCharacterPriority: false,
+  customSortOrder: [],
   tuningEnabled: false,
   weakSlotTargeting: false,
   slotMainStats: {},
@@ -233,6 +235,31 @@ describe('runMinMaxLoop', () => {
     expect(result.snapshot).toBe(upgradedSnapshot)
     // Final plan uses the revealed snapshot disc.
     expect(result.plan?.slots[0]?.source.disc.level).toBe(3)
+  })
+
+  it('marks every manager job as part of a min-max run', async () => {
+    const disc = makeDisc({ uid: 12 })
+    const initial = makeSnapshot(1, [disc])
+    const harness = makeHarness(initial)
+    const seenOptions: Array<{ minMax?: boolean } | undefined> = []
+
+    await runMinMaxLoop({
+      setup: makeSetup(),
+      balances: { ...zeroCost(), discExp: 2400, credits: 3600 },
+      initialSnapshot: initial,
+      evaluate: pickFirstPerSlot,
+      port: 8765,
+      waitForSnapshot: harness.waitForSnapshot,
+      execute: async (_port, command, _onProgress, options) => {
+        seenOptions.push(options)
+        if (command.kind === 'upgrade') {
+          harness.pushSnapshot([{ ...disc, level: 3 }])
+        }
+        return outcomeFor(command)
+      },
+    })
+
+    expect(seenOptions).toEqual([{ minMax: true }])
   })
 
   it('follows a new optimizer selection after revealing rolls', async () => {

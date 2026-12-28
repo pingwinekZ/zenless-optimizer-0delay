@@ -28,6 +28,14 @@ describe('DiscTriageEntry persisted Min-Max balances', () => {
     ).toBe(false)
   })
 
+  it('persists the Min-Max character priority toggle', () => {
+    expect(discTriageSchema.parse({}).minMaxUseCharacterPriority).toBe(false)
+    expect(
+      discTriageSchema.parse({ minMaxUseCharacterPriority: true })
+        .minMaxUseCharacterPriority
+    ).toBe(true)
+  })
+
   it('persists the fast +12 upgrade toggle', () => {
     expect(discTriageSchema.parse({}).minMaxFastUpgradeTo12).toBe(false)
     expect(

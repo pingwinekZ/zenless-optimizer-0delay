@@ -6,6 +6,7 @@ import type {
   JobResult,
   JobStatus,
   LockRequest,
+  MinMaxStateResponse,
   TuneRequest,
   UpgradeRequest,
 } from './types'
@@ -148,6 +149,11 @@ export function postTune(port: number, body: TuneRequest) {
 
 export function postUpgrade(port: number, body: UpgradeRequest) {
   return postJson<JobAccepted>(port, '/upgrade', body)
+}
+
+/** Start or release the manager's between-jobs indicator hold for a Min-Max run. */
+export function postMinMax(port: number, active: boolean) {
+  return postJson<MinMaxStateResponse>(port, '/minmax', { active })
 }
 
 /**

@@ -42,6 +42,7 @@ import { useLiveImport } from '@zenless-optimizer/zzz/websocket/useLiveImport'
 import type { TFunction } from 'i18next'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { postMinMax } from '../../discManager/client'
 import {
   canSubmitJob,
   useManagerConnection,
@@ -102,6 +103,7 @@ type FrozenSummary = {
   }
   statFilters: OptConfig['statFilters']
   allowOtherCharacters: boolean
+  useCharacterPriority: boolean
   fastUpgradeTo12: boolean
 }
 
@@ -222,6 +224,8 @@ export function MinMaxDialog({
   const calc = useZzzCalcContext()
   const live = useLiveImport()
   const settings = useDataEntryBase(database.discTriage)
+  const displayCharacter = useDataEntryBase(database.displayCharacter)
+  const customSortOrder = displayCharacter.customSortOrder
   const { health, reachability, checking, refresh } = useManagerConnection(
     settings.port,
     opened && !useTheoreticalMax
@@ -248,6 +252,9 @@ export function MinMaxDialog({
   )
   const [allowOther, setAllowOther] = useState(
     settings.minMaxAllowOtherCharacters
+  )
+  const [useCharacterPriority, setUseCharacterPriority] = useState(
+    settings.minMaxUseCharacterPriority
   )
   const [fastUpgrade, setFastUpgrade] = useState(settings.minMaxFastUpgradeTo12)
   const [confirmed, setConfirmed] = useState(false)
@@ -285,6 +292,7 @@ export function MinMaxDialog({
         .filter((filter) => !filter.disabled)
         .map((filter) => structuredClone(filter)),
       allowOtherCharacters: allowOther,
+      useCharacterPriority: useCharacterPriority,
       fastUpgradeTo12: fastUpgrade,
     }),
     [
@@ -299,6 +307,7 @@ export function MinMaxDialog({
       optConfig.slot6,
       optConfig.statFilters,
       allowOther,
+      useCharacterPriority,
       fastUpgrade,
     ]
   )
@@ -318,6 +327,7 @@ export function MinMaxDialog({
       )
     )
     setAllowOther(settings.minMaxAllowOtherCharacters)
+    setUseCharacterPriority(settings.minMaxUseCharacterPriority)
     setFastUpgrade(settings.minMaxFastUpgradeTo12)
     setConfirmed(false)
     setPhase('setup')
@@ -367,6 +377,8 @@ export function MinMaxDialog({
     () => ({
       characterKey,
       allowOtherCharacters: allowOther,
+      useCharacterPriority: useCharacterPriority,
+      customSortOrder: [...customSortOrder],
       fastUpgradeTo12: fastUpgrade,
       // Advanced Tuning stays hidden and disabled; persisted fields remain.
       tuningEnabled: false,
@@ -390,6 +402,8 @@ export function MinMaxDialog({
     [
       characterKey,
       allowOther,
+      useCharacterPriority,
+      customSortOrder,
       fastUpgrade,
       optConfig.slot4,
       optConfig.slot5,
@@ -472,7 +486,8 @@ export function MinMaxDialog({
   const persistSettings = (
     nextBalances: MaterialCost = balances,
     nextAllow: boolean = allowOther,
-    nextFast: boolean = fastUpgrade
+    nextFast: boolean = fastUpgrade,
+    nextUsePriority: boolean = useCharacterPriority
   ) => {
     // Live-import snapshots replace the active database object's storage, so
     // always write through the latest database seen by this dialog.
@@ -482,6 +497,7 @@ export function MinMaxDialog({
       minMaxBalances: nextBalances,
       minMaxAllowOtherCharacters: nextAllow,
       minMaxFastUpgradeTo12: nextFast,
+      minMaxUseCharacterPriority: nextUsePriority,
     })
   }
 
@@ -527,15 +543,22 @@ export function MinMaxDialog({
     setActiveAction(null)
     setProgressText(null)
     setPlan(previewPlan)
-    persistSettings(startBalances, allowOther, fastUpgrade)
+    persistSettings(
+      startBalances,
+      allowOther,
+      fastUpgrade,
+      useCharacterPriority
+    )
+    const managerPort = settings.port
 
     try {
+      await postMinMax(managerPort, true).catch(() => {})
       const runResult = await runMinMaxLoop({
         setup: frozenSetup,
         balances: startBalances,
         initialSnapshot: startSnapshot,
         evaluate: frozenEvaluator,
-        port: settings.port,
+        port: managerPort,
         signal: controller.signal,
         waitForSnapshot: live.waitForSnapshot,
         isLiveUsable: () => {
@@ -570,13 +593,19 @@ export function MinMaxDialog({
       setResult(runResult)
       setPlan(runResult.plan ?? previewPlan)
       setBalances(runResult.balances)
-      persistSettings(runResult.balances, allowOther, fastUpgrade)
+      persistSettings(
+        runResult.balances,
+        allowOther,
+        fastUpgrade,
+        useCharacterPriority
+      )
       setPhase('finished')
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
       setUnexpectedError(message)
       setPhase('finished')
     } finally {
+      await postMinMax(managerPort, false).catch(() => {})
       abortRef.current = null
       setActiveAction(null)
       setProgressText(null)
@@ -596,6 +625,11 @@ export function MinMaxDialog({
 
   const handleToggleOther = (value: boolean) => {
     setAllowOther(value)
+    setConfirmed(false)
+  }
+
+  const handleToggleCharacterPriority = (value: boolean) => {
+    setUseCharacterPriority(value)
     setConfirmed(false)
   }
 
@@ -833,6 +867,12 @@ export function MinMaxDialog({
                 : t('frozen.off')}
             </Text>
             <Text size="xs">
+              {t('frozen.characterPriority')}:{' '}
+              {displayedSummary.useCharacterPriority
+                ? t('frozen.on')
+                : t('frozen.off')}
+            </Text>
+            <Text size="xs">
               {t('frozen.fastUpgrade')}:{' '}
               {displayedSummary.fastUpgradeTo12
                 ? t('frozen.on')
@@ -975,10 +1015,26 @@ export function MinMaxDialog({
               disabled={phase !== 'setup'}
               onChange={(e) => handleToggleOther(e.currentTarget.checked)}
             />
+            {allowOther && (
+              <Checkbox
+                size="xs"
+                label={t('options.useCharacterPriority')}
+                checked={useCharacterPriority}
+                disabled={phase !== 'setup'}
+                onChange={(e) =>
+                  handleToggleCharacterPriority(e.currentTarget.checked)
+                }
+              />
+            )}
           </Group>
           <Text size="xs" c="dimmed">
             {t('options.allowOtherHint')}
           </Text>
+          {allowOther && (
+            <Text size="xs" c="dimmed">
+              {t('options.useCharacterPriorityHint')}
+            </Text>
+          )}
           <Group gap="lg" mt={4}>
             <Checkbox
               size="xs"

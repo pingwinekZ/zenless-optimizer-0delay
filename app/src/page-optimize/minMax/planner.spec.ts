@@ -11,6 +11,8 @@ const setKey = allDiscSetKeys[0]
 const makeSetup = (overrides: Partial<MinMaxSetup> = {}): MinMaxSetup => ({
   characterKey,
   allowOtherCharacters: false,
+  useCharacterPriority: false,
+  customSortOrder: [],
   tuningEnabled: false,
   weakSlotTargeting: false,
   slotMainStats: {},
@@ -345,6 +347,55 @@ describe('planMinMax', () => {
       uid: 61,
       reason: 'final',
     })
+  })
+
+  it('excludes discs from higher-priority characters when priority is on', async () => {
+    const disc = makeDisc({
+      uid: 62,
+      level: 15,
+      location: otherCharacterKey,
+    })
+    const setup = makeSetup({
+      allowOtherCharacters: true,
+      useCharacterPriority: true,
+      customSortOrder: [otherCharacterKey, characterKey],
+    })
+
+    // The lower-priority target cannot take the higher-priority owner's disc.
+    const plan = await planMinMax({
+      setup,
+      discs: [disc],
+      balances: zeroCost(),
+      evaluate: pickBySlot([disc]),
+    })
+    expect(plan.slots).toEqual([])
+    expect(plan.warnings.some((w) => w.includes('higher-priority'))).toBe(true)
+
+    // Reversing priority (target listed first) allows using the disc.
+    const allowed = await planMinMax({
+      setup: makeSetup({
+        allowOtherCharacters: true,
+        useCharacterPriority: true,
+        customSortOrder: [characterKey, otherCharacterKey],
+      }),
+      discs: [disc],
+      balances: zeroCost(),
+      evaluate: pickBySlot([disc]),
+    })
+    expect(allowed.slots).toHaveLength(1)
+
+    // Priority is ignored when cross-character discs are disabled entirely.
+    const priorityOff = await planMinMax({
+      setup: makeSetup({
+        allowOtherCharacters: true,
+        useCharacterPriority: false,
+        customSortOrder: [otherCharacterKey, characterKey],
+      }),
+      discs: [disc],
+      balances: zeroCost(),
+      evaluate: pickBySlot([disc]),
+    })
+    expect(priorityOff.slots).toHaveLength(1)
   })
 
   it('ignores discs without a uid and warns about them', async () => {

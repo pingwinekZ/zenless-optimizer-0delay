@@ -202,6 +202,11 @@ export const discTriageSchema = z.object({
     }),
   /** Min-Max: allow using/equipping discs worn by other characters. */
   minMaxAllowOtherCharacters: zodBoolean(),
+  /**
+   * Min-Max: when allowing other characters' discs, exclude discs worn by
+   * higher-priority characters (same rule as the Optimize page).
+   */
+  minMaxUseCharacterPriority: zodBoolean(),
   /** Min-Max: jump discs below +12 directly to +12 in one action. */
   minMaxFastUpgradeTo12: zodBoolean(),
   /** Min-Max: allow creating new discs via Advanced Tuning. */
@@ -248,6 +253,7 @@ export class DiscTriageEntry extends DataEntry<
           buildTargets: current.buildTargets,
           minMaxBalances: current.minMaxBalances,
           minMaxAllowOtherCharacters: current.minMaxAllowOtherCharacters,
+          minMaxUseCharacterPriority: current.minMaxUseCharacterPriority,
           minMaxFastUpgradeTo12: current.minMaxFastUpgradeTo12,
           minMaxTuningEnabled: current.minMaxTuningEnabled,
           minMaxWeakSlotTargeting: current.minMaxWeakSlotTargeting,

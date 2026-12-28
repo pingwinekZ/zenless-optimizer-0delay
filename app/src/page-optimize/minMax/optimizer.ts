@@ -42,12 +42,12 @@ export function createMinMaxEvaluator(
         levelLow: 0,
         levelHigh: discMaxLevel['S'],
         useEquipped: setup.allowOtherCharacters,
-        useCharacterPriority: false,
+        useCharacterPriority: setup.useCharacterPriority,
         slot4: setup.slotMainStats['4'] ?? [],
         slot5: setup.slotMainStats['5'] ?? [],
         slot6: setup.slotMainStats['6'] ?? [],
         characterKey: setup.characterKey,
-        customSortOrder: [],
+        customSortOrder: [...(setup.customSortOrder ?? [])],
       },
     })
 

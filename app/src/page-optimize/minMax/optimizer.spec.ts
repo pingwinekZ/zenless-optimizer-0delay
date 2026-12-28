@@ -160,6 +160,8 @@ function makeSetup(): MinMaxSetup {
   return {
     characterKey: YE,
     allowOtherCharacters: true,
+    useCharacterPriority: false,
+    customSortOrder: [],
     tuningEnabled: false,
     weakSlotTargeting: false,
     slotMainStats: {},

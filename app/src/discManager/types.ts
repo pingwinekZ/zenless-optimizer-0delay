@@ -34,7 +34,12 @@ export type DiscDto = {
   lock?: boolean
 }
 
-export type LockRequest = {
+/** Set by the Min-Max loop so the manager keeps its job indicator visible between jobs. */
+type MinMaxJobFlag = {
+  minMax?: boolean
+}
+
+export type LockRequest = MinMaxJobFlag & {
   lock: DiscDto[]
   unlock: DiscDto[]
   /** Optional merged triage list: discarded in the same job and scan (a locked disc is unlocked first). */
@@ -49,11 +54,11 @@ export type EquipInstruction = {
   location: string
 }
 
-export type EquipRequest = {
+export type EquipRequest = MinMaxJobFlag & {
   equip: EquipInstruction[]
 }
 
-export type DismantleRequest = {
+export type DismantleRequest = MinMaxJobFlag & {
   dismantle: DiscDto[]
 }
 
@@ -70,7 +75,7 @@ export type TuneInstruction = {
   after?: 'return' | 'again'
 }
 
-export type TuneRequest = {
+export type TuneRequest = MinMaxJobFlag & {
   tune: TuneInstruction[]
 }
 
@@ -83,8 +88,12 @@ export type UpgradeInstruction = {
   targetLevel?: number
 }
 
-export type UpgradeRequest = {
+export type UpgradeRequest = MinMaxJobFlag & {
   upgrade: UpgradeInstruction[]
+}
+
+export type MinMaxStateResponse = {
+  active: boolean
 }
 
 export type HealthResponse = {

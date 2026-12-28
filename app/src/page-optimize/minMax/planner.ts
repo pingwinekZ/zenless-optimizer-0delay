@@ -12,6 +12,7 @@ import {
   discSlotToMainStatKeys,
 } from '@zenless-optimizer/zzz/consts'
 import type { ICachedDisc, StatFilter } from '@zenless-optimizer/zzz/db'
+import { hasHigherPriority } from '@zenless-optimizer/zzz/util'
 import { createScoringScorer } from '../../page-discs/scoring/characterInsights'
 import {
   addCost,
@@ -38,6 +39,18 @@ export type MinMaxSetup = {
   characterKey: CharacterKey
   /** Allow using/equipping discs currently worn by other characters. Default off. */
   allowOtherCharacters: boolean
+  /**
+   * When allowing other characters' discs, exclude discs worn by characters
+   * with higher priority (same rule as the Optimize page's Use Character
+   * Priority option).
+   */
+  useCharacterPriority: boolean
+  /**
+   * Character priority order (lower index = higher priority, as in the
+   * characters page custom sort order). Empty means all characters have equal
+   * priority.
+   */
+  customSortOrder?: readonly string[]
   /**
    * Dormant Advanced Tuning flag. Kept for persisted settings compatibility;
    * the active planner never emits `/tune` actions.
@@ -236,6 +249,26 @@ function scoreOptimisticDisc(
 
 function allowedSets(setup: MinMaxSetup): Set<DiscSetKey> {
   return new Set([...setup.setFilter2, ...setup.setFilter4])
+}
+
+/**
+ * True when a disc worn by another character is protected by character
+ * priority (matches the Optimize page's `filterDiscsBySlot` rule).
+ */
+function excludedByCharacterPriority(
+  disc: ICachedDisc,
+  setup: MinMaxSetup
+): boolean {
+  if (
+    !disc.location ||
+    disc.location === setup.characterKey ||
+    !setup.allowOtherCharacters ||
+    !setup.useCharacterPriority
+  )
+    return false
+  return hasHigherPriority(disc.location, setup.characterKey, [
+    ...(setup.customSortOrder ?? []),
+  ])
 }
 
 function discPassesSlotFilters(
@@ -548,6 +581,7 @@ export function planMinMaxOptimisticLegacy(input: {
 
   let missingUid = 0
   let excludedOtherEquipped = 0
+  let excludedHigherPriority = 0
   const eligible: ICachedDisc[] = []
   const seenUids = new Set<number>()
   for (const disc of discs) {
@@ -558,6 +592,10 @@ export function planMinMaxOptimisticLegacy(input: {
       !setup.allowOtherCharacters
     ) {
       excludedOtherEquipped++
+      continue
+    }
+    if (excludedByCharacterPriority(disc, setup)) {
+      excludedHigherPriority++
       continue
     }
     if (disc.uid === undefined) {
@@ -575,6 +613,10 @@ export function planMinMaxOptimisticLegacy(input: {
   if (excludedOtherEquipped > 0)
     warnings.push(
       `${excludedOtherEquipped} disc(s) equipped by other characters were excluded. Enable the cross-character option to consider them.`
+    )
+  if (excludedHigherPriority > 0)
+    warnings.push(
+      `${excludedHigherPriority} disc(s) equipped by higher-priority characters were excluded by character priority.`
     )
 
   const optionsBySlot = Object.fromEntries(
@@ -894,6 +936,7 @@ export async function planMinMax(input: {
 
   let missingUid = 0
   let excludedOtherEquipped = 0
+  let excludedHigherPriority = 0
   const eligible: ICachedDisc[] = []
   const seenUids = new Set<number>()
   for (const disc of discs) {
@@ -904,6 +947,10 @@ export async function planMinMax(input: {
       !setup.allowOtherCharacters
     ) {
       excludedOtherEquipped++
+      continue
+    }
+    if (excludedByCharacterPriority(disc, setup)) {
+      excludedHigherPriority++
       continue
     }
     if (disc.uid === undefined) {
@@ -921,6 +968,10 @@ export async function planMinMax(input: {
   if (excludedOtherEquipped > 0)
     warnings.push(
       `${excludedOtherEquipped} disc(s) equipped by other characters were excluded. Enable the cross-character option to consider them.`
+    )
+  if (excludedHigherPriority > 0)
+    warnings.push(
+      `${excludedHigherPriority} disc(s) equipped by higher-priority characters were excluded by character priority.`
     )
 
   const selection = await evaluate(

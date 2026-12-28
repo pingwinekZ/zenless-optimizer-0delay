@@ -58,26 +58,32 @@ function actionsOf(command: ManagerCommand) {
   return actions
 }
 
-function submit(port: number, command: ManagerCommand) {
+function submit(port: number, command: ManagerCommand, minMax = false) {
+  const flag = minMax ? { minMax: true } : {}
   if (command.kind === 'lock')
     return postLock(port, {
+      ...flag,
       lock: command.lock.map((item) => item.dto),
       unlock: command.unlock.map((item) => item.dto),
       dismantle: (command.dismantle ?? []).map((item) => item.dto),
     })
   if (command.kind === 'dismantle')
     return postDismantle(port, {
+      ...flag,
       dismantle: command.dismantle.map((item) => item.dto),
     })
   if (command.kind === 'equip')
     return postEquip(port, {
+      ...flag,
       equip: command.equip.map((entry) => ({
         disc: entry.item.dto,
         location: entry.location,
       })),
     })
-  if (command.kind === 'tune') return postTune(port, { tune: command.tune })
+  if (command.kind === 'tune')
+    return postTune(port, { ...flag, tune: command.tune })
   return postUpgrade(port, {
+    ...flag,
     upgrade: command.upgrade.map((entry) => ({
       disc: entry.item.dto,
       ...(entry.location ? { location: entry.location } : {}),
@@ -121,10 +127,11 @@ export const initialJobState: JobRunState = {
 export async function runManagerCommand(
   port: number,
   command: ManagerCommand,
-  onProgress: (progress: JobProgressPhase) => void = () => {}
+  onProgress: (progress: JobProgressPhase) => void = () => {},
+  options: { minMax?: boolean } = {}
 ): Promise<InstructionOutcome[]> {
   const actions = actionsOf(command)
-  const accepted = await submit(port, command)
+  const accepted = await submit(port, command, options.minMax === true)
   const deadline = Date.now() + MAX_WAIT_MS
 
   for (;;) {

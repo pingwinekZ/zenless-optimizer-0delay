@@ -426,8 +426,11 @@ export async function runMinMaxLoop(
 
     let outcomes: InstructionOutcome[]
     try {
-      outcomes = await execute(port, built.command, (progress) =>
-        callbacks?.onProgress?.(action, progress)
+      outcomes = await execute(
+        port,
+        built.command,
+        (progress) => callbacks?.onProgress?.(action, progress),
+        { minMax: true }
       )
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
