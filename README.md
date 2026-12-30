@@ -1,4 +1,4 @@
-feel free to fork and update this cool site for this dumb ass shit poop game. i recomend free ai from opencode, it has good free daily limit and freebuff as last resort.
+Sadly ZZZ dev team announced End of Service of Zenless Zone Zero and rebranded to Honkai Impact 4th, therefore maintenance over this is over. Feel free to fork and update it, even if u have 0 knowledge u can do this with free ai from opencode and freebuff.
 
 # Zenless Optimizer
 
